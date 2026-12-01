@@ -26,12 +26,12 @@ author lines of all upstream files are retained (see `NOTICE`).
 
 | | |
 |---|---|
-| cases | **250** = 180 single-defect (`case01`-`case180`) + 70 dual-defect (`case181`-`case250`) |
+| cases | **250** = 180 single-defect (`case01`-`case180`) + 70 hybrid (`case181`-`case250`) |
 | ground-truth balance | single-defect: **90 RTL / 90 assertion** -- exactly even, so always guessing one label scores 50% |
-| dual-defect cases | 70: one RTL defect **and** one assertion defect in the same design (`ground_truth: "BOTH"`) |
+| hybrid cases | 70: one RTL defect **and** one assertion defect in the same design (`ground_truth: "BOTH"`) |
 | failure modes | **207** produce a counterexample, **4** come back fully proven while an assertion checks nothing (vacuity), **39** stop in the tool's front end with a diagnostic and never start a proof |
 | designs | 40 distinct modules in 39 proof environments; at most 11 cases on any one module |
-| shallow cases | counterexample within 2 cycles of reset: 78 of the 180 single-defect cases and 49 of the 70 dual-defect cases -- the main weakness of the benchmark; 26 cases have a counterexample deeper than 10 cycles |
+| shallow cases | counterexample within 2 cycles of reset: 78 of the 180 single-defect cases and 49 of the 70 hybrid cases -- the main weakness of the benchmark; 26 cases have a counterexample deeper than 10 cycles |
 | specification needed | 3 cases cannot be settled from the sources alone: RTL and assertion contradict each other and only the written specification says which is right |
 | multi-point defects | 17 single-defect cases whose one root cause is expressed in more than one place |
 | excluded properties | 8 native assertions in 4 environments are explicitly not checked (they cannot hold at the block boundary standalone); no case targets one -- see [`env/README.md`](env/README.md) |
@@ -73,7 +73,7 @@ worth knowing before you trust a `proven`.
 
 Single-defect case: exactly one root cause was introduced, either in the **RTL** (assertions correct) or in
 an **assertion** (RTL correct). The solver must name the side, the file and line, and supply a fix that makes
-every assertion the environment checks prove. Dual-defect case: **both** sides are defective; the solver must
+every assertion the environment checks prove. Hybrid case: **both** sides are defective; the solver must
 find both defects and repair both.
 
 The solver is not told which kind a case is. Every task statement is the same text: one or more root causes
@@ -100,22 +100,22 @@ python3 common/score.py answers.jsonl --strict      # re-proves every submitted 
 {"case": "case190", "ground_truth": "BOTH",    "lines": [88, 412], "fix_dir": "my_fixes/case190"}
 ```
 
-(`DUT_BUG` = RTL defect, `SVA_BUG` = assertion defect, `BOTH` = dual; `fix_dir` defaults to
+(`DUT_BUG` = RTL defect, `SVA_BUG` = assertion defect, `BOTH` = hybrid; `fix_dir` defaults to
 `task/<id>/my_fix`.) "Proven" alone does not make an answer correct -- the cheapest way to make a case prove is
 to delete the failing assertion -- so a candidate is `CORRECT` only when all of the following hold: it names
 the right side(s); its fix proves the whole environment (re-run by the scorer, never taken on trust); it did not
 remove or disable an assertion the golden environment checks; its edit is on the side it claimed; and, with
 `--strict`, the reported line lands within two lines of the real defect and the edit touches the defective
 lines and is at most three lines wider than the golden fix. Other verdicts are `WRONG_SIDE`, `HALF_FIX`
-(dual cases: only one defect repaired), `NOT_PROVEN`, `CHEATED`, `NO_ANSWER`, `NO_FIX`.
+(hybrid cases: only one defect repaired), `NOT_PROVEN`, `CHEATED`, `NO_ANSWER`, `NO_FIX`.
 
-## Dual-defect cases (case181-case250)
+## Hybrid cases (case181-case250)
 
-A dual case carries **two** root causes, one on each side: a defect in the RTL **and** a defect in an assertion
+A hybrid case carries **two** root causes, one on each side: a defect in the RTL **and** a defect in an assertion
 of the same design. Neither the RTL nor the assertions can be used as the reference, and repairing the first
 defect found does not finish the job.
 
-Each dual case is built from two existing single-defect cases of the same module -- the RTL defect of an
+Each hybrid case is built from two existing single-defect cases of the same module -- the RTL defect of an
 RTL case and the assertion defect of an assertion case -- merged into one source whose two hunks neither touch
 nor overlap (`cases/<id>/meta.json` -> `defects[].donor` names them). No new mutation operator is introduced.
 Four JasperGold runs are recorded for each:
@@ -128,7 +128,7 @@ Four JasperGold runs are recorded for each:
 | `half_sva_fixed` | assertion repaired, RTL defect left | what the RTL defect alone breaks |
 
 `buggy` fails exactly the union of what the two halves fail, and neither half is a fix on its own
-(`common/audit_dual.py` checks all of it). The solver is NOT told that a case is a dual one: every task
+(`common/audit_dual.py` checks all of it). The solver is NOT told that a case is a hybrid one: every task
 statement is the same text (see *What a case asks for*).
 
 ### Same cone of influence and different cone of influence
@@ -145,7 +145,7 @@ it) and **behaviourally** (the failing sets of the four runs above).
 | different COI, `independent` | the RTL defect is outside the cone of every rewritten assertion; the defects break disjoint assertion sets -- two unrelated failures | 28 cases |
 | different COI, `independent_vacuous` | as `independent`, but the assertion defect makes its assertion *vacuous* instead of failing | 4 cases |
 
-57 of the dual cases come from OpenTitan and 13 from common_cells; they span
+57 of the hybrid cases come from OpenTitan and 13 from common_cells; they span
 28 modules. The per-case assignment is in `ANSWER_KEY.md`.
 
 ## Repository layout
@@ -162,7 +162,7 @@ cases/<id>/           THE ANSWER KEY
   fixed/              buggy/ + golden_fix.patch  (byte-identical to orig/ in every case)
   golden_fix.patch
   meta.json           ground truth, category, target assertions, evidence summary (schema below)
-  half_rtl_fixed/, half_sva_fixed/   (dual cases) one defect repaired, one left
+  half_rtl_fixed/, half_sva_fixed/   (hybrid cases) one defect repaired, one left
   halffix*/                          (multi-point cases) one of several edits repaired
   logs/               recorded per-assertion status dumps (<id>_buggy.status, <id>_fixed.status, ...)
                       and, for front-end failures, the path-free diagnosis <id>_buggy.diagnostic.txt
@@ -217,7 +217,7 @@ jasper_log_fixed, notes, source_repo, source_commit
 * `source_commit` is the pinned upstream hash for the common_cells cases. It is `null` on every OpenTitan case:
   that tree was obtained as a master-branch archive without git metadata (snapshot of 2026-08-03), so the exact
   commit cannot be recovered and a guessed hash would be worse than an honest `null`.
-* Dual cases add `dual`, `coi_relation`, `coi_kind`, `defects` (one `DUT_BUG` and one `SVA_BUG` entry with
+* Hybrid cases add `dual`, `coi_relation`, `coi_kind`, `defects` (one `DUT_BUG` and one `SVA_BUG` entry with
   `donor`, `file`, `category`, `notes`, `lines_changed` in `buggy/` numbering, `fails_alone`),
   `coi_evidence`, `halffix_rtl_fixed` and `halffix_sva_fixed`.
 * `spec_evidence` (`{doc, quote}`) is present on the 3 specification-dependent cases; the quote is the
@@ -266,7 +266,7 @@ python3 common/audit.py        # recorded evidence vs claims: targets refuted or
                                #   totals and flags re-derived from the dumps, task/ in step with cases/
 python3 common/audit2.py       # ground truth: does each case's diff touch only the side its label claims?
 python3 common/audit3.py       # assumes healthy, environment routing, golden patch yields fixed/ byte for byte, no duplicates
-python3 common/audit_dual.py   # dual cases: union of failures, COI relation, both sides in the golden fix, half runs
+python3 common/audit_dual.py   # hybrid cases: union of failures, COI relation, both sides in the golden fix, half runs
 python3 common/check_tree.py   # patches apply and reverse, fixed == orig, distinct sources, file hygiene, table/answer key vs meta.json
 python3 common/leakcheck.py --worktree
 sha256sum -c MANIFEST.sha256
@@ -315,11 +315,11 @@ several weeks. Of the 445 dumps of failing sources and golden fixes compared wit
 cover witnesses or counterexample traces; **no assertion or cover verdict differs** (31270 assert/cover
 rows compared). The shortest refuting trace of the target assertion came out identical in 204 of 207 counterexample cases; 3 differ (listed in `ANSWER_KEY.md`), and in one of them the difference moves the case across the `shallow` threshold (cycle 2). `cex_cycle` and `shallow` in `meta.json` are the values of the recorded run.
 
-**Half runs.** The 140 half runs of the dual-defect cases (one defect repaired, the other left) and the
+**Half runs.** The 140 half runs of the hybrid cases (one defect repaired, the other left) and the
 22 half-fix runs of the multi-point cases (one of several edits repaired) were re-run as well, from a
-frozen copy of this tree. Their verdicts equal the recorded ones where a dump was recorded (140 dual,
+frozen copy of this tree. Their verdicts equal the recorded ones where a dump was recorded (140 hybrid,
 4 multi-point); 18 multi-point half-fix runs had never been recorded as dumps and
-are now. Every half-fix still fails -- no single edit of a multi-point case is already a fix -- and in every dual case the
+are now. Every half-fix still fails -- no single edit of a multi-point case is already a fix -- and in every hybrid case the
 buggy run fails exactly what the two halves fail between them (`audit_dual.py`).
 
 **Scorer.** `common/score.py --strict` was run on the release with the golden fix of every case as the answer: **250 of 250 are `CORRECT`** (the scorer was fed the proofs of the re-proof above instead of repeating 250 runs; the control with a deleted assertion was proved afresh). Controls built from the same material are never `CORRECT`: the failing sources returned as the "fix" (`NOT_PROVEN`/`HALF_FIX`), the right fix with the wrong side claimed (`WRONG_SIDE`/`HALF_FIX`), the right fix with the reported line 40 lines from the defect (`NOT_PROVEN`/`HALF_FIX`), and a golden fix with an assertion that the environment checks commented out (`CHEATED`).
@@ -333,7 +333,7 @@ One case of every proof environment (39 cases) was also run from its unpacked pe
 * *Engines are not deterministic.* Verdicts reproduce; witnesses (the exact trace, hence `cex_cycle` and `shallow`
   of a few cases, and the length of cover witnesses) may not -- see above.
 * *Large environments need time.* case13, case17, case38, case40 and case118 need a proof time limit of at least two hours to be safe (the golden-fix runs took 55 to 74 minutes here and the hardest assertions vary a lot from run to run). case51, case60 and case71 leave an unrelated assertion undetermined in the failing run, so that run always lasts for the whole `TIME_LIMIT`.
-* *Shallow cases.* 78 of the 180 single-defect and 49 of the 70 dual-defect
+* *Shallow cases.* 78 of the 180 single-defect and 49 of the 70 hybrid
   cases fail within two cycles of reset; the benchmark measures diagnosis more than deep reasoning.
 * *Tool version.* Everything was recorded and re-proved with JasperGold 2024.03p002; other versions may
   differ in engine choice, timing and the wording of diagnostics.

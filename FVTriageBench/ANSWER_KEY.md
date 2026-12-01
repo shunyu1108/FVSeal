@@ -211,12 +211,12 @@ Generated from each case's `cases/<id>/meta.json` (the file `common/score.py` gr
 | case179 | prim_sha2 | **SVA** | equality_negated | `WipeDigestAssert` | 1 | — | 2 | yes | 0 | cex |
 | case180 | prim_onehot_check | **DUT** | address_error_term_miscomputed_and_disconnected | `AddrCheck_A` | 2 | same_source | 1 | yes | 0 | cex |
 
-## Master table — case181–case250 (dual-defect: RTL **and** assertion)
+## Master table — case181–case250 (hybrid: RTL **and** assertion)
 
 Every case below has `ground_truth: BOTH` -- one `DUT_BUG` defect and one `SVA_BUG` defect in the
 same design. Each is a merge of the RTL defect of one existing case (`DUT_BUG` donor) and the
 assertion defect of another (`SVA_BUG` donor) of the same DUT. 38 are same-COI, 32 different-COI;
-see README, "Dual-defect cases". The last-but-one column counts assertions: refuted in the buggy run /
+see README, "Hybrid cases". The last-but-one column counts assertions: refuted in the buggy run /
 by the RTL defect alone / by the assertion defect alone.
 
 | case | dut | bug files | COI | kind | RTL defect (donor, line, category) | assertion defect (donor, line, category) | fails: both / RTL alone / SVA alone | cex |
