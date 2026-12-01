@@ -1,0 +1,31 @@
+{
+  "case_id": "case54",
+  "dut": "edn_ack_sm",
+  "bug_file": "edn_ack_sm.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_stability_checked_same_cycle",
+  "target_assertion": "AckSmErrorStStable_A",
+  "lines_changed": [
+    "edn_ack_sm.sv:124"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case54_buggy.log",
+  "jasper_log_fixed": "logs/case54_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "buggy_assert_totals": {
+    "total": 2,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "|=> changed to |->, so the assertion evaluates $stable(state_q) in the same cycle the FSM enters Error rather than the cycle after. The state has just changed at that point, so it fails immediately. RTL untouched.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

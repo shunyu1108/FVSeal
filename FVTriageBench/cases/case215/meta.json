@@ -1,0 +1,114 @@
+{
+  "case_id": "case215",
+  "dut": "tlul_adapter_sram",
+  "bug_file": "tlul_adapter_sram.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:response_valid_escapes_request_guard+sva_implication_reversed",
+  "target_assertion": [
+    "DValidNeedsReqFifoRValid_A"
+  ],
+  "lines_changed": [
+    "tlul_adapter_sram.sv:311",
+    "tlul_adapter_sram.sv:687"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case215_buggy.log",
+  "jasper_log_fixed": "logs/case215_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::tlul_adapter_sram.DValidNeedsReqFifoRValid_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 9,
+    "cex": 1,
+    "proven": 8
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The else-branch of the d_valid mux returns rspfifo_rvalid instead of 1'b0, so a response can be signalled while the request FIFO is empty - a reply to a request that was never made. RELOCATED from edn_main_sm: that top cannot host a DUT_BUG at all, because Error is only reachable via local_escalate_i and the EscalateSticky_M environment assume keeps escalate asserted, making the state structurally terminal; its other assertion needs Error without escalate, which the sparse FSM prevents.) AND one assertion defect (The implication is reversed to reqfifo_rvalid -> d_valid, which demands a response the moment a request is pending rather than the other way round. Reads are not answered until the SRAM returns data, so it fails.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "shared_failure",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case53",
+      "file": "tlul_adapter_sram.sv",
+      "category": "response_valid_escapes_request_guard",
+      "notes": "The else-branch of the d_valid mux returns rspfifo_rvalid instead of 1'b0, so a response can be signalled while the request FIFO is empty - a reply to a request that was never made. RELOCATED from edn_main_sm: that top cannot host a DUT_BUG at all, because Error is only reachable via local_escalate_i and the EscalateSticky_M environment assume keeps escalate asserted, making the state structurally terminal; its other assertion needs Error without escalate, which the sparse FSM prevents.",
+      "lines_changed": [
+        "tlul_adapter_sram.sv:311"
+      ],
+      "driven_signals": [
+        "d_valid"
+      ],
+      "fails_alone": [
+        "DValidNeedsReqFifoRValid_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case58",
+      "file": "tlul_adapter_sram.sv",
+      "category": "sva_implication_reversed",
+      "notes": "The implication is reversed to reqfifo_rvalid -> d_valid, which demands a response the moment a request is pending rather than the other way round. Reads are not answered until the SRAM returns data, so it fails.",
+      "lines_changed": [
+        "tlul_adapter_sram.sv:687"
+      ],
+      "mutated_assertions": [
+        "DValidNeedsReqFifoRValid_A"
+      ],
+      "fails_alone": [
+        "DValidNeedsReqFifoRValid_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "DValidNeedsReqFifoRValid_A": [
+        "d_valid"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [
+      "DValidNeedsReqFifoRValid_A"
+    ],
+    "failing_rtl_defect_alone": [
+      "DValidNeedsReqFifoRValid_A"
+    ],
+    "failing_sva_defect_alone": [
+      "DValidNeedsReqFifoRValid_A"
+    ],
+    "failing_both": [
+      "DValidNeedsReqFifoRValid_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case215_half_rtl_fixed.log",
+    "failing": [
+      "DValidNeedsReqFifoRValid_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case215_half_sva_fixed.log",
+    "failing": [
+      "DValidNeedsReqFifoRValid_A"
+    ]
+  }
+}

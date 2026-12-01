@@ -1,0 +1,11 @@
+--- a/prim_onehot_check.sv
++++ b/prim_onehot_check.sv
+@@ -116,7 +116,7 @@
+   if (EnableCheck) begin : gen_enable_check
+     if (StrictCheck) begin : gen_strict
+       assign enable_err = or_tree[0] ^ en_i;
+-      `ASSERT(EnableCheck_A, (|oh_i) == en_i |-> err_o)
++      `ASSERT(EnableCheck_A, (|oh_i) != en_i |-> err_o)
+     end else begin : gen_not_strict
+       assign enable_err = !en_i && or_tree[0];
+       `ASSERT(EnableCheck_A, !en_i && (|oh_i) |-> err_o)

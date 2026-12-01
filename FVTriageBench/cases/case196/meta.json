@@ -1,0 +1,113 @@
+{
+  "case_id": "case196",
+  "dut": "cc_rr_arb_tree",
+  "bug_file": "cc_rr_arb_tree.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:index_inverted+extra_conjunct_in_consequent",
+  "target_assertion": [
+    "gnt_idx",
+    "req0"
+  ],
+  "lines_changed": [
+    "cc_rr_arb_tree.sv:233",
+    "cc_rr_arb_tree.sv:287"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case196_buggy.log",
+  "jasper_log_fixed": "logs/case196_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "target_cex_instances": [
+    "<embedded>::cc_rr_arb_tree.gen_arbiter.gnt_idx",
+    "<embedded>::cc_rr_arb_tree.gen_arbiter.req0"
+  ],
+  "buggy_assert_totals": {
+    "total": 7,
+    "cex": 2,
+    "proven": 5
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The node index is inverted before being registered, so idx_o names the sibling of the input that was actually granted.) AND one assertion defect (The consequent gains && gnt_i, so the property demands that a request be granted in the same cycle it is made. Arbitration does not promise that. STRENGTHENING.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "pulp-platform/common_cells",
+  "source_commit": "db42769334b4589b4b3fc671b34513bdb98be565",
+  "dual": true,
+  "coi_relation": "different",
+  "coi_kind": "independent",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case133",
+      "file": "cc_rr_arb_tree.sv",
+      "category": "index_inverted",
+      "notes": "The node index is inverted before being registered, so idx_o names the sibling of the input that was actually granted.",
+      "lines_changed": [
+        "cc_rr_arb_tree.sv:233"
+      ],
+      "driven_signals": [
+        "index_nodes"
+      ],
+      "fails_alone": [
+        "gnt_idx"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case136",
+      "file": "cc_rr_arb_tree.sv",
+      "category": "extra_conjunct_in_consequent",
+      "notes": "The consequent gains && gnt_i, so the property demands that a request be granted in the same cycle it is made. Arbitration does not promise that. STRENGTHENING.",
+      "lines_changed": [
+        "cc_rr_arb_tree.sv:287"
+      ],
+      "mutated_assertions": [
+        "req0"
+      ],
+      "fails_alone": [
+        "req0"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "different",
+    "rtl_defect_in_cone_of": {},
+    "rtl_defect_outside_cone_of": [
+      "req0"
+    ],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "gnt_idx"
+    ],
+    "failing_sva_defect_alone": [
+      "req0"
+    ],
+    "failing_both": [
+      "gnt_idx",
+      "req0"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case196_half_rtl_fixed.log",
+    "failing": [
+      "req0"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case196_half_sva_fixed.log",
+    "failing": [
+      "gnt_idx"
+    ]
+  }
+}

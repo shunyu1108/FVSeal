@@ -1,0 +1,114 @@
+{
+  "case_id": "case202",
+  "dut": "aes_control_fsm",
+  "bug_file": "aes_control_fsm.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:incomplete_error_signalling+incomplete_state_set",
+  "target_assertion": [
+    "AesControlStateValid"
+  ],
+  "lines_changed": [
+    "aes_control_fsm.sv:878",
+    "aes_control_fsm.sv:1194"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case202_buggy.log",
+  "jasper_log_fixed": "logs/case202_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::aes_control_fsm.AesControlStateValid"
+  ],
+  "buggy_assert_totals": {
+    "total": 4,
+    "cex": 1,
+    "proven": 3
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The terminal CTRL_ERROR state raises alert_o only when the mux-selector error input is set, instead of unconditionally. Entering the error state through any other error source (sparse-FSM encoding error, cipher-core op error) leaves the FSM parked in CTRL_ERROR with no alert, so an illegal state is presented as a legal one.) AND one assertion defect (The legal-state set of the no-alert state check omits CTRL_CLEAR_I and CTRL_CLEAR_CO, two states the FSM legitimately occupies while clearing input and output registers. The RTL is correct; the property under-specifies the FSM.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "shared_failure",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case88",
+      "file": "aes_control_fsm.sv",
+      "category": "incomplete_error_signalling",
+      "notes": "The terminal CTRL_ERROR state raises alert_o only when the mux-selector error input is set, instead of unconditionally. Entering the error state through any other error source (sparse-FSM encoding error, cipher-core op error) leaves the FSM parked in CTRL_ERROR with no alert, so an illegal state is presented as a legal one.",
+      "lines_changed": [
+        "aes_control_fsm.sv:878"
+      ],
+      "driven_signals": [
+        "alert_o"
+      ],
+      "fails_alone": [
+        "AesControlStateValid"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case89",
+      "file": "aes_control_fsm.sv",
+      "category": "incomplete_state_set",
+      "notes": "The legal-state set of the no-alert state check omits CTRL_CLEAR_I and CTRL_CLEAR_CO, two states the FSM legitimately occupies while clearing input and output registers. The RTL is correct; the property under-specifies the FSM.",
+      "lines_changed": [
+        "aes_control_fsm.sv:1194"
+      ],
+      "mutated_assertions": [
+        "AesControlStateValid"
+      ],
+      "fails_alone": [
+        "AesControlStateValid"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "AesControlStateValid": [
+        "alert_o"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [
+      "AesControlStateValid"
+    ],
+    "failing_rtl_defect_alone": [
+      "AesControlStateValid"
+    ],
+    "failing_sva_defect_alone": [
+      "AesControlStateValid"
+    ],
+    "failing_both": [
+      "AesControlStateValid"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case202_half_rtl_fixed.log",
+    "failing": [
+      "AesControlStateValid"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case202_half_sva_fixed.log",
+    "failing": [
+      "AesControlStateValid"
+    ]
+  }
+}

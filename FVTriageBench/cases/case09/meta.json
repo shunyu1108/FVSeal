@@ -1,0 +1,42 @@
+{
+  "case_id": "case09",
+  "dut": "prim_arbiter_ppc",
+  "bug_file": "prim_leading_one_ppc.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "onehot_generation_broken",
+  "target_assertion": "CheckHotOne_A",
+  "lines_changed": [
+    "prim_leading_one_ppc.sv:30"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case09_buggy.log",
+  "jasper_log_fixed": "logs/case09_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "target_cex_instances": [
+    "<embedded>::prim_arbiter_ppc_tb.i_prim_arbiter_ppc.CheckHotOne_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 21,
+    "cex": 10,
+    "proven": 11
+  },
+  "buggy_collateral_failures": [
+    "Fairness_A",
+    "GntImpliesReq_A",
+    "IndexIsCorrect_A"
+  ],
+  "newly_unreachable_covers_in_buggy": [
+    "<embedded>::prim_arbiter_ppc_tb.i_prim_arbiter_ppc.RoundRobin_A:precondition1"
+  ],
+  "fixed_all_proven": true,
+  "notes": "The leading-one detector's 'ppc_out ^ shifted' becomes 'ppc_out | shifted', which is just the prefix-OR, so several grant bits can be hot at once. The brief asked for '& -> |'; there is no '&' anywhere in the onehot path, so the equivalent '^ -> |' was used. Edited file is the prim_leading_one_ppc submodule.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

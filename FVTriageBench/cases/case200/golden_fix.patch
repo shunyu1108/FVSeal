@@ -1,0 +1,20 @@
+--- a/sha3pad.sv
++++ b/sha3pad.sv
+@@ -291,7 +291,7 @@
+   prim_mubi_pkg::mubi4_t absorbed_d;
+   always_ff @(posedge clk_i or negedge rst_ni) begin
+     if (!rst_ni) absorbed_o <= prim_mubi_pkg::MuBi4False;
+-    else         absorbed_o <= (prim_mubi_pkg::mubi4_test_true_strict(absorbed_o)) ? absorbed_o : absorbed_d;
++    else         absorbed_o <= absorbed_d;
+   end
+ 
+   always_comb begin
+@@ -755,7 +755,7 @@
+   `ASSERT(AbsorbedPulse_A,
+     prim_mubi_pkg::mubi4_test_true_strict(absorbed_o) |=>
+       prim_mubi_pkg::mubi4_test_false_strict(absorbed_o))
+-  `ASSERT(KeccakRunPulse_A, keccak_run_o && $past(keccak_run_o) |=> !keccak_run_o)
++  `ASSERT(KeccakRunPulse_A, keccak_run_o |=> !keccak_run_o)
+ 
+   // start_i, done_i, process_i cannot set high at the same time
+   `ASSUME(StartProcessDoneMutex_a,

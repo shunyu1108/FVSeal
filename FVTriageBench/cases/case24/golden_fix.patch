@@ -1,0 +1,11 @@
+--- a/hmac_core.sv
++++ b/hmac_core.sv
+@@ -499,7 +499,7 @@
+   ////////////////
+ 
+   `ASSERT(ValidSelRdata_A, hmac_en_i |-> sel_rdata inside {SelIPad, SelOPad, SelFifo})
+-  `ASSERT(ValidDigestSize_A, (hmac_en_i && (sel_msglen == SelIPadMsg)) |->
++  `ASSERT(ValidDigestSize_A, (hmac_en_i && (sel_msglen == SelOPadMsg)) |->
+       digest_size_i inside {SHA2_256, SHA2_384, SHA2_512})
+ 
+ endmodule

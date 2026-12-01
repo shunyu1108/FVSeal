@@ -1,0 +1,13 @@
+--- a/aes_sel_buf_chk.sv
++++ b/aes_sel_buf_chk.sv
+@@ -28,9 +28,7 @@
+   // Tie off unused inputs.
+   logic unused_clk;
+   logic unused_rst;
+-  real fv_probe_r;
+-  always_comb fv_probe_r = 1.5;
+-  assign unused_clk = clk_i & (fv_probe_r > 1.0);
++  assign unused_clk = clk_i;
+   assign unused_rst = rst_ni;
+ 
+   ////////////

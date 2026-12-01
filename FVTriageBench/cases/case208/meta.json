@@ -1,0 +1,114 @@
+{
+  "case_id": "case208",
+  "dut": "prim_alert_receiver",
+  "bug_file": "prim_alert_receiver.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:differential_pair_shorted+xor_became_and",
+  "target_assertion": [
+    "PingDiffOk_A"
+  ],
+  "lines_changed": [
+    "prim_alert_receiver.sv:154",
+    "prim_alert_receiver.sv:287"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case208_buggy.log",
+  "jasper_log_fixed": "logs/case208_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "target_cex_instances": [
+    "<embedded>::prim_alert_receiver.PingDiffOk_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 1,
+    "proven": 22
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The two cases are indistinguishable from the failure alone -- the symptom is identical and only the sources separate them.) AND one assertion defect (MISDIRECTING. The two cases are indistinguishable from the failure alone -- the symptom is identical and only the sources separate them.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "shared_failure",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case163",
+      "file": "prim_alert_receiver.sv",
+      "category": "differential_pair_shorted",
+      "notes": "The two cases are indistinguishable from the failure alone -- the symptom is identical and only the sources separate them.",
+      "lines_changed": [
+        "prim_alert_receiver.sv:154"
+      ],
+      "driven_signals": [
+        "ping_n"
+      ],
+      "fails_alone": [
+        "PingDiffOk_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case166",
+      "file": "prim_alert_receiver.sv",
+      "category": "xor_became_and",
+      "notes": "MISDIRECTING. The two cases are indistinguishable from the failure alone -- the symptom is identical and only the sources separate them.",
+      "lines_changed": [
+        "prim_alert_receiver.sv:287"
+      ],
+      "mutated_assertions": [
+        "PingDiffOk_A"
+      ],
+      "fails_alone": [
+        "PingDiffOk_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "PingDiffOk_A": [
+        "ping_n"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [
+      "PingDiffOk_A"
+    ],
+    "failing_rtl_defect_alone": [
+      "PingDiffOk_A"
+    ],
+    "failing_sva_defect_alone": [
+      "PingDiffOk_A"
+    ],
+    "failing_both": [
+      "PingDiffOk_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case208_half_rtl_fixed.log",
+    "failing": [
+      "PingDiffOk_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case208_half_sva_fixed.log",
+    "failing": [
+      "PingDiffOk_A"
+    ]
+  }
+}

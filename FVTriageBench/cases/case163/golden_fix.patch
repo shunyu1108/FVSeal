@@ -1,0 +1,11 @@
+--- a/prim_alert_receiver.sv
++++ b/prim_alert_receiver.sv
+@@ -151,7 +151,7 @@
+   assign alert_rx_o.ack_n = ack_nq;
+ 
+   assign alert_rx_o.ping_p = ping_tog_pq;
+-  assign alert_rx_o.ping_n = ping_tog_pq;
++  assign alert_rx_o.ping_n = ping_tog_nq;
+ 
+   // this FSM receives the four phase handshakes from the alert receiver
+   // note that the latency of the alert_p/n input diff pair is at least one

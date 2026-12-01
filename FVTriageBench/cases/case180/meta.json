@@ -1,0 +1,41 @@
+{
+  "case_id": "case180",
+  "dut": "prim_onehot_check",
+  "bug_file": "prim_onehot_check.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "address_error_term_miscomputed_and_disconnected",
+  "target_assertion": "AddrCheck_A",
+  "lines_changed": [
+    "prim_onehot_check.sv:108",
+    "prim_onehot_check.sv:132"
+  ],
+  "is_multipoint": true,
+  "multipoint_kind": "same_source",
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case180_buggy.log",
+  "jasper_log_fixed": "logs/case180_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "buggy_assert_totals": {
+    "proven": 2,
+    "total": 3,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "MULTI-POINT. The address error term is broken twice over, both times by reading addr_err as an AGREEMENT signal rather than a MISMATCH signal: it is computed with `&` instead of `^`, and it is then dropped from the err_o reduction. Repairing either alone leaves AddrCheck_A failing -- restore err_o and the term itself is still wrong; restore the term and it never reaches err_o. Evidence in logs/case180_halffix0.status and logs/case180_halffix1.status. This module is purely combinational, so the counterexample is necessarily one cycle deep -- the difficulty here is entirely in having to find both.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable",
+  "halffix_still_fails": true,
+  "halffix_cex_assertions": [
+    "AddrCheck_A"
+  ],
+  "jasper_log_halffix": [
+    "logs/case180_halffix0.log",
+    "logs/case180_halffix1.log"
+  ]
+}

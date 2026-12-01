@@ -1,0 +1,31 @@
+{
+  "case_id": "case49",
+  "dut": "prim_sum_tree",
+  "bug_file": "prim_sum_tree.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "tree_node_operand_dropped",
+  "target_assertion": "SumComputation_A",
+  "lines_changed": [
+    "prim_sum_tree.sv:85"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case49_buggy.log",
+  "jasper_log_fixed": "logs/case49_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "buggy_assert_totals": {
+    "total": 3,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "One operand is dropped from a tree node's addition: loc_sum takes only sum_tree[C0] instead of sum_tree[C1] + sum_tree[C0], so every node discards its right child and the tree under-reports the sum. Confusion mate of case43: same assertion, opposite ground truth. REPLACED the earlier prim_fifo_async_sram_adapter version - that environment does not fully converge (its pristine baseline is 9/10, tb-level DataIntegrityCheck_A undetermined at 25 min), so the case was rebuilt on a clean environment rather than shipped with an exception. The superseded version is not shipped.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

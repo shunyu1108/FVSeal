@@ -1,0 +1,22 @@
+--- a/rtl/verilog/core/ex/riscv_alu.sv
++++ b/rtl/verilog/core/ex/riscv_alu.sv
+@@ -118,6 +118,8 @@
+   /*
+    *
+    */
++  logic [XLEN-1:0] slt_diff;
++  assign slt_diff = opA_i - opB_i;
+   assign opA32   = opA_i[     31:0];
+   assign opB32   = opB_i[     31:0];
+   assign shamt   = opB_i[SBITS-1:0];
+--- a/rtl/verilog/core/ex/riscv_bu.sv
++++ b/rtl/verilog/core/ex/riscv_bu.sv
+@@ -250,7 +250,7 @@
+                           nxt_pc        = btaken ? id_pc_i + ext_immSB : id_pc_i + 'h4;
+                       end
+       {1'b0,BGE    }: begin
+-                          btaken        = $signed(opA_i) >= $signed(opB_i);
++                          btaken        = $signed(opA_i[XLEN-1:1]) >= $signed(opB_i[XLEN-1:1]);
+                           bp_update     = 'b1;
+                           pipeflush     = btaken ^ id_bp_predict_i[1];
+                           cacheflush    = 'b0;

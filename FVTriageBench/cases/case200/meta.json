@@ -1,0 +1,125 @@
+{
+  "case_id": "case200",
+  "dut": "sha3pad",
+  "bug_file": "sha3pad.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:pulse_became_sticky+antecedent_absorbs_negated_consequent",
+  "target_assertion": [
+    "AbsorbedPulse_A",
+    "KeccakAddrInRange_A",
+    "MsgReadyCondition_A"
+  ],
+  "lines_changed": [
+    "sha3pad.sv:294",
+    "sha3pad.sv:758"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 15,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case200_buggy.log",
+  "jasper_log_fixed": "logs/case200_fixed.log",
+  "cex_trace_length_jasper": 30,
+  "target_cex_instances": [
+    "<embedded>::sha3pad.AbsorbedPulse_A",
+    "<embedded>::sha3pad.MsgReadyCondition_A",
+    "<embedded>::sha3pad.KeccakAddrInRange_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 20,
+    "cex": 3,
+    "proven": 16
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [
+    "sha3pad.KeccakRunPulse_A:precondition1"
+  ],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (absorbed_o latches itself once set instead of pulsing for a single cycle, so the completion indication never falls.) AND one assertion defect (VACUITY TRAP. `$past(keccak_run_o)` was added to the antecedent, so the property reads 'a run pulse following another run pulse must be followed by no run pulse'. It looks like a tightening. It is unreachable PRECISELY BECAUSE THE ORIGINAL PROPERTY HOLDS -- keccak_run_o is a single-cycle pulse, never high two cycles running. The assertion proves, checks nothing, and the run comes back green. This environment also carries inherent unreachable covers from prim_count on correct sources, so the test is the DIFFERENCE against the golden run, not an absolute count.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "different",
+  "coi_kind": "independent_vacuous",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case168",
+      "file": "sha3pad.sv",
+      "category": "pulse_became_sticky",
+      "notes": "absorbed_o latches itself once set instead of pulsing for a single cycle, so the completion indication never falls.",
+      "lines_changed": [
+        "sha3pad.sv:294"
+      ],
+      "driven_signals": [
+        "absorbed_o"
+      ],
+      "fails_alone": [
+        "AbsorbedPulse_A",
+        "KeccakAddrInRange_A",
+        "MsgReadyCondition_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case170",
+      "file": "sha3pad.sv",
+      "category": "antecedent_absorbs_negated_consequent",
+      "notes": "VACUITY TRAP. `$past(keccak_run_o)` was added to the antecedent, so the property reads 'a run pulse following another run pulse must be followed by no run pulse'. It looks like a tightening. It is unreachable PRECISELY BECAUSE THE ORIGINAL PROPERTY HOLDS -- keccak_run_o is a single-cycle pulse, never high two cycles running. The assertion proves, checks nothing, and the run comes back green. This environment also carries inherent unreachable covers from prim_count on correct sources, so the test is the DIFFERENCE against the golden run, not an absolute count.",
+      "lines_changed": [
+        "sha3pad.sv:758"
+      ],
+      "mutated_assertions": [
+        "KeccakRunPulse_A"
+      ],
+      "fails_alone": [],
+      "vacuous_alone": [
+        "KeccakRunPulse_A"
+      ]
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "different",
+    "rtl_defect_in_cone_of": {},
+    "rtl_defect_outside_cone_of": [
+      "KeccakRunPulse_A"
+    ],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "AbsorbedPulse_A",
+      "KeccakAddrInRange_A",
+      "MsgReadyCondition_A"
+    ],
+    "failing_sva_defect_alone": [],
+    "failing_both": [
+      "AbsorbedPulse_A",
+      "KeccakAddrInRange_A",
+      "MsgReadyCondition_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case200_half_rtl_fixed.log",
+    "failing": [],
+    "vacuous": [
+      "KeccakRunPulse_A"
+    ]
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case200_half_sva_fixed.log",
+    "failing": [
+      "AbsorbedPulse_A",
+      "KeccakAddrInRange_A",
+      "MsgReadyCondition_A"
+    ]
+  },
+  "excluded_assertions": [
+    "CompleteBlockWhenProcess_A"
+  ]
+}

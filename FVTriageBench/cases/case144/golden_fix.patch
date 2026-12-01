@@ -1,0 +1,11 @@
+--- a/cc_fall_through_register.sv
++++ b/cc_fall_through_register.sv
+@@ -45,7 +45,7 @@
+         .empty_o(fifo_empty),
+         .usage_o(),
+         .data_i (data_i),
+-        .push_i (valid_i),
++        .push_i (valid_i & ~fifo_full),
+         .data_o (data_o),
+         .pop_i  (ready_i & ~fifo_empty)
+     );

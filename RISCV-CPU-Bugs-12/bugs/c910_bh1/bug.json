@@ -1,0 +1,36 @@
+{
+  "id": "c910_bh1",
+  "core": "c910",
+  "design": "XuanTie C910 (OpenC910)",
+  "number": 1,
+  "top": "ct_top",
+  "file": "gen_rtl/iu/rtl/ct_iu_bju.v",
+  "unit": "branch/jump unit",
+  "instructions": "BLTU, BGEU",
+  "title": "Unsigned branch comparison ignores bit 63",
+  "description": "branch_bltu_taken compares bits [62:0] of the operands. BGEU is the inverse of the same signal.",
+  "trigger": "rs1 and rs2 differ in bit 63 and their low 63 bits compare the other way round: rs1[63] = 1, rs2[63] = 0 and rs1[62:0] < rs2[62:0] (BLTU wrongly taken, BGEU wrongly not taken), or rs1[63] = 0, rs2[63] = 1 and rs1[62:0] >= rs2[62:0] (BLTU wrongly not taken, BGEU wrongly taken). Nothing is visible when the branch offset is 4 (the taken target and the fall-through address are both pc + 4); with any other offset the core continues at the wrong one of pc + offset and pc + 4.",
+  "example": "rs1 = 0x8000000000000000, rs2 = 1: BLTU is taken, must not be.",
+  "buggy_lines": [
+    646
+  ],
+  "buggy_code": [
+    "assign branch_bltu_taken = (ex1_pipe2_src0[62:0] < ex1_pipe2_src1[62:0]);"
+  ],
+  "fixed_lines": [
+    646
+  ],
+  "fixed_code": [
+    "assign branch_bltu_taken = (ex1_pipe2_src0[63:0] < ex1_pipe2_src1[63:0]);"
+  ],
+  "fix_removes_lines": [],
+  "files": [
+    {
+      "path": "gen_rtl/iu/rtl/ct_iu_bju.v",
+      "sha256_baseline": "0548ffd26829f516eef3482c1478010fc0a593df3226ce12948fac18b0e52b14",
+      "sha256_buggy": "5c2c64d6413784d5dd3b64f1921a7a92bcf1b602a1589992c1d6bcec5925d19e",
+      "role": "bug"
+    }
+  ],
+  "inert_changes": {}
+}

@@ -1,0 +1,28 @@
+{
+  "case_id": "case135",
+  "dut": "cc_rr_arb_tree",
+  "bug_file": "cc_rr_arb_tree.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "implication_reversed",
+  "target_assertion": "gnt0",
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case135_buggy.log",
+  "jasper_log_fixed": "logs/case135_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "buggy_assert_totals": {
+    "total": 7,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The implication is reversed from 'grant out implies grant in' to 'grant in implies grant out'. The upstream may hold gnt_i high with no request outstanding, in which case no grant is issued. MISDIRECTING.",
+  "source_repo": "pulp-platform/common_cells",
+  "source_commit": "db42769334b4589b4b3fc671b34513bdb98be565"
+}

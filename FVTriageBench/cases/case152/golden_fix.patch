@@ -1,0 +1,11 @@
+--- a/cc_plru_tree.sv
++++ b/cc_plru_tree.sv
+@@ -123,8 +123,4 @@
+             "More than one bit set in PLRU output.")
+ `endif
+ 
+-  logic [3:0] fv_probe_v;
+-  logic       fv_probe_b;
+-  assign fv_probe_v = '0;
+-  assign fv_probe_b = fv_probe_v[9];
+ endmodule

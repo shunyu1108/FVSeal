@@ -1,0 +1,36 @@
+{
+  "case_id": "case153",
+  "dut": "cc_fifo",
+  "bug_file": "cc_fifo.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "reversed_part_select",
+  "failure_mode": "elaboration_error",
+  "error_code": "VERI-1165",
+  "error_summary": "part-select direction is opposite from prefix index direction",
+  "target_assertion": null,
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": null,
+  "shallow": false,
+  "cex_trace_length_jasper": null,
+  "buggy_assert_totals": {
+    "total": 0,
+    "cex": 0
+  },
+  "buggy_collateral_failures": [],
+  "buggy_status_dump": false,
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "fixed_assert_totals": {
+    "total": 9,
+    "proven": 9
+  },
+  "jasper_log_buggy": "logs/case153_buggy.log",
+  "jasper_log_fixed": "logs/case153_fixed.log",
+  "notes": "A part-select is written [2:5] against a vector declared [7:0], so the range runs against the prefix direction.",
+  "source_repo": "pulp-platform/common_cells",
+  "source_commit": "db42769334b4589b4b3fc671b34513bdb98be565"
+}

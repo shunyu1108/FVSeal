@@ -1,0 +1,11 @@
+--- a/prim_sum_tree.sv
++++ b/prim_sum_tree.sv
+@@ -82,7 +82,7 @@
+           // `sum` is not sized to hold the carry bit.
+           localparam int LocWidth = OutWidth + 1;
+           logic [LocWidth-1:0] loc_sum;
+-          assign loc_sum = LocWidth'(sum_tree[C0]);
++          assign loc_sum = LocWidth'(sum_tree[C1]) + LocWidth'(sum_tree[C0]);
+ 
+           // Saturation
+           assign sum = loc_sum[LocWidth-1] ? {OutWidth{1'b1}} : loc_sum[LocWidth-2:0];

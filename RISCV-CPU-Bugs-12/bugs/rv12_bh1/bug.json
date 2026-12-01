@@ -1,0 +1,43 @@
+{
+  "id": "rv12_bh1",
+  "core": "rv12",
+  "design": "RV12",
+  "number": 1,
+  "top": "riscv_top_ahb3lite",
+  "file": "rtl/verilog/core/ex/riscv_alu.sv",
+  "unit": "ALU (execute stage)",
+  "instructions": "SLT",
+  "title": "SLT computed as the sign of rs1 - rs2",
+  "description": "The register form of SLT returns the sign bit of the difference rs1 - rs2 (a helper wire `slt_diff`, added with the bug) instead of comparing the operands as signed numbers.",
+  "trigger": "rs1 and rs2 have different signs and rs1 - rs2 overflows. SLTI is not affected.",
+  "example": "rs1 = 0x7fffffff, rs2 = 0x80000000: the result is 1, must be 0. rs1 = 0x80000000, rs2 = 0x00000001: the result is 0, must be 1.",
+  "buggy_lines": [
+    121,
+    122,
+    159
+  ],
+  "buggy_code": [
+    "  logic [XLEN-1:0] slt_diff;",
+    "  assign slt_diff = opA_i - opB_i;",
+    "        {1'b?,SLT   }: alu_r_o <= slt_diff[XLEN-1] ? 'h1 : 'h0;"
+  ],
+  "fixed_lines": [
+    157
+  ],
+  "fixed_code": [
+    "        {1'b?,SLT   }: alu_r_o <= {~opA_i[XLEN-1],opA_i[XLEN-2:0]} < {~opB_i[XLEN-1],opB_i[XLEN-2:0]} ? 'h1 : 'h0;"
+  ],
+  "fix_removes_lines": [
+    121,
+    122
+  ],
+  "files": [
+    {
+      "path": "rtl/verilog/core/ex/riscv_alu.sv",
+      "sha256_baseline": "ec1ef5c9143a8c535f34ee923d04b8d8d3a5aa1cdd4e7096fc0ad2f62ca2812b",
+      "sha256_buggy": "4ef863f9573077f3c5e7cb9b95e9baeb7fc2b78e9708cbb634c367cf9770a577",
+      "role": "bug"
+    }
+  ],
+  "inert_changes": {}
+}

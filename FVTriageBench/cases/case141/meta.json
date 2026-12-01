@@ -1,0 +1,28 @@
+{
+  "case_id": "case141",
+  "dut": "cc_counter",
+  "bug_file": "cc_counter_properties.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "wrong_constant",
+  "target_assertion": "p_clear",
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case141_buggy.log",
+  "jasper_log_fixed": "logs/case141_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "buggy_assert_totals": {
+    "total": 7,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The property demands the counter reads all-ones after a synchronous clear, where the contract is all-zeroes. MISDIRECTING.",
+  "source_repo": "pulp-platform/common_cells",
+  "source_commit": "db42769334b4589b4b3fc671b34513bdb98be565"
+}

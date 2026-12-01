@@ -1,0 +1,11 @@
+--- a/gen_rtl/iu/rtl/ct_iu_bju.v
++++ b/gen_rtl/iu/rtl/ct_iu_bju.v
+@@ -643,7 +643,7 @@
+ //                              && (ex1_pipe2_src0[63]^~ex1_pipe2_src1[63])
+ //                              && (ex1_pipe2_src1[63:0] != 64'h8000000000000000);
+ 
+-assign branch_bltu_taken = (ex1_pipe2_src0[63:0] < ex1_pipe2_src1[63:0]);
++assign branch_bltu_taken = (ex1_pipe2_src0[62:0] < ex1_pipe2_src1[62:0]);
+ 
+ assign branch_bge_taken  = !branch_blt_taken;
+ 

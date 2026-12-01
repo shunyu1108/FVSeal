@@ -1,0 +1,20 @@
+--- a/rtl/verilog/core/ex/riscv_alu.sv
++++ b/rtl/verilog/core/ex/riscv_alu.sv
+@@ -118,6 +118,8 @@
+   /*
+    *
+    */
++  logic [XLEN-1:0] slt_diff;
++  assign slt_diff = opA_i - opB_i;
+   assign opA32   = opA_i[     31:0];
+   assign opB32   = opB_i[     31:0];
+   assign shamt   = opB_i[SBITS-1:0];
+@@ -154,7 +156,7 @@
+         {1'b0,SLLIW }: alu_r_o <= sext32(opA32 << shamt32); //RV64
+         {1'b0,SLLW  }: alu_r_o <= sext32(opA32 << shamt32); //RV64
+         {1'b?,SLTI  }: alu_r_o <= {~opA_i[XLEN-1],opA_i[XLEN-2:0]} < {~opB_i[XLEN-1],opB_i[XLEN-2:0]} ? 'h1 : 'h0;
+-        {1'b?,SLT   }: alu_r_o <= {~opA_i[XLEN-1],opA_i[XLEN-2:0]} < {~opB_i[XLEN-1],opB_i[XLEN-2:0]} ? 'h1 : 'h0;
++        {1'b?,SLT   }: alu_r_o <= slt_diff[XLEN-1] ? 'h1 : 'h0;
+         {1'b?,SLTIU }: alu_r_o <= opA_i < opB_i ? 'h1 : 'h0;
+         {1'b?,SLTU  }: alu_r_o <= opA_i < opB_i ? 'h1 : 'h0;
+         {1'b?,SRLI  }: alu_r_o <= opA_i >> shamt;

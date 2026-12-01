@@ -1,0 +1,10 @@
+--- a/aes_sel_buf_chk.sv
++++ b/aes_sel_buf_chk.sv
+@@ -159,6 +159,6 @@
+   ////////////////
+ 
+   // We only have generic sparse encodings defined for certain mux input numbers (see aes_pkg.sv).
+-  `ASSERT_INIT(AesSelBufChkNum, Num inside {3, 4, 6})
++  `ASSERT_INIT(AesSelBufChkNum, Num inside {2, 3, 4, 6})
+ 
+ endmodule

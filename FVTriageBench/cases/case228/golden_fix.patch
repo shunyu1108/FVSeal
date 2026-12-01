@@ -1,0 +1,20 @@
+--- a/keymgr_ctrl.sv
++++ b/keymgr_ctrl.sv
+@@ -549,7 +549,7 @@
+         op_req = op_start_i;
+ 
+         // when advancing select creator data, otherwise use random input
+-        stage_sel_o = advance_sel ? Creator : Creator;
++        stage_sel_o = advance_sel ? Creator : Disable;
+         invalid_op = op_start_i & ~(advance_sel | disable_sel);
+ 
+         if (!en_i || inv_state) begin
+@@ -873,7 +873,7 @@
+   // All commands are legal, so select disable only if operation is disable
+   `ASSERT(GeneralLegalCommands_A, op_start_i & en_i &
+                                   state_q inside {StCtrlCreatorRootKey, StCtrlOwnerIntKey} &
+-                                  !(op_i inside {OpDisable}) |-> stage_sel_o == Disable)
++                                  (op_i inside {OpDisable}) |-> stage_sel_o == Disable)
+ 
+   `ASSERT(OwnerLegalCommands_A, op_start_i & en_i & state_q inside {StCtrlOwnerKey} &
+                                 (op_i inside {OpAdvance, OpDisable}) |-> stage_sel_o == Disable)

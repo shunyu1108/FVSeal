@@ -1,0 +1,11 @@
+--- a/cc_rr_arb_tree.sv
++++ b/cc_rr_arb_tree.sv
+@@ -276,7 +276,7 @@
+     `ASSERT(hot_one, $onehot0(gnt_o), clk_i, !rst_ni || clr_i,
+             "Grant signal must be hot1 or zero.")
+ 
+-    `ASSERT(gnt0, gnt_i |-> |gnt_o, clk_i, !rst_ni || clr_i, "Grant out implies grant in.")
++    `ASSERT(gnt0, |gnt_o |-> gnt_i, clk_i, !rst_ni || clr_i, "Grant out implies grant in.")
+ 
+     `ASSERT(gnt1, req_o |-> gnt_i |-> |gnt_o, clk_i, !rst_ni || clr_i,
+             "Req out and grant in implies grant out.")

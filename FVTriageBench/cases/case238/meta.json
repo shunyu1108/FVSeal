@@ -1,0 +1,132 @@
+{
+  "case_id": "case238",
+  "dut": "prim_diff_decode",
+  "bug_file": "prim_diff_decode.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:inverted_sigint_gating+sva_wrong_signal_referenced",
+  "target_assertion": [
+    "EventCheck_A",
+    "RiseCheck_A",
+    "SigintEventCheck_A",
+    "SigintFallCheck_A",
+    "SigintRiseCheck_A"
+  ],
+  "lines_changed": [
+    "prim_diff_decode.sv:229",
+    "prim_diff_decode.sv:255"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case238_buggy.log",
+  "jasper_log_fixed": "logs/case238_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "target_cex_instances": [
+    "<embedded>::prim_diff_decode_tb.i_sync.SigintEventCheck_A",
+    "<embedded>::prim_diff_decode_tb.i_sync.SigintRiseCheck_A",
+    "<embedded>::prim_diff_decode_tb.i_sync.SigintFallCheck_A",
+    "<embedded>::prim_diff_decode_tb.i_sync.gen_sync_assert.RiseCheck_A",
+    "<embedded>::prim_diff_decode_tb.i_sync.gen_sync_assert.EventCheck_A",
+    "<embedded>::prim_diff_decode_tb.i_async.SigintFallCheck_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 6,
+    "proven": 17
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (rise_o is gated on sigint_o instead of ~sigint_o, so a rise event is emitted exactly while a signal-integrity error is flagged. The brief asked to invert the sigint DETECTION polarity; that cannot break this assertion, because rise_o/fall_o are gated by the same sigint_o that the assertion tests, so the property holds structurally for either detection polarity. Inverting the gating polarity is the nearest edit that does break it.) AND one assertion defect (The assertion tests !level_o instead of !fall_o; level_o is held at its previous value during sigint and is high whenever the last decoded level was high. REDESIGNED (the withdrawn attempt is not shipped).) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "different",
+  "coi_kind": "independent",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case14",
+      "file": "prim_diff_decode.sv",
+      "category": "inverted_sigint_gating",
+      "notes": "rise_o is gated on sigint_o instead of ~sigint_o, so a rise event is emitted exactly while a signal-integrity error is flagged. The brief asked to invert the sigint DETECTION polarity; that cannot break this assertion, because rise_o/fall_o are gated by the same sigint_o that the assertion tests, so the property holds structurally for either detection polarity. Inverting the gating polarity is the nearest edit that does break it.",
+      "lines_changed": [
+        "prim_diff_decode.sv:229"
+      ],
+      "driven_signals": [
+        "rise_o"
+      ],
+      "fails_alone": [
+        "EventCheck_A",
+        "RiseCheck_A",
+        "SigintEventCheck_A",
+        "SigintRiseCheck_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case18",
+      "file": "prim_diff_decode.sv",
+      "category": "sva_wrong_signal_referenced",
+      "notes": "The assertion tests !level_o instead of !fall_o; level_o is held at its previous value during sigint and is high whenever the last decoded level was high. REDESIGNED (the withdrawn attempt is not shipped).",
+      "lines_changed": [
+        "prim_diff_decode.sv:255"
+      ],
+      "mutated_assertions": [
+        "SigintFallCheck_A"
+      ],
+      "fails_alone": [
+        "SigintFallCheck_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "different",
+    "rtl_defect_in_cone_of": {},
+    "rtl_defect_outside_cone_of": [
+      "SigintFallCheck_A"
+    ],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "EventCheck_A",
+      "RiseCheck_A",
+      "SigintEventCheck_A",
+      "SigintRiseCheck_A"
+    ],
+    "failing_sva_defect_alone": [
+      "SigintFallCheck_A"
+    ],
+    "failing_both": [
+      "EventCheck_A",
+      "RiseCheck_A",
+      "SigintEventCheck_A",
+      "SigintFallCheck_A",
+      "SigintRiseCheck_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case238_half_rtl_fixed.log",
+    "failing": [
+      "SigintFallCheck_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case238_half_sva_fixed.log",
+    "failing": [
+      "EventCheck_A",
+      "RiseCheck_A",
+      "SigintEventCheck_A",
+      "SigintRiseCheck_A"
+    ]
+  }
+}

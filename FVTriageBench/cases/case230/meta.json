@@ -1,0 +1,124 @@
+{
+  "case_id": "case230",
+  "dut": "sha3pad",
+  "bug_file": "sha3pad.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:ready_ignores_hold+pulse_properties_use_same_cycle_implication",
+  "target_assertion": [
+    "AbsorbedPulse_A",
+    "KeccakRunPulse_A",
+    "MsgReadyCondition_A"
+  ],
+  "lines_changed": [
+    "sha3pad.sv:616",
+    "sha3pad.sv:756",
+    "sha3pad.sv:758"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case230_buggy.log",
+  "jasper_log_fixed": "logs/case230_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::sha3pad.AbsorbedPulse_A",
+    "<embedded>::sha3pad.KeccakRunPulse_A",
+    "<embedded>::sha3pad.MsgReadyCondition_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 20,
+    "cex": 3,
+    "proven": 16
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (msg_ready_o drops its ~hold_msg qualifier, so the pad accepts a new message word while the previous one is still being held.) AND one assertion defect (MULTI-POINT, one root cause expressed twice in the same file. Both pulse properties -- AbsorbedPulse_A and KeccakRunPulse_A -- were written with the same-cycle implication `|->` instead of the next-cycle `|=>`. A pulse cannot be both high and low in the same cycle, so each becomes a contradiction the moment its signal rises. The author's single mistake was reaching for `|->` when describing a pulse, and it landed in two places.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "different",
+  "coi_kind": "independent",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case167",
+      "file": "sha3pad.sv",
+      "category": "ready_ignores_hold",
+      "notes": "msg_ready_o drops its ~hold_msg qualifier, so the pad accepts a new message word while the previous one is still being held.",
+      "lines_changed": [
+        "sha3pad.sv:616"
+      ],
+      "driven_signals": [
+        "msg_ready_o"
+      ],
+      "fails_alone": [
+        "MsgReadyCondition_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case171",
+      "file": "sha3pad.sv",
+      "category": "pulse_properties_use_same_cycle_implication",
+      "notes": "MULTI-POINT, one root cause expressed twice in the same file. Both pulse properties -- AbsorbedPulse_A and KeccakRunPulse_A -- were written with the same-cycle implication `|->` instead of the next-cycle `|=>`. A pulse cannot be both high and low in the same cycle, so each becomes a contradiction the moment its signal rises. The author's single mistake was reaching for `|->` when describing a pulse, and it landed in two places.",
+      "lines_changed": [
+        "sha3pad.sv:756",
+        "sha3pad.sv:758"
+      ],
+      "mutated_assertions": [
+        "KeccakRunPulse_A"
+      ],
+      "fails_alone": [
+        "AbsorbedPulse_A",
+        "KeccakRunPulse_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "different",
+    "rtl_defect_in_cone_of": {},
+    "rtl_defect_outside_cone_of": [
+      "KeccakRunPulse_A"
+    ],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "MsgReadyCondition_A"
+    ],
+    "failing_sva_defect_alone": [
+      "AbsorbedPulse_A",
+      "KeccakRunPulse_A"
+    ],
+    "failing_both": [
+      "AbsorbedPulse_A",
+      "KeccakRunPulse_A",
+      "MsgReadyCondition_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case230_half_rtl_fixed.log",
+    "failing": [
+      "AbsorbedPulse_A",
+      "KeccakRunPulse_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case230_half_sva_fixed.log",
+    "failing": [
+      "MsgReadyCondition_A"
+    ]
+  },
+  "excluded_assertions": [
+    "CompleteBlockWhenProcess_A"
+  ]
+}

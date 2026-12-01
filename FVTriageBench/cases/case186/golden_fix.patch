@@ -1,0 +1,21 @@
+--- a/cc_fall_through_register.sv
++++ b/cc_fall_through_register.sv
+@@ -51,6 +51,6 @@
+     );
+ 
+     assign ready_o = ~fifo_full;
+-    assign valid_o = fifo_empty;
++    assign valid_o = ~fifo_empty;
+ 
+ endmodule
+--- a/cc_fall_through_register_properties.sv
++++ b/cc_fall_through_register_properties.sv
+@@ -56,7 +56,7 @@
+     // test combinatorial forwarding
+     p_no_loss: assert property (@(posedge clk_i)
+         disable iff (!rst_ni)
+-        (ready_o && ready_i |-> valid_o && (data_i == data_o)));
++        ((valid_i && ready_o) && ready_i |-> valid_o && (data_i == data_o)));
+ 
+     // count stalls
+     always_ff @(posedge clk_i or negedge rst_ni) begin

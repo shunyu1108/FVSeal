@@ -1,0 +1,31 @@
+--- a/rom_ctrl_counter.sv
++++ b/rom_ctrl_counter.sv
+@@ -52,7 +52,7 @@
+ 
+   // The number of ROM entries that should be hashed. We assume there are at least 2, so that we can
+   // register the data_last_nontop_o signal.
+-  localparam int RomNonTopCount = RomDepth - RomTopCount - 1;
++  localparam int RomNonTopCount = RomDepth - RomTopCount;
+ 
+   `ASSERT_INIT(TopCountValid_A, 1 <= RomTopCount && RomTopCount < RomDepth)
+   `ASSERT_INIT(NonTopCountValid_A, 2 <= RomNonTopCount)
+--- a/rom_ctrl_fsm.sv
++++ b/rom_ctrl_fsm.sv
+@@ -100,7 +100,7 @@
+   localparam int AW = vbits(RomDepth);
+   localparam int TAW = vbits(TopCount);
+ 
+-  localparam int unsigned TopStartAddrInt = RomDepth - TopCount - 1;
++  localparam int unsigned TopStartAddrInt = RomDepth - TopCount;
+   localparam bit [AW-1:0] TopStartAddr    = TopStartAddrInt[0 +: AW];
+ 
+   // The counter / address generator
+@@ -321,7 +321,7 @@
+ 
+   // The "last" flag is signalled when we're reading the last word in the first part of the ROM. As
+   // a quick consistency check, this should only happen when the "valid" flag is also high.
+-  `ASSERT(LastImpliesValid_A, kmac_rom_last_o |=> kmac_rom_vld_o,
++  `ASSERT(LastImpliesValid_A, kmac_rom_last_o |-> kmac_rom_vld_o,
+           clk_i, !rst_ni || (state_q == Invalid))
+ 
+   // Start the checker when transitioning into the "Checking" state

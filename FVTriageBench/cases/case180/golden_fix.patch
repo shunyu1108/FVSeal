@@ -1,0 +1,20 @@
+--- a/prim_onehot_check.sv
++++ b/prim_onehot_check.sv
+@@ -105,7 +105,7 @@
+   ///////////////////
+ 
+   logic enable_err, addr_err, oh0_err;
+-  assign err_o = oh0_err || enable_err;
++  assign err_o = oh0_err || enable_err || addr_err;
+ 
+   // Check that no more than 1 bit is set in the vector.
+   assign oh0_err = err_tree[0];
+@@ -129,7 +129,7 @@
+ 
+   // Check that the set bit is actually in the correct position.
+   if (AddrCheck) begin : gen_addr_check_strict
+-    assign addr_err = or_tree[0] & and_tree[0];
++    assign addr_err = or_tree[0] ^ and_tree[0];
+     `ASSERT(AddrCheck_A, oh_i[addr_i] != (|oh_i) |-> err_o)
+   end else begin : gen_no_addr_check_strict
+     logic unused_and_tree;

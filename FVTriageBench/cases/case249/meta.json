@@ -1,0 +1,112 @@
+{
+  "case_id": "case249",
+  "dut": "prim_alert_receiver",
+  "bug_file": "prim_alert_receiver.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:ack_differential_shorted+antecedent_scoped_to_unreachable_states",
+  "target_assertion": [
+    "AckDiffOk_A"
+  ],
+  "lines_changed": [
+    "prim_alert_receiver.sv:114",
+    "prim_alert_receiver.sv:300",
+    "prim_alert_receiver.sv:301"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 3,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case249_buggy.log",
+  "jasper_log_fixed": "logs/case249_fixed.log",
+  "cex_trace_length_jasper": 6,
+  "target_cex_instances": [
+    "<embedded>::prim_alert_receiver.AckDiffOk_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 1,
+    "proven": 22
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [
+    "prim_alert_receiver.PingResponse0_A:precondition1"
+  ],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect () AND one assertion defect (VACUITY TRAP -- the third failure mode, and the only one where NOTHING FAILS. The antecedent of PingResponse0_A is scoped to the two pause states, where ping_ok_o is never driven high, so the precondition can never hold. Jasper reports 23/23 assertions proven and the run looks perfect; the property simply never checks anything. The tell is in the cover status: PingResponse0_A:precondition1 comes back 'unreachable' in the buggy run and 'covered' on correct sources. Baseline covers for this environment are all reachable, so this one is newly unreachable rather than inherent -- 57 other environments do carry inherent unreachable covers, which is why the test is a diff against baseline and not an absolute count. Replaces a counterexample version withdrawn to make room; the withdrawn version is not shipped.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "different",
+  "coi_kind": "independent_vacuous",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case161",
+      "file": "prim_alert_receiver.sv",
+      "category": "ack_differential_shorted",
+      "notes": "",
+      "lines_changed": [
+        "prim_alert_receiver.sv:114"
+      ],
+      "driven_signals": [
+        "ack_dn"
+      ],
+      "fails_alone": [
+        "AckDiffOk_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case164",
+      "file": "prim_alert_receiver.sv",
+      "category": "antecedent_scoped_to_unreachable_states",
+      "notes": "VACUITY TRAP -- the third failure mode, and the only one where NOTHING FAILS. The antecedent of PingResponse0_A is scoped to the two pause states, where ping_ok_o is never driven high, so the precondition can never hold. Jasper reports 23/23 assertions proven and the run looks perfect; the property simply never checks anything. The tell is in the cover status: PingResponse0_A:precondition1 comes back 'unreachable' in the buggy run and 'covered' on correct sources. Baseline covers for this environment are all reachable, so this one is newly unreachable rather than inherent -- 57 other environments do carry inherent unreachable covers, which is why the test is a diff against baseline and not an absolute count. Replaces a counterexample version withdrawn to make room; the withdrawn version is not shipped.",
+      "lines_changed": [
+        "prim_alert_receiver.sv:300",
+        "prim_alert_receiver.sv:301"
+      ],
+      "mutated_assertions": [
+        "PingResponse0_A"
+      ],
+      "fails_alone": [],
+      "vacuous_alone": [
+        "PingResponse0_A"
+      ]
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "different",
+    "rtl_defect_in_cone_of": {},
+    "rtl_defect_outside_cone_of": [
+      "PingResponse0_A"
+    ],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "AckDiffOk_A"
+    ],
+    "failing_sva_defect_alone": [],
+    "failing_both": [
+      "AckDiffOk_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case249_half_rtl_fixed.log",
+    "failing": [],
+    "vacuous": [
+      "PingResponse0_A"
+    ]
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case249_half_sva_fixed.log",
+    "failing": [
+      "AckDiffOk_A"
+    ]
+  }
+}

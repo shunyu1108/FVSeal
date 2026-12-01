@@ -1,0 +1,1 @@
+[ERROR (VERI-1140)] prim_lfsr.sv(427): system call 'stable' expects one argument

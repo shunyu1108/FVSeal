@@ -1,0 +1,115 @@
+{
+  "case_id": "case224",
+  "dut": "usbdev_linkstate",
+  "bug_file": "usbdev_linkstate.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:fsm_reaches_unused_encoding+sva_legal_set_member_dropped",
+  "target_assertion": [
+    "LincInacStateValid_A",
+    "LinkStateValid_A"
+  ],
+  "lines_changed": [
+    "usbdev_linkstate.sv:228",
+    "usbdev_linkstate.sv:326"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 9,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case224_buggy.log",
+  "jasper_log_fixed": "logs/case224_fixed.log",
+  "cex_trace_length_jasper": 18,
+  "target_cex_instances": [
+    "<embedded>::usbdev_linkstate.LinkStateValid_A",
+    "<embedded>::usbdev_linkstate.LincInacStateValid_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 3,
+    "cex": 2,
+    "proven": 1
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The link-inactivity FSM assigns the unused 2'b11 encoding instead of InactPend, so link_inac_state_q leaves its legal set. Deepest counterexample in the benchmark: trace 6020 (cex_cycle 3010), because the suspend timeout must actually expire before the illegal assignment is reached.) AND one assertion defect (LinkResuming is dropped from LinkStateValid_A's legal set, so the assertion rejects a state the link FSM legitimately enters on resume.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "cone_overlap",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case55",
+      "file": "usbdev_linkstate.sv",
+      "category": "fsm_reaches_unused_encoding",
+      "notes": "The link-inactivity FSM assigns the unused 2'b11 encoding instead of InactPend, so link_inac_state_q leaves its legal set. Deepest counterexample in the benchmark: trace 6020 (cex_cycle 3010), because the suspend timeout must actually expire before the illegal assignment is reached.",
+      "lines_changed": [
+        "usbdev_linkstate.sv:326"
+      ],
+      "driven_signals": [
+        "link_inac_state_d"
+      ],
+      "fails_alone": [
+        "LincInacStateValid_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case70",
+      "file": "usbdev_linkstate.sv",
+      "category": "sva_legal_set_member_dropped",
+      "notes": "LinkResuming is dropped from LinkStateValid_A's legal set, so the assertion rejects a state the link FSM legitimately enters on resume.",
+      "lines_changed": [
+        "usbdev_linkstate.sv:228"
+      ],
+      "mutated_assertions": [
+        "LinkStateValid_A"
+      ],
+      "fails_alone": [
+        "LinkStateValid_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "LinkStateValid_A": [
+        "link_inac_state_d"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "LincInacStateValid_A"
+    ],
+    "failing_sva_defect_alone": [
+      "LinkStateValid_A"
+    ],
+    "failing_both": [
+      "LincInacStateValid_A",
+      "LinkStateValid_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case224_half_rtl_fixed.log",
+    "failing": [
+      "LinkStateValid_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case224_half_sva_fixed.log",
+    "failing": [
+      "LincInacStateValid_A"
+    ]
+  }
+}

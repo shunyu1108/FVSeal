@@ -1,0 +1,119 @@
+{
+  "case_id": "case214",
+  "dut": "tlul_sram_byte",
+  "bug_file": "tlul_sram_byte.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:wrong_reduction_operator+wrong_consequent",
+  "target_assertion": [
+    "ByteAccessStateChange_A"
+  ],
+  "lines_changed": [
+    "tlul_sram_byte.sv:166",
+    "tlul_sram_byte.sv:865"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case214_buggy.log",
+  "jasper_log_fixed": "logs/case214_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::tlul_sram_byte.gen_integ_handling.ByteAccessStateChange_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 12,
+    "cex": 1,
+    "proven": 8
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (byte_wr_txn uses ~|tl_i.a_mask instead of ~&tl_i.a_mask, so only an all-zero byte mask counts as a sub-word write. A genuine partial-mask write is not recognised as one and skips the read-modify-write path entirely. ENV CAVEAT: this environment is PARTIAL - its pristine baseline is 8/12.) AND one assertion defect (The consequent names StWriteCmd where the FSM must first enter StWaitRd: the property demands a sub-word write issue its merged write immediately, skipping the read half of the read-modify-write. The RTL correctly reads first. STRENGTHENING. ENV CAVEAT: this environment is PARTIAL - its pristine baseline is 8/12.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "shared_failure",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case96",
+      "file": "tlul_sram_byte.sv",
+      "category": "wrong_reduction_operator",
+      "notes": "byte_wr_txn uses ~|tl_i.a_mask instead of ~&tl_i.a_mask, so only an all-zero byte mask counts as a sub-word write. A genuine partial-mask write is not recognised as one and skips the read-modify-write path entirely. ENV CAVEAT: this environment is PARTIAL - its pristine baseline is 8/12.",
+      "lines_changed": [
+        "tlul_sram_byte.sv:166"
+      ],
+      "driven_signals": [
+        "byte_wr_txn"
+      ],
+      "fails_alone": [
+        "ByteAccessStateChange_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case95",
+      "file": "tlul_sram_byte.sv",
+      "category": "wrong_consequent",
+      "notes": "The consequent names StWriteCmd where the FSM must first enter StWaitRd: the property demands a sub-word write issue its merged write immediately, skipping the read half of the read-modify-write. The RTL correctly reads first. STRENGTHENING. ENV CAVEAT: this environment is PARTIAL - its pristine baseline is 8/12.",
+      "lines_changed": [
+        "tlul_sram_byte.sv:865"
+      ],
+      "mutated_assertions": [
+        "ByteAccessStateChange_A"
+      ],
+      "fails_alone": [
+        "ByteAccessStateChange_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "ByteAccessStateChange_A": [
+        "byte_wr_txn"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [
+      "ByteAccessStateChange_A"
+    ],
+    "failing_rtl_defect_alone": [
+      "ByteAccessStateChange_A"
+    ],
+    "failing_sva_defect_alone": [
+      "ByteAccessStateChange_A"
+    ],
+    "failing_both": [
+      "ByteAccessStateChange_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case214_half_rtl_fixed.log",
+    "failing": [
+      "ByteAccessStateChange_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case214_half_sva_fixed.log",
+    "failing": [
+      "ByteAccessStateChange_A"
+    ]
+  },
+  "excluded_assertions": [
+    "ReadbackDataImmediatelyAvailable_A",
+    "WRCollisionDuringReadBack_A",
+    "WrReadBackInitPendingTxn_A"
+  ]
+}

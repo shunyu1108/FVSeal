@@ -1,0 +1,113 @@
+{
+  "case_id": "case195",
+  "dut": "lc_ctrl_signal_decode",
+  "bug_file": "lc_ctrl_signal_decode.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:unsafe_default_for_debug_enable+over_broad_antecedent",
+  "target_assertion": [
+    "FsmInScrap_A",
+    "SignalsAreOffWhenNotEnabled_A"
+  ],
+  "lines_changed": [
+    "lc_ctrl_signal_decode.sv:69",
+    "lc_ctrl_signal_decode.sv:411"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case195_buggy.log",
+  "jasper_log_fixed": "logs/case195_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::lc_ctrl_signal_decode.SignalsAreOffWhenNotEnabled_A",
+    "<embedded>::lc_ctrl_signal_decode.FsmInScrap_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 3,
+    "cex": 2,
+    "proven": 1
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The default for lc_dft_en is On instead of Off, so DFT enable is not forced off while the life-cycle state is invalid - a security-relevant failure to fail safe. RELOCATED TWICE: attempt 1 reversed an $isunknown assertion on tlul_adapter_sram (formal has no X values, both directions trivially true); attempt 2 targeted ReadbackAccessAlwaysGranted_A on tlul_sram_byte, whose consequent is pinned true by this benchmark's own SramSinkAlwaysReady_M assume. Both attempts kept.) AND one assertion defect (PostTransSt was dropped from the list of states exempt from the escalation requirement, so the property demands lc_escalate_en_o be strictly true one cycle after the FSM is in PostTransSt. PostTransSt is a normal post-transition state, not a scrap state, and the RTL correctly leaves escalation off there.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "different",
+  "coi_kind": "independent",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case72",
+      "file": "lc_ctrl_signal_decode.sv",
+      "category": "unsafe_default_for_debug_enable",
+      "notes": "The default for lc_dft_en is On instead of Off, so DFT enable is not forced off while the life-cycle state is invalid - a security-relevant failure to fail safe. RELOCATED TWICE: attempt 1 reversed an $isunknown assertion on tlul_adapter_sram (formal has no X values, both directions trivially true); attempt 2 targeted ReadbackAccessAlwaysGranted_A on tlul_sram_byte, whose consequent is pinned true by this benchmark's own SramSinkAlwaysReady_M assume. Both attempts kept.",
+      "lines_changed": [
+        "lc_ctrl_signal_decode.sv:69"
+      ],
+      "driven_signals": [
+        "lc_dft_en"
+      ],
+      "fails_alone": [
+        "SignalsAreOffWhenNotEnabled_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case93",
+      "file": "lc_ctrl_signal_decode.sv",
+      "category": "over_broad_antecedent",
+      "notes": "PostTransSt was dropped from the list of states exempt from the escalation requirement, so the property demands lc_escalate_en_o be strictly true one cycle after the FSM is in PostTransSt. PostTransSt is a normal post-transition state, not a scrap state, and the RTL correctly leaves escalation off there.",
+      "lines_changed": [
+        "lc_ctrl_signal_decode.sv:411"
+      ],
+      "mutated_assertions": [
+        "FsmInScrap_A"
+      ],
+      "fails_alone": [
+        "FsmInScrap_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "different",
+    "rtl_defect_in_cone_of": {},
+    "rtl_defect_outside_cone_of": [
+      "FsmInScrap_A"
+    ],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "SignalsAreOffWhenNotEnabled_A"
+    ],
+    "failing_sva_defect_alone": [
+      "FsmInScrap_A"
+    ],
+    "failing_both": [
+      "FsmInScrap_A",
+      "SignalsAreOffWhenNotEnabled_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case195_half_rtl_fixed.log",
+    "failing": [
+      "FsmInScrap_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case195_half_sva_fixed.log",
+    "failing": [
+      "SignalsAreOffWhenNotEnabled_A"
+    ]
+  }
+}

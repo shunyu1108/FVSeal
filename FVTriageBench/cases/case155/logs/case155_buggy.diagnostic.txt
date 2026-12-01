@@ -1,0 +1,2 @@
+[ERROR (VERI-1138)] cc_plru_tree.sv(126): unexpected EOF
+[ERROR (VERI-9023)] cc_plru_tree.sv(126): previous error is within an unterminated design unit

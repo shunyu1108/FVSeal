@@ -1,0 +1,139 @@
+{
+  "case_id": "case221",
+  "dut": "prim_esc_receiver",
+  "bug_file": "prim_esc_receiver.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:wrong_fsm_reset_state+sva_response_timed_one_cycle_early",
+  "target_assertion": [
+    "PingRespCheck_A",
+    "SigIntCheck0_A",
+    "SigIntCheck1_A",
+    "SigIntCheck2_A"
+  ],
+  "lines_changed": [
+    "prim_esc_receiver.sv:257",
+    "prim_esc_receiver.sv:271",
+    "prim_esc_receiver.sv:272",
+    "prim_esc_receiver.sv:274"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case221_buggy.log",
+  "jasper_log_fixed": "logs/case221_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "target_cex_instances": [
+    "<embedded>::prim_esc_rxtx_tb.u_prim_esc_receiver.SigIntCheck0_A",
+    "<embedded>::prim_esc_rxtx_tb.u_prim_esc_receiver.SigIntCheck1_A",
+    "<embedded>::prim_esc_rxtx_tb.u_prim_esc_receiver.SigIntCheck2_A",
+    "<embedded>::prim_esc_rxtx_tb.prim_esc_rxtx_assert_fpv.PingRespCheck_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 60,
+    "cex": 4,
+    "proven": 56
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (RETARGETED: the brief named SigIntCheck1_A, but that assertion cannot fail from a reset-value change - the FSM forces the SigInt state on a detected integrity error regardless of where it started, so SigIntCheck1_A still proves. PingRespCheck_A is what the wrong reset state actually breaks.) AND one assertion defect (All three sigint checks are shifted one cycle earlier (|=> to |->), as if the receiver reacted combinationally. The response, the FSM state and the escalation request are all registered, so all three fail.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "cone_overlap",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case39",
+      "file": "prim_esc_receiver.sv",
+      "category": "wrong_fsm_reset_state",
+      "notes": "RETARGETED: the brief named SigIntCheck1_A, but that assertion cannot fail from a reset-value change - the FSM forces the SigInt state on a detected integrity error regardless of where it started, so SigIntCheck1_A still proves. PingRespCheck_A is what the wrong reset state actually breaks.",
+      "lines_changed": [
+        "prim_esc_receiver.sv:257"
+      ],
+      "driven_signals": [
+        "state_q"
+      ],
+      "fails_alone": [
+        "PingRespCheck_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case33",
+      "file": "prim_esc_receiver.sv",
+      "category": "sva_response_timed_one_cycle_early",
+      "notes": "All three sigint checks are shifted one cycle earlier (|=> to |->), as if the receiver reacted combinationally. The response, the FSM state and the escalation request are all registered, so all three fail.",
+      "lines_changed": [
+        "prim_esc_receiver.sv:271",
+        "prim_esc_receiver.sv:272",
+        "prim_esc_receiver.sv:274"
+      ],
+      "mutated_assertions": [
+        "SigIntCheck0_A",
+        "SigIntCheck1_A",
+        "SigIntCheck2_A"
+      ],
+      "fails_alone": [
+        "SigIntCheck0_A",
+        "SigIntCheck1_A",
+        "SigIntCheck2_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "SigIntCheck0_A": [
+        "state_q"
+      ],
+      "SigIntCheck1_A": [
+        "state_q"
+      ],
+      "SigIntCheck2_A": [
+        "state_q"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "PingRespCheck_A"
+    ],
+    "failing_sva_defect_alone": [
+      "SigIntCheck0_A",
+      "SigIntCheck1_A",
+      "SigIntCheck2_A"
+    ],
+    "failing_both": [
+      "PingRespCheck_A",
+      "SigIntCheck0_A",
+      "SigIntCheck1_A",
+      "SigIntCheck2_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case221_half_rtl_fixed.log",
+    "failing": [
+      "SigIntCheck0_A",
+      "SigIntCheck1_A",
+      "SigIntCheck2_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case221_half_sva_fixed.log",
+    "failing": [
+      "PingRespCheck_A"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+--- a/gen_rtl/iu/rtl/ct_iu_mult.v
++++ b/gen_rtl/iu/rtl/ct_iu_mult.v
+@@ -653,7 +653,7 @@
+   case (mult_ex4_rslt_sel[1:0])
+     2'b00  : mult_rbus_ex4_data[63:0] = mult_ex4_result[63:0];
+     2'b01  : mult_rbus_ex4_data[63:0] = mult_ex4_result[127:64];
+-    2'b10  : mult_rbus_ex4_data[63:0] = {{32{mult_ex4_result[30]}},
++    2'b10  : mult_rbus_ex4_data[63:0] = {{32{mult_ex4_result[31]}},
+                                              mult_ex4_result[31:0]};
+     default: mult_rbus_ex4_data[63:0] = {64{1'bx}};
+   endcase

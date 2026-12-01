@@ -1,0 +1,11 @@
+--- a/rtl/verilog/core/ex/riscv_lsu.sv
++++ b/rtl/verilog/core/ex/riscv_lsu.sv
+@@ -285,7 +285,7 @@
+     //memory write data
+     always_comb
+       casex ( opcR )
+-        SB     : d = opB_i[ 7:0] << (8* {adr[1],1'b0});
++        SB     : d = opB_i[ 7:0] << (8* adr[1:0]);
+         SH     : d = opB_i[15:0] << (8* adr[1:0]);
+         SW     : d = opB_i;
+         default: d = 'hx;

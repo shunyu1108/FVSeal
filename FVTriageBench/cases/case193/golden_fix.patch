@@ -1,0 +1,20 @@
+--- a/hmac_core.sv
++++ b/hmac_core.sv
+@@ -430,7 +430,7 @@
+       end
+ 
+       StOPad: begin
+-        sel_rdata   = sel_rdata_t'(2'b11);
++        sel_rdata   = SelOPad;
+         fifo_wsel_o = 1'b1; // Remained HMAC select to indicate HMAC is in second stage
+ 
+         if (txcnt_eq_blksz) begin
+@@ -499,7 +499,7 @@
+   ////////////////
+ 
+   `ASSERT(ValidSelRdata_A, hmac_en_i |-> sel_rdata inside {SelIPad, SelOPad, SelFifo})
+-  `ASSERT(ValidDigestSize_A, (hmac_en_i && (sel_msglen == SelIPadMsg)) |->
++  `ASSERT(ValidDigestSize_A, (hmac_en_i && (sel_msglen == SelOPadMsg)) |->
+       digest_size_i inside {SHA2_256, SHA2_384, SHA2_512})
+ 
+ endmodule

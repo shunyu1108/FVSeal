@@ -1,0 +1,11 @@
+--- a/hmac_core.sv
++++ b/hmac_core.sv
+@@ -7,7 +7,7 @@
+ `include "prim_assert.sv"
+ 
+ module hmac_core import prim_sha2_pkg::*; (
+-  input fv_renamed_clk,
++  input clk_i,
+   input rst_ni,
+ 
+   input [1023:0]      secret_key_i, // {word0, word1, ..., word7}

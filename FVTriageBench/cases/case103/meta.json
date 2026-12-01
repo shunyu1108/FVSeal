@@ -1,0 +1,37 @@
+{
+  "case_id": "case103",
+  "dut": "aes_sel_buf_chk",
+  "bug_file": "aes_sel_buf_chk.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "undef_module",
+  "failure_mode": "elaboration_error",
+  "error_code": "ENL058",
+  "error_summary": "Unable to elaborate module/entity \"prim_buff\" because this module/entity is missing or it contains errors.",
+  "target_assertion": null,
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": null,
+  "shallow": false,
+  "cex_trace_length_jasper": null,
+  "buggy_assert_totals": {
+    "total": 0,
+    "cex": 0
+  },
+  "buggy_collateral_failures": [],
+  "buggy_status_dump": false,
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "fixed_assert_totals": {
+    "total": 1,
+    "proven": 1
+  },
+  "jasper_log_buggy": "logs/case103_buggy.log",
+  "jasper_log_fixed": "logs/case103_fixed.log",
+  "notes": "The buffer is instantiated as prim_buff. No such module exists, and elaboration cannot resolve it.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

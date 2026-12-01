@@ -1,0 +1,40 @@
+{
+  "id": "biriscv_bh3",
+  "core": "biriscv",
+  "design": "biRISCV",
+  "number": 3,
+  "top": "riscv_top",
+  "file": "core/biriscv_divider.v",
+  "unit": "divider, repeated-operation result cache",
+  "instructions": "REM, REMU",
+  "title": "Divider result cache does not compare the REM/REMU flags",
+  "description": "The divider returns its previous result at once when the same operation is asked again with the same operands. The check compares the operands and the DIV/DIVU flags; the REM/REMU flags are missing, so a REMU after a REM (or a REM after a REMU) of the same operand values gets the other one's remainder.",
+  "trigger": "a REMU (REM) starts while the divider's result cache holds a REM (REMU) with the same two operand values, and the signed and the unsigned remainder of these values differ. The cache holds the last division or remainder the divider actually computed. A later division or remainder instruction whose operands and DIV/DIVU flags match it is answered from the cache, without being computed and without changing it; any other one (DIV/DIVU, or REM/REMU with other operands) is computed and replaces it. So in REM, REMU, REM with the same operands only the REMU is wrong, and in REMU, REM, REMU only the REM. The remainders differ only if at least one operand is negative as a signed number, but that is not enough: nothing is wrong when rs2 = 0, when rs1 = rs2, when rs1 >= 0 > rs2 and rs1 < |rs2| (e.g. 1, -2), or when rs1 < 0 < rs2 and rs2 is a power of two dividing rs1 (e.g. -4, 2). The cache is also filled by a REM (REMU) the divider starts but that does not execute, such as one issued in the cycle an interrupt is taken.",
+  "example": "REM -7, 2 = -1, then REMU 0xfffffff9, 2: the result is 0xffffffff, must be 1.",
+  "buggy_lines": [
+    116
+  ],
+  "buggy_code": [
+    "        last_divu_q == inst_divu_w)"
+  ],
+  "fixed_lines": [
+    116,
+    117,
+    118
+  ],
+  "fixed_code": [
+    "        last_divu_q == inst_divu_w &&",
+    "        last_rem_q  == inst_rem_w &&",
+    "        last_remu_q == inst_remu_w)"
+  ],
+  "fix_removes_lines": [],
+  "files": [
+    {
+      "path": "core/biriscv_divider.v",
+      "sha256_baseline": "5e73c61ce2aa6e82191f60590be460b7319c10e6714135bad6ecd0c00fb35e79",
+      "sha256_buggy": "d53df1ff3e467bc26986c44377d681644e6903d7f863fcd29c83200019aa2266",
+      "role": "bug"
+    }
+  ],
+  "inert_changes": {}
+}

@@ -1,0 +1,11 @@
+--- a/aes_sel_buf_chk.sv
++++ b/aes_sel_buf_chk.sv
+@@ -70,7 +70,7 @@
+     end
+ 
+     // Assertion
+-    `ASSERT(AesMux2SelValid, err_o |-> sel_chk inside {
++    `ASSERT(AesMux2SelValid, !err_o |-> sel_chk inside {
+         MUX2_SEL_0,
+         MUX2_SEL_1
+         })

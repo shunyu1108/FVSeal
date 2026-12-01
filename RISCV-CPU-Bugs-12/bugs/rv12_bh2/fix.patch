@@ -1,0 +1,11 @@
+--- a/rtl/verilog/core/ex/riscv_bu.sv
++++ b/rtl/verilog/core/ex/riscv_bu.sv
+@@ -250,7 +250,7 @@
+                           nxt_pc        = btaken ? id_pc_i + ext_immSB : id_pc_i + 'h4;
+                       end
+       {1'b0,BGE    }: begin
+-                          btaken        = $signed(opA_i[XLEN-1:1]) >= $signed(opB_i[XLEN-1:1]);
++                          btaken        = $signed(opA_i) >= $signed(opB_i);
+                           bp_update     = 'b1;
+                           pipeflush     = btaken ^ id_bp_predict_i[1];
+                           cacheflush    = 'b0;

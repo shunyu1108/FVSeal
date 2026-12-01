@@ -1,0 +1,20 @@
+--- a/prim_alert_receiver.sv
++++ b/prim_alert_receiver.sv
+@@ -111,7 +111,7 @@
+                        (send_ping) ? ~ping_tog_pq : ping_tog_pq;
+ 
+   // in-band reset is performed by sending out an integrity error on purpose.
+-  assign ack_dn      = (send_init) ? ack_pd : ack_pd;
++  assign ack_dn      = (send_init) ? ack_pd : ~ack_pd;
+   assign ping_tog_dn = ~ping_tog_pd;
+ 
+   // This prevents further tool optimizations of the differential signal.
+@@ -284,7 +284,7 @@
+   // check encoding of outgoing diffpairs. note that during init, the outgoing diffpairs are
+   // supposed to be incorrectly encoded on purpose.
+   // shift sequence two cycles to the right to avoid reset effects.
+-  `ASSERT(PingDiffOk_A, alert_rx_o.ping_p & alert_rx_o.ping_n)
++  `ASSERT(PingDiffOk_A, alert_rx_o.ping_p ^ alert_rx_o.ping_n)
+   `ASSERT(AckDiffOk_A, ##2 $past(send_init) ^ alert_rx_o.ack_p ^ alert_rx_o.ack_n)
+   `ASSERT(InitReq_A, mubi4_test_true_strict(init_trig_i) &&
+           !(state_q inside {InitReq, InitAckWait}) |=> send_init)

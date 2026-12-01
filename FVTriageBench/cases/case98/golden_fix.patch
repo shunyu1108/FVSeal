@@ -1,0 +1,11 @@
+--- a/aes_control_fsm.sv
++++ b/aes_control_fsm.sv
+@@ -218,7 +218,7 @@
+   assign no_alert  = ~alert_fatal_i;
+ 
+   // cipher_op_i is obtained from the configuration of the control register with additional logic.
+-  assign cipher_op_err = ~(cipher_op_i[0] || cipher_op_i[1]);
++  assign cipher_op_err = ~(cipher_op_i == CIPH_FWD || cipher_op_i == CIPH_INV);
+ 
+   // Check common start conditions. These are needed for any mode, unless we are running in
+   // manual mode.

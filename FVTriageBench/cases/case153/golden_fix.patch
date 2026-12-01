@@ -1,0 +1,11 @@
+--- a/cc_fifo.sv
++++ b/cc_fifo.sv
+@@ -135,8 +135,4 @@
+             "Trying to pop data although the FIFO is empty.")
+ `endif
+ 
+-  logic [7:0] fv_probe_w;
+-  logic [3:0] fv_probe_s;
+-  assign fv_probe_w = '0;
+-  assign fv_probe_s = fv_probe_w[2:5];
+ endmodule // cc_fifo

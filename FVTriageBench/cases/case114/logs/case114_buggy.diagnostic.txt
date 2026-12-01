@@ -1,0 +1,2 @@
+[ERROR (VERI-1216)] prim_alert_sender.sv(303): index 9 is out of range [3:0] for 'fv_probe_v'
+ERROR (ENL058): Unable to elaborate module/entity "prim_alert_sender" because this module/entity is missing or it contains errors.

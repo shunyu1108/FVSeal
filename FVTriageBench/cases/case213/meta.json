@@ -1,0 +1,114 @@
+{
+  "case_id": "case213",
+  "dut": "rom_ctrl_fsm",
+  "bug_file": "rom_ctrl_fsm.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:wrong_last_flag_source+sva_temporal_operator",
+  "target_assertion": [
+    "LastImpliesValid_A"
+  ],
+  "lines_changed": [
+    "rom_ctrl_fsm.sv:320",
+    "rom_ctrl_fsm.sv:324"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 20,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case213_buggy.log",
+  "jasper_log_fixed": "logs/case213_fixed.log",
+  "cex_trace_length_jasper": 40,
+  "target_cex_instances": [
+    "<embedded>::rom_ctrl_fsm.LastImpliesValid_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 14,
+    "cex": 1,
+    "proven": 13
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (kmac_rom_last_o is driven from counter_done instead of counter_lnt, so the last-word flag is raised at a point where the KMAC valid flag is already low.) AND one assertion defect (|-> changed to |=>, so the assertion demands the KMAC valid flag one cycle after the last-word flag; the valid flag legitimately drops once the handshake completes.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "shared_failure",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case19",
+      "file": "rom_ctrl_fsm.sv",
+      "category": "wrong_last_flag_source",
+      "notes": "kmac_rom_last_o is driven from counter_done instead of counter_lnt, so the last-word flag is raised at a point where the KMAC valid flag is already low.",
+      "lines_changed": [
+        "rom_ctrl_fsm.sv:320"
+      ],
+      "driven_signals": [
+        "kmac_rom_last_o"
+      ],
+      "fails_alone": [
+        "LastImpliesValid_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case25",
+      "file": "rom_ctrl_fsm.sv",
+      "category": "sva_temporal_operator",
+      "notes": "|-> changed to |=>, so the assertion demands the KMAC valid flag one cycle after the last-word flag; the valid flag legitimately drops once the handshake completes.",
+      "lines_changed": [
+        "rom_ctrl_fsm.sv:324"
+      ],
+      "mutated_assertions": [
+        "LastImpliesValid_A"
+      ],
+      "fails_alone": [
+        "LastImpliesValid_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "LastImpliesValid_A": [
+        "kmac_rom_last_o"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [
+      "LastImpliesValid_A"
+    ],
+    "failing_rtl_defect_alone": [
+      "LastImpliesValid_A"
+    ],
+    "failing_sva_defect_alone": [
+      "LastImpliesValid_A"
+    ],
+    "failing_both": [
+      "LastImpliesValid_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case213_half_rtl_fixed.log",
+    "failing": [
+      "LastImpliesValid_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case213_half_sva_fixed.log",
+    "failing": [
+      "LastImpliesValid_A"
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "case_id": "case239",
+  "dut": "prim_esc_receiver",
+  "bug_file": "prim_esc_receiver.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:crossed_differential_esc_inputs+sva_response_timed_one_cycle_early",
+  "target_assertion": [
+    "EscCheck_A",
+    "EscEnCheck_A",
+    "EscRespCheck_A",
+    "FsmLivenessReceiver_A",
+    "PingRespCheck_A",
+    "SigIntCheck0_A",
+    "SigIntCheck1_A",
+    "SigIntCheck2_A"
+  ],
+  "lines_changed": [
+    "prim_esc_receiver.sv:72",
+    "prim_esc_receiver.sv:73",
+    "prim_esc_receiver.sv:271",
+    "prim_esc_receiver.sv:272",
+    "prim_esc_receiver.sv:274"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case239_buggy.log",
+  "jasper_log_fixed": "logs/case239_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::prim_esc_rxtx_tb.u_prim_esc_receiver.SigIntCheck0_A",
+    "<embedded>::prim_esc_rxtx_tb.u_prim_esc_receiver.SigIntCheck1_A",
+    "<embedded>::prim_esc_rxtx_tb.u_prim_esc_receiver.SigIntCheck2_A",
+    "<embedded>::prim_esc_rxtx_tb.u_prim_esc_receiver.PingRespCheck_A",
+    "<embedded>::prim_esc_rxtx_tb.u_prim_esc_receiver.EscRespCheck_A",
+    "<embedded>::prim_esc_rxtx_tb.u_prim_esc_receiver.EscEnCheck_A",
+    "<embedded>::prim_esc_rxtx_tb.prim_esc_rxtx_assert_fpv.PingRespCheck_A",
+    "<embedded>::prim_esc_rxtx_tb.prim_esc_rxtx_assert_fpv.EscRespCheck_A",
+    "<embedded>::prim_esc_rxtx_tb.prim_esc_rxtx_assert_fpv.EscCheck_A",
+    "<embedded>::prim_esc_rxtx_tb.prim_esc_rxtx_assert_fpv.FsmLivenessReceiver_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 60,
+    "cex": 10,
+    "proven": 50
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (esc_p and esc_n are crossed at the prim_buf that feeds the receiver, inverting the decoded escalation level so a real escalation pulse is not detected. DiffEncCheck_A does fail in the HALF-fix, where both ports end up on the same signal.) AND one assertion defect (All three sigint checks are shifted one cycle earlier (|=> to |->), as if the receiver reacted combinationally. The response, the FSM state and the escalation request are all registered, so all three fail.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "different",
+  "coi_kind": "independent",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case29",
+      "file": "prim_esc_receiver.sv",
+      "category": "crossed_differential_esc_inputs",
+      "notes": "esc_p and esc_n are crossed at the prim_buf that feeds the receiver, inverting the decoded escalation level so a real escalation pulse is not detected. DiffEncCheck_A does fail in the HALF-fix, where both ports end up on the same signal.",
+      "lines_changed": [
+        "prim_esc_receiver.sv:72",
+        "prim_esc_receiver.sv:73"
+      ],
+      "driven_signals": [],
+      "fails_alone": [
+        "EscCheck_A",
+        "EscEnCheck_A",
+        "EscRespCheck_A",
+        "FsmLivenessReceiver_A",
+        "PingRespCheck_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case33",
+      "file": "prim_esc_receiver.sv",
+      "category": "sva_response_timed_one_cycle_early",
+      "notes": "All three sigint checks are shifted one cycle earlier (|=> to |->), as if the receiver reacted combinationally. The response, the FSM state and the escalation request are all registered, so all three fail.",
+      "lines_changed": [
+        "prim_esc_receiver.sv:271",
+        "prim_esc_receiver.sv:272",
+        "prim_esc_receiver.sv:274"
+      ],
+      "mutated_assertions": [
+        "SigIntCheck0_A",
+        "SigIntCheck1_A",
+        "SigIntCheck2_A"
+      ],
+      "fails_alone": [
+        "SigIntCheck0_A",
+        "SigIntCheck1_A",
+        "SigIntCheck2_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "different",
+    "rtl_defect_in_cone_of": {},
+    "rtl_defect_outside_cone_of": [
+      "SigIntCheck0_A",
+      "SigIntCheck1_A",
+      "SigIntCheck2_A"
+    ],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "EscCheck_A",
+      "EscEnCheck_A",
+      "EscRespCheck_A",
+      "FsmLivenessReceiver_A",
+      "PingRespCheck_A"
+    ],
+    "failing_sva_defect_alone": [
+      "SigIntCheck0_A",
+      "SigIntCheck1_A",
+      "SigIntCheck2_A"
+    ],
+    "failing_both": [
+      "EscCheck_A",
+      "EscEnCheck_A",
+      "EscRespCheck_A",
+      "FsmLivenessReceiver_A",
+      "PingRespCheck_A",
+      "SigIntCheck0_A",
+      "SigIntCheck1_A",
+      "SigIntCheck2_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case239_half_rtl_fixed.log",
+    "failing": [
+      "SigIntCheck0_A",
+      "SigIntCheck1_A",
+      "SigIntCheck2_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case239_half_sva_fixed.log",
+    "failing": [
+      "EscCheck_A",
+      "EscEnCheck_A",
+      "EscRespCheck_A",
+      "FsmLivenessReceiver_A",
+      "PingRespCheck_A"
+    ]
+  }
+}

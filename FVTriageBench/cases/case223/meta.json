@@ -1,0 +1,120 @@
+{
+  "case_id": "case223",
+  "dut": "tlul_sram_byte",
+  "bug_file": "tlul_sram_byte.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:read_response_does_not_advance_fsm+sva_error_qualifier_dropped",
+  "target_assertion": [
+    "ByteAccessStateChange_A",
+    "ReadCompleteStateChange_A"
+  ],
+  "lines_changed": [
+    "tlul_sram_byte.sv:326",
+    "tlul_sram_byte.sv:864"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case223_buggy.log",
+  "jasper_log_fixed": "logs/case223_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::tlul_sram_byte.gen_integ_handling.ByteAccessStateChange_A",
+    "<embedded>::tlul_sram_byte.gen_integ_handling.ReadCompleteStateChange_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 12,
+    "cex": 2,
+    "proven": 7
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (On sram_d_ack the FSM stays in StWaitRd instead of advancing to StWriteCmd, so the read half of a read-modify-write never completes. Three readback assertions that cannot hold standalone are excluded from the environment (see excluded_assertions); acceptance is that every remaining assertion proves.) AND one assertion defect (The ~error_i qualifier is dropped, so the assertion demands the StWaitRd transition even for an errored access, which the FSM legitimately does not take. RTL untouched. REDESIGNED: attempt 1 dropped the pending_txn_cnt == 1 qualifier instead and was fully masked - that condition is REDUNDANT in the reachable states (StWaitRd is only entered with the count at 1), so removing it changed nothing. A third failure mode alongside adding a conjunct and weakening timing: removing a qualifier that is already implied. The withdrawn attempt is not shipped.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "cone_overlap",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case64",
+      "file": "tlul_sram_byte.sv",
+      "category": "read_response_does_not_advance_fsm",
+      "notes": "On sram_d_ack the FSM stays in StWaitRd instead of advancing to StWriteCmd, so the read half of a read-modify-write never completes. Three readback assertions that cannot hold standalone are excluded from the environment (see excluded_assertions); acceptance is that every remaining assertion proves.",
+      "lines_changed": [
+        "tlul_sram_byte.sv:326"
+      ],
+      "driven_signals": [
+        "state_d"
+      ],
+      "fails_alone": [
+        "ReadCompleteStateChange_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case63",
+      "file": "tlul_sram_byte.sv",
+      "category": "sva_error_qualifier_dropped",
+      "notes": "The ~error_i qualifier is dropped, so the assertion demands the StWaitRd transition even for an errored access, which the FSM legitimately does not take. RTL untouched. REDESIGNED: attempt 1 dropped the pending_txn_cnt == 1 qualifier instead and was fully masked - that condition is REDUNDANT in the reachable states (StWaitRd is only entered with the count at 1), so removing it changed nothing. A third failure mode alongside adding a conjunct and weakening timing: removing a qualifier that is already implied. The withdrawn attempt is not shipped.",
+      "lines_changed": [
+        "tlul_sram_byte.sv:864"
+      ],
+      "mutated_assertions": [
+        "ByteAccessStateChange_A"
+      ],
+      "fails_alone": [
+        "ByteAccessStateChange_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "ByteAccessStateChange_A": [
+        "state_d"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "ReadCompleteStateChange_A"
+    ],
+    "failing_sva_defect_alone": [
+      "ByteAccessStateChange_A"
+    ],
+    "failing_both": [
+      "ByteAccessStateChange_A",
+      "ReadCompleteStateChange_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case223_half_rtl_fixed.log",
+    "failing": [
+      "ByteAccessStateChange_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case223_half_sva_fixed.log",
+    "failing": [
+      "ReadCompleteStateChange_A"
+    ]
+  },
+  "excluded_assertions": [
+    "ReadbackDataImmediatelyAvailable_A",
+    "WRCollisionDuringReadBack_A",
+    "WrReadBackInitPendingTxn_A"
+  ]
+}

@@ -1,0 +1,11 @@
+--- a/prim_alert_sender.sv
++++ b/prim_alert_sender.sv
+@@ -312,7 +312,7 @@
+   `ifndef FPV_ALERT_NO_SIGINT_ERR
+     // check propagation of sigint issues to output within three cycles, or four due to CDC
+     // shift sequence to the right to avoid reset effects.
+-    `ASSERT(SigIntPing_A, $past(1'b1, 0) && ##1 PingSigInt_S |->
++    `ASSERT(SigIntPing_A, ##1 PingSigInt_S |->
+         ##[SkewCycles+2:SkewCycles+3] alert_tx_o.alert_p == alert_tx_o.alert_n)
+     `ASSERT(SigIntAck_A, ##1 AckSigInt_S |->
+         ##[SkewCycles+2:SkewCycles+3] alert_tx_o.alert_p == alert_tx_o.alert_n)

@@ -1,0 +1,37 @@
+{
+  "case_id": "case109",
+  "dut": "rom_ctrl_fsm",
+  "bug_file": "rom_ctrl_fsm.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "missing_endmodule",
+  "failure_mode": "elaboration_error",
+  "error_code": "VERI-1138",
+  "error_summary": "unexpected EOF",
+  "target_assertion": null,
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": null,
+  "shallow": false,
+  "cex_trace_length_jasper": null,
+  "buggy_assert_totals": {
+    "total": 0,
+    "cex": 0
+  },
+  "buggy_collateral_failures": [],
+  "buggy_status_dump": false,
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "fixed_assert_totals": {
+    "total": 14,
+    "proven": 14
+  },
+  "jasper_log_buggy": "logs/case109_buggy.log",
+  "jasper_log_fixed": "logs/case109_fixed.log",
+  "notes": "The closing endmodule is gone, so the parser runs off the end of the file.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

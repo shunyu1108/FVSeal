@@ -1,0 +1,36 @@
+{
+  "case_id": "case157",
+  "dut": "cc_plru_tree",
+  "bug_file": "cc_plru_tree.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_past_zero",
+  "failure_mode": "elaboration_error",
+  "error_code": "VERI-1586",
+  "error_summary": "number of ticks for $past must be 1 or greater",
+  "target_assertion": null,
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": null,
+  "shallow": false,
+  "cex_trace_length_jasper": null,
+  "buggy_assert_totals": {
+    "total": 0,
+    "cex": 0
+  },
+  "buggy_collateral_failures": [],
+  "buggy_status_dump": false,
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "fixed_assert_totals": {
+    "total": 1,
+    "proven": 1
+  },
+  "jasper_log_buggy": "logs/case157_buggy.log",
+  "jasper_log_fixed": "logs/case157_fixed.log",
+  "notes": "$past is asked for zero ticks, which has no meaning.",
+  "source_repo": "pulp-platform/common_cells",
+  "source_commit": "db42769334b4589b4b3fc671b34513bdb98be565"
+}

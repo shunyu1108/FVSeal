@@ -1,0 +1,19 @@
+--- a/csrng_cmd_stage.sv
++++ b/csrng_cmd_stage.sv
+@@ -278,7 +278,6 @@
+     if (state_q == Error) begin
+       // In case we are in the Error state we must ignore the local escalate and enable signals.
+       cmd_stage_sm_err_o = 1'b1;
+-      state_d = Idle;
+     end else if (local_escalate) begin
+       // In case local escalate is high we must transition to the error state.
+       state_d = Error;
+@@ -507,7 +506,7 @@
+           (!sfifo_genbits_wrdy && !sfifo_genbits_rvld)};
+ 
+   // We're only allowed to request more bits if the genbits FIFO has indeed space.
+-  `ASSERT(CsrngCmdStageGenbitsFifoFull_A, state_q == CmdAck |-> sfifo_genbits_wrdy)
++  `ASSERT(CsrngCmdStageGenbitsFifoFull_A, state_q == GenSOP |-> sfifo_genbits_wrdy)
+ 
+   // Pushes to the genbits FIFO outside of the GenCmdChk and CmdAck states or while handling a
+   // command other than Generate are not allowed.

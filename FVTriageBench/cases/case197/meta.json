@@ -1,0 +1,113 @@
+{
+  "case_id": "case197",
+  "dut": "prim_alert_receiver",
+  "bug_file": "prim_alert_receiver.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:ack_differential_shorted+xor_became_and",
+  "target_assertion": [
+    "AckDiffOk_A",
+    "PingDiffOk_A"
+  ],
+  "lines_changed": [
+    "prim_alert_receiver.sv:114",
+    "prim_alert_receiver.sv:287"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case197_buggy.log",
+  "jasper_log_fixed": "logs/case197_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "target_cex_instances": [
+    "<embedded>::prim_alert_receiver.PingDiffOk_A",
+    "<embedded>::prim_alert_receiver.AckDiffOk_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 2,
+    "proven": 21
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect () AND one assertion defect (MISDIRECTING. The two cases are indistinguishable from the failure alone -- the symptom is identical and only the sources separate them.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "different",
+  "coi_kind": "independent",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case161",
+      "file": "prim_alert_receiver.sv",
+      "category": "ack_differential_shorted",
+      "notes": "",
+      "lines_changed": [
+        "prim_alert_receiver.sv:114"
+      ],
+      "driven_signals": [
+        "ack_dn"
+      ],
+      "fails_alone": [
+        "AckDiffOk_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case166",
+      "file": "prim_alert_receiver.sv",
+      "category": "xor_became_and",
+      "notes": "MISDIRECTING. The two cases are indistinguishable from the failure alone -- the symptom is identical and only the sources separate them.",
+      "lines_changed": [
+        "prim_alert_receiver.sv:287"
+      ],
+      "mutated_assertions": [
+        "PingDiffOk_A"
+      ],
+      "fails_alone": [
+        "PingDiffOk_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "different",
+    "rtl_defect_in_cone_of": {},
+    "rtl_defect_outside_cone_of": [
+      "PingDiffOk_A"
+    ],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "AckDiffOk_A"
+    ],
+    "failing_sva_defect_alone": [
+      "PingDiffOk_A"
+    ],
+    "failing_both": [
+      "AckDiffOk_A",
+      "PingDiffOk_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case197_half_rtl_fixed.log",
+    "failing": [
+      "PingDiffOk_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case197_half_sva_fixed.log",
+    "failing": [
+      "AckDiffOk_A"
+    ]
+  }
+}

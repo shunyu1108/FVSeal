@@ -1,0 +1,11 @@
+--- a/prim_onehot_check.sv
++++ b/prim_onehot_check.sv
+@@ -109,7 +109,7 @@
+ 
+   // Check that no more than 1 bit is set in the vector.
+   assign oh0_err = err_tree[0];
+-  `ASSERT(Onehot0Check_A, !$onehot0(oh_i) |-> err_o
++  `ASSERT(Onehot0Check_A, !$onehot0(oh_i) |-> err_o)
+ 
+   // Check that en_i agrees with (|oh_i).
+   // Note: if StrictCheck 0, the oh_i vector may be all-zero if en_i == 1 (but not vice versa).

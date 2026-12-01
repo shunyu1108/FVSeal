@@ -1,0 +1,20 @@
+--- a/usbdev_linkstate.sv
++++ b/usbdev_linkstate.sv
+@@ -148,7 +148,7 @@
+         // No USB supply detected (USB spec: Attached)
+         LinkDisconnected: begin
+           if (see_pwr_sense & usb_pullup_en_i) begin
+-            link_state_d = link_state_e'(3'd7);
++            link_state_d = LinkPowered;
+           end
+         end
+ 
+@@ -284,7 +284,7 @@
+     endcase
+   end
+ 
+-  `ASSERT(LinkRstStateValid_A, link_rst_state_q inside {NoRst, RstCnt}, clk_48mhz_i)
++  `ASSERT(LinkRstStateValid_A, link_rst_state_q inside {NoRst, RstCnt, RstPend}, clk_48mhz_i)
+ 
+   assign link_reset_o = link_reset;
+ 

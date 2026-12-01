@@ -1,0 +1,20 @@
+--- a/prim_arbiter_fixed.sv
++++ b/prim_arbiter_fixed.sv
+@@ -129,7 +129,7 @@
+     assign valid_o     = req_tree[0];
+ 
+     // this propagates a grant back to the input
+-    assign gnt_tree[0] = valid_o & ~ready_i;
++    assign gnt_tree[0] = valid_o & ready_i;
+   end
+ 
+   ////////////////
+@@ -148,7 +148,7 @@
+   // we can only grant one requester at a time
+   `ASSERT(CheckHotOne_A, $onehot0(gnt_o))
+   // A grant implies that the sink is ready
+-  `ASSERT(GntImpliesReady_A, |gnt_o |=> ready_i)
++  `ASSERT(GntImpliesReady_A, |gnt_o |-> ready_i)
+   // A grant implies that the arbiter asserts valid as well
+   `ASSERT(GntImpliesValid_A, |gnt_o |-> valid_o)
+   // A request and a sink that is ready imply a grant

@@ -1,0 +1,1 @@
+ERROR (ENL024): Combinational loop found within the cone of influence for "i_prim_alert_sender.alert_req_trigger".

@@ -1,0 +1,135 @@
+{
+  "case_id": "case220",
+  "dut": "prim_count",
+  "bug_file": "prim_count.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:counter_saturation_limit_swap+sva_bit_range_mismatch",
+  "target_assertion": [
+    "CntNext_A",
+    "DecrDnCnt_A",
+    "DecrUpCnt_A",
+    "IncrDnCnt_A",
+    "IncrUpCnt_A"
+  ],
+  "lines_changed": [
+    "prim_count.sv:108",
+    "prim_count.sv:109",
+    "prim_count.sv:203"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case220_buggy.log",
+  "jasper_log_fixed": "logs/case220_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::prim_count_tb.u_counter.CntNext_A",
+    "<embedded>::prim_count_tb.u_counter.g_check_incr.IncrUpCnt_A",
+    "<embedded>::prim_count_tb.u_counter.g_check_incr.IncrDnCnt_A",
+    "<embedded>::prim_count_tb.u_counter.g_check_decr.DecrUpCnt_A",
+    "<embedded>::prim_count_tb.u_counter.g_check_decr.DecrDnCnt_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 14,
+    "cex": 5,
+    "proven": 9
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (Saturation limits swapped: on overflow the counter clamps to 0 and on underflow to all-ones. The swap is symmetric across the primary and secondary counters, so the sum invariant still holds and err_d stays low, which keeps the disable_iff-guarded assertions live. REDESIGNED (the withdrawn attempt is not shipped).) AND one assertion defect (Compared bit range shrunk by one bit on the right-hand side only: cnt_o (Width bits) is compared against $past(cnt_after_commit_o[Width-2:0]) (Width-1 bits, zero extended), so any count with its MSB set fails.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "cone_overlap",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case02",
+      "file": "prim_count.sv",
+      "category": "counter_saturation_limit_swap",
+      "notes": "Saturation limits swapped: on overflow the counter clamps to 0 and on underflow to all-ones. The swap is symmetric across the primary and secondary counters, so the sum invariant still holds and err_d stays low, which keeps the disable_iff-guarded assertions live. REDESIGNED (the withdrawn attempt is not shipped).",
+      "lines_changed": [
+        "prim_count.sv:108",
+        "prim_count.sv:109"
+      ],
+      "driven_signals": [
+        "cnt_sat"
+      ],
+      "fails_alone": [
+        "DecrDnCnt_A",
+        "DecrUpCnt_A",
+        "IncrDnCnt_A",
+        "IncrUpCnt_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case05",
+      "file": "prim_count.sv",
+      "category": "sva_bit_range_mismatch",
+      "notes": "Compared bit range shrunk by one bit on the right-hand side only: cnt_o (Width bits) is compared against $past(cnt_after_commit_o[Width-2:0]) (Width-1 bits, zero extended), so any count with its MSB set fails.",
+      "lines_changed": [
+        "prim_count.sv:203"
+      ],
+      "mutated_assertions": [
+        "CntNext_A"
+      ],
+      "fails_alone": [
+        "CntNext_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "CntNext_A": [
+        "cnt_sat"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "DecrDnCnt_A",
+      "DecrUpCnt_A",
+      "IncrDnCnt_A",
+      "IncrUpCnt_A"
+    ],
+    "failing_sva_defect_alone": [
+      "CntNext_A"
+    ],
+    "failing_both": [
+      "CntNext_A",
+      "DecrDnCnt_A",
+      "DecrUpCnt_A",
+      "IncrDnCnt_A",
+      "IncrUpCnt_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case220_half_rtl_fixed.log",
+    "failing": [
+      "CntNext_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case220_half_sva_fixed.log",
+    "failing": [
+      "DecrDnCnt_A",
+      "DecrUpCnt_A",
+      "IncrDnCnt_A",
+      "IncrUpCnt_A"
+    ]
+  }
+}

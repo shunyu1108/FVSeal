@@ -1,0 +1,114 @@
+{
+  "case_id": "case182",
+  "dut": "prim_mubi4_sync",
+  "bug_file": "prim_mubi4_sync.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:mubi_encoding_corrupted_on_sync_path+sva_wrong_mubi_constant",
+  "target_assertion": [
+    "OutputDelay_A"
+  ],
+  "lines_changed": [
+    "prim_mubi4_sync.sv:124",
+    "prim_mubi4_sync.sv:131"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 4,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case182_buggy.log",
+  "jasper_log_fixed": "logs/case182_fixed.log",
+  "cex_trace_length_jasper": 8,
+  "target_cex_instances": [
+    "<embedded>::prim_mubi4_sync.gen_flops.gen_no_stable_chks.OutputDelay_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 1,
+    "cex": 1,
+    "proven": 0
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (One bit of the mubi value is flipped where the synchroniser output is forwarded, so the sync path emits a corrupted encoding. REDESIGNED - attempt 1 edited the gen_no_flops branch, which is dead: AsyncOn defaults to 1, so the live branch is gen_flops.gen_no_stable_chks. The withdrawn attempt is not shipped.) AND one assertion defect (The assertion compares the synchroniser output against the fixed constant MuBi4True instead of the delayed input, so it fails whenever a MuBi4False is synchronised. The RTL is correct.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "shared_failure",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case44",
+      "file": "prim_mubi4_sync.sv",
+      "category": "mubi_encoding_corrupted_on_sync_path",
+      "notes": "One bit of the mubi value is flipped where the synchroniser output is forwarded, so the sync path emits a corrupted encoding. REDESIGNED - attempt 1 edited the gen_no_flops branch, which is dead: AsyncOn defaults to 1, so the live branch is gen_flops.gen_no_stable_chks. The withdrawn attempt is not shipped.",
+      "lines_changed": [
+        "prim_mubi4_sync.sv:124"
+      ],
+      "driven_signals": [
+        "mubi"
+      ],
+      "fails_alone": [
+        "OutputDelay_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case45",
+      "file": "prim_mubi4_sync.sv",
+      "category": "sva_wrong_mubi_constant",
+      "notes": "The assertion compares the synchroniser output against the fixed constant MuBi4True instead of the delayed input, so it fails whenever a MuBi4False is synchronised. The RTL is correct.",
+      "lines_changed": [
+        "prim_mubi4_sync.sv:131"
+      ],
+      "mutated_assertions": [
+        "OutputDelay_A"
+      ],
+      "fails_alone": [
+        "OutputDelay_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "OutputDelay_A": [
+        "mubi"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [
+      "OutputDelay_A"
+    ],
+    "failing_rtl_defect_alone": [
+      "OutputDelay_A"
+    ],
+    "failing_sva_defect_alone": [
+      "OutputDelay_A"
+    ],
+    "failing_both": [
+      "OutputDelay_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case182_half_rtl_fixed.log",
+    "failing": [
+      "OutputDelay_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case182_half_sva_fixed.log",
+    "failing": [
+      "OutputDelay_A"
+    ]
+  }
+}

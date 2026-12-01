@@ -1,0 +1,1 @@
+[ERROR (VERI-1011)] prim_onehot_check.sv(154): cannot index into non-array type logic for 'fv_probe_f'

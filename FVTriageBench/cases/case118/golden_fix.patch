@@ -1,0 +1,11 @@
+--- a/prim_lfsr.sv
++++ b/prim_lfsr.sv
+@@ -424,7 +424,7 @@
+         end
+       end
+       // All bit positions must be marked with 1.
+-      `ASSERT(SboxPermutationCheck_A, $stable() && &sbox_perm_test)
++      `ASSERT(SboxPermutationCheck_A, &sbox_perm_test)
+ `endif
+ 
+ `ifdef FPV_ON

@@ -1,0 +1,11 @@
+--- a/core/alu.sv
++++ b/core/alu.sv
+@@ -116,7 +116,7 @@
+   // actual adder
+   assign adder_result_ext_o = adder_in_a + adder_in_b;
+   assign adder_result       = adder_result_ext_o[CVA6Cfg.XLEN:1];
+-  assign adder_z_flag       = ~|adder_result[31:0];
++  assign adder_z_flag       = ~|adder_result;
+ 
+   // get the right branch comparison result
+   if (HasBranch) begin

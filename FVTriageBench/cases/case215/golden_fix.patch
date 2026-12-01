@@ -1,0 +1,18 @@
+--- a/tlul_adapter_sram.sv
++++ b/tlul_adapter_sram.sv
+@@ -308,7 +308,7 @@
+         d_valid = 1'b1;
+       end
+     end else begin
+-      d_valid = rspfifo_rvalid;
++      d_valid = 1'b0;
+     end
+   end
+ 
+@@ -684,5 +684,5 @@
+   `ASSERT(TlOutKnownIfFifoKnown_A, !$isunknown(rspfifo_rdata) -> !$isunknown(tl_o))
+ 
+   // The definition of d_valid leads to the assertion below.
+-  `ASSERT(DValidNeedsReqFifoRValid_A, reqfifo_rvalid -> d_valid)
++  `ASSERT(DValidNeedsReqFifoRValid_A, d_valid -> reqfifo_rvalid)
+ endmodule

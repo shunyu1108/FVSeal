@@ -1,0 +1,40 @@
+{
+  "case_id": "case14",
+  "dut": "prim_diff_decode",
+  "bug_file": "prim_diff_decode.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "inverted_sigint_gating",
+  "target_assertion": "SigintEventCheck_A",
+  "lines_changed": [
+    "prim_diff_decode.sv:229"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case14_buggy.log",
+  "jasper_log_fixed": "logs/case14_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "target_cex_instances": [
+    "<embedded>::prim_diff_decode_tb.i_sync.SigintEventCheck_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 4,
+    "proven": 19
+  },
+  "buggy_collateral_failures": [
+    "EventCheck_A",
+    "RiseCheck_A",
+    "SigintRiseCheck_A"
+  ],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "rise_o is gated on sigint_o instead of ~sigint_o, so a rise event is emitted exactly while a signal-integrity error is flagged. The brief asked to invert the sigint DETECTION polarity; that cannot break this assertion, because rise_o/fall_o are gated by the same sigint_o that the assertion tests, so the property holds structurally for either detection polarity. Inverting the gating polarity is the nearest edit that does break it.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

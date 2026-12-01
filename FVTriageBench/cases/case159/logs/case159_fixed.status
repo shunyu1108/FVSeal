@@ -1,0 +1,2 @@
+assert|<embedded>::cc_lfsr.all_zero|proven|0|N
+cover|<embedded>::cc_lfsr.all_zero:precondition1|covered|2|N

@@ -1,0 +1,120 @@
+{
+  "case_id": "case203",
+  "dut": "cc_fall_through_register",
+  "bug_file": "cc_fall_through_register.sv + cc_fall_through_register_properties.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:valid_polarity_inverted+timing_shifted_to_same_cycle",
+  "target_assertion": [
+    "p_data_stable",
+    "p_no_loss"
+  ],
+  "lines_changed": [
+    "cc_fall_through_register.sv:54",
+    "cc_fall_through_register_properties.sv:54"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case203_buggy.log",
+  "jasper_log_fixed": "logs/case203_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "target_cex_instances": [
+    "<embedded>::cc_fall_through_register.i_fall_through_register_properties.p_data_stable",
+    "<embedded>::cc_fall_through_register.i_fall_through_register_properties.p_no_loss"
+  ],
+  "buggy_assert_totals": {
+    "total": 4,
+    "cex": 2,
+    "proven": 2
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (valid_o is driven from fifo_empty instead of its complement, so the register advertises data exactly when it has none.) AND one assertion defect (|=> is changed to |->, so stability is checked in the cycle the stall is observed rather than the cycle after. $stable then compares the value against itself one cycle too early. STRENGTHENING.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "pulp-platform/common_cells",
+  "source_commit": "db42769334b4589b4b3fc671b34513bdb98be565",
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "shared_failure",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case143",
+      "file": "cc_fall_through_register.sv",
+      "category": "valid_polarity_inverted",
+      "notes": "valid_o is driven from fifo_empty instead of its complement, so the register advertises data exactly when it has none.",
+      "lines_changed": [
+        "cc_fall_through_register.sv:54"
+      ],
+      "driven_signals": [
+        "valid_o"
+      ],
+      "fails_alone": [
+        "p_data_stable",
+        "p_no_loss"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case149",
+      "file": "cc_fall_through_register_properties.sv",
+      "category": "timing_shifted_to_same_cycle",
+      "notes": "|=> is changed to |->, so stability is checked in the cycle the stall is observed rather than the cycle after. $stable then compares the value against itself one cycle too early. STRENGTHENING.",
+      "lines_changed": [
+        "cc_fall_through_register_properties.sv:54"
+      ],
+      "mutated_assertions": [
+        "p_data_stable"
+      ],
+      "fails_alone": [
+        "p_data_stable"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "p_data_stable": [
+        "valid_o"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [
+      "p_data_stable"
+    ],
+    "failing_rtl_defect_alone": [
+      "p_data_stable",
+      "p_no_loss"
+    ],
+    "failing_sva_defect_alone": [
+      "p_data_stable"
+    ],
+    "failing_both": [
+      "p_data_stable",
+      "p_no_loss"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case203_half_rtl_fixed.log",
+    "failing": [
+      "p_data_stable"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case203_half_sva_fixed.log",
+    "failing": [
+      "p_data_stable",
+      "p_no_loss"
+    ]
+  }
+}

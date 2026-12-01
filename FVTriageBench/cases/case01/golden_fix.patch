@@ -1,0 +1,11 @@
+--- a/prim_arbiter_fixed.sv
++++ b/prim_arbiter_fixed.sv
+@@ -102,7 +102,7 @@
+           logic sel; // local helper variable
+           always_comb begin : p_node
+             // this always gives priority to the left child
+-            sel = req_tree[C1];
++            sel = ~req_tree[C0];
+             // propagate requests
+             req_tree[Pa]  = req_tree[C0] | req_tree[C1];
+             // data and index muxes

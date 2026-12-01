@@ -1,0 +1,36 @@
+{
+  "id": "biriscv_bh1",
+  "core": "biriscv",
+  "design": "biRISCV",
+  "number": 1,
+  "top": "riscv_top",
+  "file": "core/biriscv_alu.v",
+  "unit": "ALU, right shifter",
+  "instructions": "SRL, SRLI",
+  "title": "8-bit stage of the right shifter takes bit 31 instead of the fill bit",
+  "description": "In the 8-bit stage of the right shifter the lowest of the eight filled-in bits is the previous stage's bit 31 instead of the fill bit.",
+  "trigger": "a logical right shift whose amount has bit 3 set and bits 2:0 clear (8 or 24) with rs1[31] = 1. Arithmetic shifts are not affected (the fill bit is the sign).",
+  "example": "SRL 0x80000000 by 8: the result is 0x01800000, must be 0x00800000.",
+  "buggy_lines": [
+    133
+  ],
+  "buggy_code": [
+    "                shift_right_8_r = {shift_right_fill_r[31:25], shift_right_4_r[31], shift_right_4_r[31:8]};"
+  ],
+  "fixed_lines": [
+    133
+  ],
+  "fixed_code": [
+    "                shift_right_8_r = {shift_right_fill_r[31:24], shift_right_4_r[31:8]};"
+  ],
+  "fix_removes_lines": [],
+  "files": [
+    {
+      "path": "core/biriscv_alu.v",
+      "sha256_baseline": "e8628af2c5c5bc70f21e02652fbf056ae59aa7fb125f2a3fe9b21ef9814694e3",
+      "sha256_buggy": "cc15f54b9ce83bcdb882f30dd07abf9d92727276b08d664c6d6d285a98b90aef",
+      "role": "bug"
+    }
+  ],
+  "inert_changes": {}
+}

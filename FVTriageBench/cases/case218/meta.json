@@ -1,0 +1,115 @@
+{
+  "case_id": "case218",
+  "dut": "edn_ack_sm",
+  "bug_file": "edn_ack_sm.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:wrong_next_state+wrong_consequent",
+  "target_assertion": [
+    "AckSmErrorStStable_A",
+    "FpvSecCmErrorStEscalate_A"
+  ],
+  "lines_changed": [
+    "edn_ack_sm.sv:87",
+    "edn_ack_sm.sv:124"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 3,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case218_buggy.log",
+  "jasper_log_fixed": "logs/case218_fixed.log",
+  "cex_trace_length_jasper": 6,
+  "target_cex_instances": [
+    "<embedded>::edn_ack_sm.FpvSecCmErrorStEscalate_A",
+    "<embedded>::edn_ack_sm.AckSmErrorStStable_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 2,
+    "cex": 2,
+    "proven": 0
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The AckPls state advances to Error instead of Idle after issuing its acknowledge, so the FSM lands in the terminal error state on a completely normal acknowledge - with no escalation raised. The property says the error state is only ever entered under escalation, which is exactly the contract this breaks.) AND one assertion defect (The consequent is changed from $stable(state_q) to state_q == Idle, so the property demands the FSM LEAVE the error state for Idle on the next cycle. The error state is terminal by design and the RTL correctly holds it. STRENGTHENING.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "cone_overlap",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case94",
+      "file": "edn_ack_sm.sv",
+      "category": "wrong_next_state",
+      "notes": "The AckPls state advances to Error instead of Idle after issuing its acknowledge, so the FSM lands in the terminal error state on a completely normal acknowledge - with no escalation raised. The property says the error state is only ever entered under escalation, which is exactly the contract this breaks.",
+      "lines_changed": [
+        "edn_ack_sm.sv:87"
+      ],
+      "driven_signals": [
+        "state_d"
+      ],
+      "fails_alone": [
+        "FpvSecCmErrorStEscalate_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case99",
+      "file": "edn_ack_sm.sv",
+      "category": "wrong_consequent",
+      "notes": "The consequent is changed from $stable(state_q) to state_q == Idle, so the property demands the FSM LEAVE the error state for Idle on the next cycle. The error state is terminal by design and the RTL correctly holds it. STRENGTHENING.",
+      "lines_changed": [
+        "edn_ack_sm.sv:124"
+      ],
+      "mutated_assertions": [
+        "AckSmErrorStStable_A"
+      ],
+      "fails_alone": [
+        "AckSmErrorStStable_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "AckSmErrorStStable_A": [
+        "state_d"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "FpvSecCmErrorStEscalate_A"
+    ],
+    "failing_sva_defect_alone": [
+      "AckSmErrorStStable_A"
+    ],
+    "failing_both": [
+      "AckSmErrorStStable_A",
+      "FpvSecCmErrorStEscalate_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case218_half_rtl_fixed.log",
+    "failing": [
+      "AckSmErrorStStable_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case218_half_sva_fixed.log",
+    "failing": [
+      "FpvSecCmErrorStEscalate_A"
+    ]
+  }
+}

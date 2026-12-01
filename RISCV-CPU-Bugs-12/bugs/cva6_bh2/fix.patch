@@ -1,0 +1,12 @@
+--- a/core/branch_unit.sv
++++ b/core/branch_unit.sv
+@@ -72,8 +72,7 @@
+     // calculate target address simple 64 bit addition
+     target_address = $unsigned($signed(jump_base) + $signed(fu_data_i.imm[CVA6Cfg.VLEN-1:0]));
+     // on a JALR we are supposed to reset the LSB to 0 (according to the specification)
+-    if (fu_data_i.operation == ariane_pkg::JALR)
+-      target_address = {jump_base[CVA6Cfg.VLEN-1:1] + fu_data_i.imm[CVA6Cfg.VLEN-1:1], 1'b0};
++    if (fu_data_i.operation == ariane_pkg::JALR) target_address[0] = 1'b0;
+     // we need to put the branch target address into rd, this is the result of this unit
+     branch_result_o = next_pc;
+     resolved_branch_o.pc = pc_i;

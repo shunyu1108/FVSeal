@@ -1,0 +1,36 @@
+{
+  "id": "biriscv_bh2",
+  "core": "biriscv",
+  "design": "biRISCV",
+  "number": 2,
+  "top": "riscv_top",
+  "file": "core/biriscv_multiplier.v",
+  "unit": "multiplier",
+  "instructions": "MULHSU",
+  "title": "MULHSU sign-extends rs2",
+  "description": "Operand B of MULHSU (signed x unsigned) is sign-extended instead of zero-extended.",
+  "trigger": "MULHSU with rs2[31] = 1 and rs1 not zero: the result is the correct upper product minus rs1 (modulo 2^32), i.e. what MULH returns.",
+  "example": "MULHSU 1, 0x80000000: the result is 0xffffffff, must be 0.",
+  "buggy_lines": [
+    92
+  ],
+  "buggy_code": [
+    "        operand_b_r = {opcode_rb_operand_i[31], opcode_rb_operand_i[31:0]};"
+  ],
+  "fixed_lines": [
+    92
+  ],
+  "fixed_code": [
+    "        operand_b_r = {1'b0, opcode_rb_operand_i[31:0]};"
+  ],
+  "fix_removes_lines": [],
+  "files": [
+    {
+      "path": "core/biriscv_multiplier.v",
+      "sha256_baseline": "defc1feea8adf24047a1f3861156f61afeeec9388078368360428e88d48dde90",
+      "sha256_buggy": "587bd9b473a1bee8cf19111c7819621e33766715d3fb106297013b8b78662df9",
+      "role": "bug"
+    }
+  ],
+  "inert_changes": {}
+}

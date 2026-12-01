@@ -1,0 +1,8 @@
+--- a/cc_plru_tree.sv
++++ b/cc_plru_tree.sv
+@@ -123,4 +123,4 @@
+             "More than one bit set in PLRU output.")
+ `endif
+ 
+-
++endmodule

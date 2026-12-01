@@ -1,0 +1,11 @@
+--- a/prim_max_tree.sv
++++ b/prim_max_tree.sv
+@@ -37,7 +37,7 @@
+   ///////////////////////
+ 
+   // This only works with 2 or more sources.
+-  `ASSERT_INIT(NumSources_A, valid_i != 0)
++  `ASSERT_INIT(NumSources_A, NumSrc >= 2)
+ 
+   // Align to powers of 2 for simplicity.
+   // A full binary tree with N levels has 2**N + 2**N-1 nodes.

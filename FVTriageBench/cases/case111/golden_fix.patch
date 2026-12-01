@@ -1,0 +1,10 @@
+--- a/prim_sum_tree.sv
++++ b/prim_sum_tree.sv
+@@ -113,7 +113,6 @@
+   assign sum_valid_o = vld_tree[0];
+   assign sum_value_o = sum_tree[0];
+ 
+-  prim_sum_tree u_fv_self ();
+   ////////////////
+   // Assertions //
+   ////////////////

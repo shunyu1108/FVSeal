@@ -1,0 +1,11 @@
+--- a/cc_rr_arb_tree.sv
++++ b/cc_rr_arb_tree.sv
+@@ -225,7 +225,7 @@
+         if (unsigned'(level) == NumLevels-1) begin : gen_first_level
+           // if two successive indices are still in the vector...
+           if (unsigned'(l) * 2 < NumIn-1) begin : gen_reduce
+-            assign req_nodes[Idx0]   = req_d[l*2] & req_d[l*2+1];
++            assign req_nodes[Idx0]   = req_d[l*2] | req_d[l*2+1];
+ 
+             // arbitration: round robin
+             assign sel =  ~req_d[l*2] | req_d[l*2+1] & rr_q[NumLevels-1-level];

@@ -1,0 +1,11 @@
+--- a/prim_fifo_sync.sv
++++ b/prim_fifo_sync.sv
+@@ -195,7 +195,7 @@
+     if (Pass == 1'b1) begin : gen_pass
+       assign rdata_int = (fifo_empty && wvalid_i) ? wdata_i : storage_rdata;
+       assign empty = fifo_empty & ~wvalid_i;
+-      assign rvalid_o = ~empty;
++      assign rvalid_o = ~empty & ~under_rst;
+     end else begin : gen_nopass
+       assign rdata_int = storage_rdata;
+       assign empty = fifo_empty;

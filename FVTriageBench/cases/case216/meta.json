@@ -1,0 +1,121 @@
+{
+  "case_id": "case216",
+  "dut": "cc_counter",
+  "bug_file": "cc_counter_properties.sv + cc_delta_counter.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:downcount_counts_up+timing_shifted_to_same_cycle",
+  "target_assertion": [
+    "p_count_down",
+    "p_count_up",
+    "p_overflow_down"
+  ],
+  "lines_changed": [
+    "cc_counter_properties.sv:56",
+    "cc_delta_counter.sv:62"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case216_buggy.log",
+  "jasper_log_fixed": "logs/case216_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "target_cex_instances": [
+    "<embedded>::cc_counter.i_counter_properties.p_count_up",
+    "<embedded>::cc_counter.i_counter_properties.p_count_down",
+    "<embedded>::cc_counter.i_counter_properties.p_overflow_down"
+  ],
+  "buggy_assert_totals": {
+    "total": 7,
+    "cex": 3,
+    "proven": 4
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The down-count branch adds delta instead of subtracting it, so asserting down_i increments. Both directions now count up.) AND one assertion defect (|=> is changed to |->, so the increment is checked in the same cycle the enable is seen rather than the cycle after. The register has not updated yet at that point. STRENGTHENING.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "pulp-platform/common_cells",
+  "source_commit": "db42769334b4589b4b3fc671b34513bdb98be565",
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "cone_overlap",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case137",
+      "file": "cc_delta_counter.sv",
+      "category": "downcount_counts_up",
+      "notes": "The down-count branch adds delta instead of subtracting it, so asserting down_i increments. Both directions now count up.",
+      "lines_changed": [
+        "cc_delta_counter.sv:62"
+      ],
+      "driven_signals": [
+        "counter_d"
+      ],
+      "fails_alone": [
+        "p_count_down",
+        "p_overflow_down"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case140",
+      "file": "cc_counter_properties.sv",
+      "category": "timing_shifted_to_same_cycle",
+      "notes": "|=> is changed to |->, so the increment is checked in the same cycle the enable is seen rather than the cycle after. The register has not updated yet at that point. STRENGTHENING.",
+      "lines_changed": [
+        "cc_counter_properties.sv:56"
+      ],
+      "mutated_assertions": [
+        "p_count_up"
+      ],
+      "fails_alone": [
+        "p_count_up"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "p_count_up": [
+        "counter_d"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "p_count_down",
+      "p_overflow_down"
+    ],
+    "failing_sva_defect_alone": [
+      "p_count_up"
+    ],
+    "failing_both": [
+      "p_count_down",
+      "p_count_up",
+      "p_overflow_down"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case216_half_rtl_fixed.log",
+    "failing": [
+      "p_count_up"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case216_half_sva_fixed.log",
+    "failing": [
+      "p_count_down",
+      "p_overflow_down"
+    ]
+  }
+}

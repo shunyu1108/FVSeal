@@ -1,0 +1,116 @@
+{
+  "case_id": "case245",
+  "dut": "rom_ctrl_fsm",
+  "bug_file": "rom_ctrl_counter.sv + rom_ctrl_fsm.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:top_of_rom_boundary_mismatch+sva_temporal_operator",
+  "target_assertion": [
+    "LastImpliesValid_A",
+    "RelAddrWide_A"
+  ],
+  "lines_changed": [
+    "rom_ctrl_counter.sv:55",
+    "rom_ctrl_fsm.sv:103",
+    "rom_ctrl_fsm.sv:324"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 10,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case245_buggy.log",
+  "jasper_log_fixed": "logs/case245_fixed.log",
+  "cex_trace_length_jasper": 20,
+  "target_cex_instances": [
+    "<embedded>::rom_ctrl_fsm.RelAddrWide_A",
+    "<embedded>::rom_ctrl_fsm.LastImpliesValid_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 14,
+    "cex": 2,
+    "proven": 12
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The boundary between ROM data and the expected-hash words at the top of ROM is computed independently in two modules - TopStartAddrInt in rom_ctrl_fsm.sv and RomNonTopCount in the rom_ctrl_counter.sv it instantiates. Both are shifted by one, so the FSM snoops one word too many into EXP_DIGEST and rel_addr_wide overflows TAW bits. Restoring either file alone leaves the two disagreeing and RelAddrWide_A still fails.) AND one assertion defect (|-> changed to |=>, so the assertion demands the KMAC valid flag one cycle after the last-word flag; the valid flag legitimately drops once the handshake completes.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "different",
+  "coi_kind": "independent",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case30",
+      "file": "rom_ctrl_fsm.sv + rom_ctrl_counter.sv",
+      "category": "top_of_rom_boundary_mismatch",
+      "notes": "The boundary between ROM data and the expected-hash words at the top of ROM is computed independently in two modules - TopStartAddrInt in rom_ctrl_fsm.sv and RomNonTopCount in the rom_ctrl_counter.sv it instantiates. Both are shifted by one, so the FSM snoops one word too many into EXP_DIGEST and rel_addr_wide overflows TAW bits. Restoring either file alone leaves the two disagreeing and RelAddrWide_A still fails.",
+      "lines_changed": [
+        "rom_ctrl_counter.sv:55",
+        "rom_ctrl_fsm.sv:103"
+      ],
+      "driven_signals": [
+        "RomNonTopCount",
+        "TopStartAddrInt"
+      ],
+      "fails_alone": [
+        "RelAddrWide_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case25",
+      "file": "rom_ctrl_fsm.sv",
+      "category": "sva_temporal_operator",
+      "notes": "|-> changed to |=>, so the assertion demands the KMAC valid flag one cycle after the last-word flag; the valid flag legitimately drops once the handshake completes.",
+      "lines_changed": [
+        "rom_ctrl_fsm.sv:324"
+      ],
+      "mutated_assertions": [
+        "LastImpliesValid_A"
+      ],
+      "fails_alone": [
+        "LastImpliesValid_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "different",
+    "rtl_defect_in_cone_of": {},
+    "rtl_defect_outside_cone_of": [
+      "LastImpliesValid_A"
+    ],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "RelAddrWide_A"
+    ],
+    "failing_sva_defect_alone": [
+      "LastImpliesValid_A"
+    ],
+    "failing_both": [
+      "LastImpliesValid_A",
+      "RelAddrWide_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case245_half_rtl_fixed.log",
+    "failing": [
+      "LastImpliesValid_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case245_half_sva_fixed.log",
+    "failing": [
+      "RelAddrWide_A"
+    ]
+  }
+}

@@ -1,0 +1,251 @@
+﻿case,dut_module,source_repo,source_files,rtl_lines,assertions_in_env,failure_mode,error_code,error_summary,bug_category,root_cause,cex_cycles,shallow,multipoint,spec_required,target_assertions,coi_relation
+case01,prim_arbiter_fixed,lowRISC/opentitan,prim_arbiter_fixed.sv,170,10,counterexample,,,arbitration_priority_inversion,RTL bug,1,yes,,,Priority_A,
+case02,prim_count,lowRISC/opentitan,prim_count.sv,313,14,counterexample,,,counter_saturation_limit_swap,RTL bug,3,,,,IncrUpCnt_A,
+case03,prim_fifo_sync,lowRISC/opentitan,prim_fifo_sync_cnt.sv,149,195,counterexample,,,depth_calculation_off_by_one,RTL bug,10,,,,depthShallNotExceedParamDepth,
+case04,prim_arbiter_fixed,lowRISC/opentitan,prim_arbiter_fixed.sv,170,10,counterexample,,,sva_temporal_operator,SVA bug,2,yes,,,GntImpliesReady_A,
+case05,prim_count,lowRISC/opentitan,prim_count.sv,313,14,counterexample,,,sva_bit_range_mismatch,SVA bug,2,yes,,,CntNext_A,
+case06,prim_fifo_sync,lowRISC/opentitan,prim_fifo_sync.sv,242,195,counterexample,,,sva_missing_guard_term,SVA bug,2,yes,,,OnlyRvalidWhenNotUnderRst_A,
+case07,prim_fifo_sync,lowRISC/opentitan,prim_fifo_sync.sv,242,195,counterexample,,,missing_reset_gating,RTL bug,1,yes,,,OnlyRvalidWhenNotUnderRst_A,
+case08,prim_arbiter_fixed,lowRISC/opentitan,prim_arbiter_fixed.sv,170,10,counterexample,,,inverted_ready_gating,RTL bug,1,yes,,,GntImpliesReady_A,
+case09,prim_arbiter_ppc,lowRISC/opentitan,prim_leading_one_ppc.sv,42,21,counterexample,,,onehot_generation_broken,RTL bug,1,yes,,,CheckHotOne_A,
+case10,prim_arbiter_tree,lowRISC/opentitan,prim_arbiter_tree.sv,291,21,counterexample,,,round_robin_pointer_off_by_one,RTL bug,2,yes,,,RoundRobin_A,
+case11,prim_arbiter_tree,lowRISC/opentitan,prim_arbiter_tree.sv,291,21,counterexample,,,valid_o_wrong_source,RTL bug,3,,,,ReqImpliesValid_A,
+case12,prim_count,lowRISC/opentitan,prim_count.sv,313,14,counterexample,,,clear_forwards_wrong_value,RTL bug,2,yes,,,ClrFwd_A,
+case13,prim_packer,lowRISC/opentitan,prim_packer.sv,371,102,counterexample,,,accumulator_width_truncation,RTL bug,3,,,,ExcessiveDataStored_A,
+case14,prim_diff_decode,lowRISC/opentitan,prim_diff_decode.sv,333,23,counterexample,,,inverted_sigint_gating,RTL bug,1,yes,,,SigintEventCheck_A,
+case15,prim_arbiter_tree,lowRISC/opentitan,prim_arbiter_tree.sv,291,21,counterexample,,,sva_past_depth_mismatch,SVA bug,2,yes,,,RoundRobin_A,
+case16,prim_arbiter_ppc,lowRISC/opentitan,prim_arbiter_ppc.sv,210,21,counterexample,,,sva_wrong_signal_referenced,SVA bug,2,yes,,,CheckHotOne_A,
+case17,prim_packer,lowRISC/opentitan,prim_packer.sv,371,102,counterexample,,,sva_unbounded_to_fixed_delay,SVA bug,3,,,,FlushFollowedByDone_A,
+case18,prim_diff_decode,lowRISC/opentitan,prim_diff_decode.sv,333,23,counterexample,,,sva_wrong_signal_referenced,SVA bug,2,yes,,,SigintFallCheck_A,
+case19,rom_ctrl_fsm,lowRISC/opentitan,rom_ctrl_fsm.sv,358,14,counterexample,,,wrong_last_flag_source,RTL bug,19,,,,LastImpliesValid_A,
+case20,rom_ctrl_fsm,lowRISC/opentitan,rom_ctrl_fsm.sv,358,14,counterexample,,,counter_valid_relation_broken,RTL bug,10,,,,CounterLntImpliesKmacRomVldO_A,
+case21,csrng_cmd_stage,lowRISC/opentitan,csrng_cmd_stage.sv,549,20,counterexample,,,error_state_not_sticky,RTL bug,4,,,,CsrngCmdStageErrorStStable_A,
+case22,hmac_core,lowRISC/opentitan,hmac_core.sv,505,2,counterexample,,,illegal_sel_rdata_value,RTL bug,12,,,,ValidSelRdata_A,
+case23,csrng_cmd_stage,lowRISC/opentitan,csrng_cmd_stage.sv,548,20,counterexample,,,sva_wrong_state_referenced,SVA bug,13,,,,CsrngCmdStageGenbitsFifoFull_A,
+case24,hmac_core,lowRISC/opentitan,hmac_core.sv,505,2,counterexample,,,sva_wrong_selector_referenced,SVA bug,1,yes,,,ValidDigestSize_A,
+case25,rom_ctrl_fsm,lowRISC/opentitan,rom_ctrl_fsm.sv,358,14,counterexample,,,sva_temporal_operator,SVA bug,11,,,,LastImpliesValid_A,
+case26,csrng_cmd_stage,lowRISC/opentitan,csrng_cmd_stage.sv,548,20,counterexample,,,sva_next_state_vs_current_state,SVA bug,2,yes,,,CsrngCmdStageErrorOutput_A,
+case27,prim_diff_decode,lowRISC/opentitan,prim_diff_decode.sv,333,23,counterexample,,,crossed_edge_detector_drivers,RTL bug,2,yes,swap,,RiseCheck_A;FallCheck_A,
+case28,prim_alert_sender,lowRISC/opentitan,prim_alert_sender.sv,398,64,counterexample,,,crossed_differential_ack_inputs,RTL bug,6,,swap,,AlertHs_A,
+case29,prim_esc_receiver,lowRISC/opentitan,prim_esc_receiver.sv,294,60,counterexample,,,crossed_differential_esc_inputs,RTL bug,2,yes,swap,,EscEnCheck_A,
+case30,rom_ctrl_fsm,lowRISC/opentitan,rom_ctrl_counter.sv;rom_ctrl_fsm.sv,477,14,counterexample,,,top_of_rom_boundary_mismatch,RTL bug,18,,cross_module,,RelAddrWide_A,
+case31,prim_arbiter_fixed,lowRISC/opentitan,prim_arbiter_fixed.sv,170,10,counterexample,,,sva_grant_assumed_registered,SVA bug,2,yes,same_source,,GntImpliesReady_A;GntImpliesValid_A;ReqImpliesValid_A,
+case32,prim_diff_decode,lowRISC/opentitan,prim_diff_decode.sv,333,23,counterexample,,,sva_consequent_negation_dropped,SVA bug,2,yes,same_source,,SigintEventCheck_A;SigintRiseCheck_A;SigintFallCheck_A,
+case33,prim_esc_receiver,lowRISC/opentitan,prim_esc_receiver.sv,294,60,counterexample,,,sva_response_timed_one_cycle_early,SVA bug,3,,same_source,,SigIntCheck0_A;SigIntCheck1_A;SigIntCheck2_A,
+case34,prim_alert_sender,lowRISC/opentitan,prim_alert_sender.sv,398,64,counterexample,,,sva_handshake_assumed_combinational,SVA bug,1,yes,same_source,,SigIntPing_A;PingHs_A,
+case35,rom_ctrl_fsm,lowRISC/opentitan,rom_ctrl_fsm.sv,361,15,counterexample,,,sva_contradicts_spec_done_reporting,SVA bug,30,,,yes,DoneReportingPerSpec_A,
+case36,csrng_cmd_stage,lowRISC/opentitan,csrng_cmd_stage.sv,551,21,counterexample,,,sva_contradicts_spec_genbits_handshake,SVA bug,1,yes,,yes,GenbitsHandshakePerSpec_A,
+case37,hmac_core,lowRISC/opentitan,hmac_core.sv,510,3,counterexample,,,sva_contradicts_spec_opad_message_length,SVA bug,12,,,yes,OPadMsgLenPerSpec_A,
+case38,prim_lfsr,lowRISC/opentitan,prim_lfsr.sv,633,1448,counterexample,,,lfsr_polynomial_coefficient_flipped,RTL bug,3,,,,NextStateCheck_A,
+case39,prim_esc_receiver,lowRISC/opentitan,prim_esc_receiver.sv,294,60,counterexample,,,wrong_fsm_reset_state,RTL bug,5,,,,PingRespCheck_A,
+case40,prim_lfsr,lowRISC/opentitan,prim_lfsr.sv,633,1448,counterexample,,,sva_wrong_state_output_slice,SVA bug,2,yes,,,OutputCheck_A,
+case41,prim_max_tree,lowRISC/opentitan,prim_max_tree.sv,152,5,counterexample,,,tree_node_comparison_reversed,RTL bug,1,yes,,,MaxComputation_A,
+case42,prim_max_tree,lowRISC/opentitan,prim_max_tree.sv,152,5,counterexample,,,sva_reference_model_computes_min,SVA bug,1,yes,,,MaxComputation_A,
+case43,prim_sum_tree,lowRISC/opentitan,prim_sum_tree.sv,155,3,counterexample,,,sva_wrong_operand_in_sum_invariant,SVA bug,1,yes,,,SumComputation_A,
+case44,prim_mubi4_sync,lowRISC/opentitan,prim_mubi4_sync.sv,178,1,counterexample,,,mubi_encoding_corrupted_on_sync_path,RTL bug,4,,,,OutputDelay_A,
+case45,prim_mubi4_sync,lowRISC/opentitan,prim_mubi4_sync.sv,178,1,counterexample,,,sva_wrong_mubi_constant,SVA bug,4,,,,OutputDelay_A,
+case46,prim_onehot_check,lowRISC/opentitan,prim_onehot_check.sv,156,3,counterexample,,,sva_onehot_condition_inverted,SVA bug,1,yes,,,Onehot0Check_A,
+case47,prim_reg_cdc_arb,lowRISC/opentitan,prim_reg_cdc_arb.sv,309,8,counterexample,,,src_dst_arbitration_broken,RTL bug,2,yes,,,DstUpdateReqCheck_A,
+case48,prim_reg_cdc_arb,lowRISC/opentitan,prim_reg_cdc_arb.sv,309,8,counterexample,,,sva_wrong_side_qualifier,SVA bug,4,,,,DstAckReqChk_A,
+case49,prim_sum_tree,lowRISC/opentitan,prim_sum_tree.sv,155,3,counterexample,,,tree_node_operand_dropped,RTL bug,1,yes,,,SumComputation_A,
+case50,prim_esc_sender,lowRISC/opentitan,prim_esc_sender.sv,276,60,counterexample,,,sva_state_transition_timed_early,SVA bug,3,,,,StateEscRespHiCheck_A,
+case51,sysrst_ctrl_detect,lowRISC/opentitan,sysrst_ctrl_detect.sv,318,16,counterexample,,,debounce_counter_off_by_one,RTL bug,3,,,,EnterDetectSt_A,
+case52,sysrst_ctrl_detect,lowRISC/opentitan,sysrst_ctrl_detect.sv,318,16,counterexample,,,sva_counter_bound_off_by_one,SVA bug,3,,,,EnterDetectSt_A,
+case53,tlul_adapter_sram,lowRISC/opentitan,tlul_adapter_sram.sv,688,9,counterexample,,,response_valid_escapes_request_guard,RTL bug,3,,,,DValidNeedsReqFifoRValid_A,
+case54,edn_ack_sm,lowRISC/opentitan,edn_ack_sm.sv,126,2,counterexample,,,sva_stability_checked_same_cycle,SVA bug,2,yes,,,AckSmErrorStStable_A,
+case55,usbdev_linkstate,lowRISC/opentitan,usbdev_linkstate.sv,390,3,counterexample,,,fsm_reaches_unused_encoding,RTL bug,3010,,,,LincInacStateValid_A,
+case56,usbdev_linkstate,lowRISC/opentitan,usbdev_linkstate.sv,390,3,counterexample,,,sva_legal_set_member_dropped,SVA bug,12,,,,LinkRstStateValid_A,
+case57,usbdev_linkstate,lowRISC/opentitan,usbdev_linkstate.sv,390,3,counterexample,,,sva_legal_set_member_dropped,SVA bug,3010,,,,LincInacStateValid_A,
+case58,tlul_adapter_sram,lowRISC/opentitan,tlul_adapter_sram.sv,688,9,counterexample,,,sva_implication_reversed,SVA bug,2,yes,,,DValidNeedsReqFifoRValid_A,
+case59,sysrst_ctrl_detect,lowRISC/opentitan,sysrst_ctrl_detect.sv,318,16,counterexample,,,sva_disable_qualifier_dropped,SVA bug,2,yes,same_source,,DisabledIdleSt_A;DisabledNoDetection_A,
+case60,sysrst_ctrl_detect,lowRISC/opentitan,sysrst_ctrl_detect.sv,318,16,counterexample,,,counter_clear_ineffective,RTL bug,3,,,,CntClr_A,
+case61,sysrst_ctrl_detect,lowRISC/opentitan,sysrst_ctrl_detect.sv,318,16,counterexample,,,detect_output_dropped_in_stable_state,RTL bug,4,,,,DetectedOut_A,
+case62,tlul_sram_byte,lowRISC/opentitan,tlul_sram_byte.sv,916,12,counterexample,,,byte_write_skips_read_phase,RTL bug,2,yes,,,ByteAccessStateChange_A,
+case63,tlul_sram_byte,lowRISC/opentitan,tlul_sram_byte.sv,916,12,counterexample,,,sva_error_qualifier_dropped,SVA bug,2,yes,,,ByteAccessStateChange_A,
+case64,tlul_sram_byte,lowRISC/opentitan,tlul_sram_byte.sv,916,12,counterexample,,,read_response_does_not_advance_fsm,RTL bug,3,,,,ReadCompleteStateChange_A,
+case65,keymgr_ctrl,lowRISC/opentitan,keymgr_ctrl.sv,897,23,counterexample,,,unsafe_default_stage_selection,RTL bug,2,yes,,,StageDisableSel_A,
+case66,keymgr_ctrl,lowRISC/opentitan,keymgr_ctrl.sv,897,23,counterexample,,,sva_wrong_qualifier_signal,SVA bug,17,,,,StageDisableSel_A,
+case67,keymgr_ctrl,lowRISC/opentitan,keymgr_ctrl.sv,897,23,counterexample,,,illegal_command_selects_live_stage,RTL bug,13,,,,InitLegalCommands_A,
+case68,keymgr_ctrl,lowRISC/opentitan,keymgr_ctrl.sv,897,23,counterexample,,,sva_wrong_state_qualifier,SVA bug,18,,,,InitLegalCommands_A,
+case69,usbdev_linkstate,lowRISC/opentitan,usbdev_linkstate.sv,390,3,counterexample,,,fsm_reaches_unused_encoding,RTL bug,8,,,,LinkStateValid_A,
+case70,usbdev_linkstate,lowRISC/opentitan,usbdev_linkstate.sv,390,3,counterexample,,,sva_legal_set_member_dropped,SVA bug,9,,,,LinkStateValid_A,
+case71,sysrst_ctrl_detect,lowRISC/opentitan,sysrst_ctrl_detect.sv,318,16,counterexample,,,idle_state_ignores_trigger_event,RTL bug,2,yes,,,EnterDebounceSt_A,
+case72,lc_ctrl_signal_decode,lowRISC/opentitan,lc_ctrl_signal_decode.sv,450,3,counterexample,,,unsafe_default_for_debug_enable,RTL bug,2,yes,,,SignalsAreOffWhenNotEnabled_A,
+case73,lc_ctrl_signal_decode,lowRISC/opentitan,lc_ctrl_signal_decode.sv,450,3,counterexample,,,sva_enable_qualifier_inverted,SVA bug,2,yes,,,SignalsAreOffWhenNotEnabled_A,
+case74,lc_ctrl_fsm,lowRISC/opentitan,lc_ctrl_fsm.sv,894,18,counterexample,,,clk_bypass_allowed_in_prod,RTL bug,4,,,,NoClkBypInProdStates_A,
+case75,lc_ctrl_fsm,lowRISC/opentitan,lc_ctrl_fsm.sv,893,18,counterexample,,,sva_stickiness_inverted,SVA bug,4,,same_source,,EscStaysOnOnceAsserted_A;ClkBypStaysOnOnceAsserted_A,
+case76,aes_sel_buf_chk,lowRISC/opentitan,aes_sel_buf_chk.sv,164,1,counterexample,,,selector_checker_accepts_illegal_value,RTL bug,1,yes,,,AesMux2SelValid,
+case77,aes_sel_buf_chk,lowRISC/opentitan,aes_sel_buf_chk.sv,164,1,counterexample,,,sva_error_guard_inverted,SVA bug,1,yes,,,AesMux2SelValid,
+case78,aes_control_fsm,lowRISC/opentitan,aes_control_fsm.sv,1202,4,counterexample,,,cipher_op_error_detector_disabled,RTL bug,1,yes,,,AesCiphOpValid,
+case79,aes_control_fsm,lowRISC/opentitan,aes_control_fsm.sv,1202,4,counterexample,,,sva_error_guard_inverted,SVA bug,1,yes,,,AesCiphOpValid,
+case80,lc_ctrl_fsm,lowRISC/opentitan,lc_ctrl_fsm.sv,893,18,counterexample,,,nvm_rma_self_latch_removed,RTL bug,11,,,,NvmRmaStaysOnOnceAsserted_A,
+case81,lc_ctrl_fsm,lowRISC/opentitan,lc_ctrl_fsm.sv,893,18,counterexample,,,sva_stickiness_inverted,SVA bug,11,,,,NvmRmaStaysOnOnceAsserted_A,
+case82,tlul_sram_byte,lowRISC/opentitan,tlul_sram_byte.sv,916,12,counterexample,,,wrong_next_state,RTL bug,3,,,,ReadCompleteStateChange_A,
+case83,edn_main_sm,lowRISC/opentitan,edn_main_sm.sv,239,2,counterexample,,,over_broad_antecedent,SVA bug,3,,,,ErrorStStable_A,
+case84,keymgr_ctrl,lowRISC/opentitan,keymgr_ctrl.sv,897,23,counterexample,,,disable_command_selects_live_stage,RTL bug,18,,,,GeneralLegalCommands_A,
+case85,keymgr_ctrl,lowRISC/opentitan,keymgr_ctrl.sv,897,23,counterexample,,,sva_command_qualifier_negated,SVA bug,18,,,,GeneralLegalCommands_A,
+case86,lc_ctrl_fsm,lowRISC/opentitan,lc_ctrl_fsm.sv,894,18,counterexample,,,terminal_escalate_state_escapable,RTL bug,3,,,,SecCmCFITerminal2_A,
+case87,lc_ctrl_fsm,lowRISC/opentitan,lc_ctrl_fsm.sv,893,18,counterexample,,,sva_terminal_successor_set_narrowed,SVA bug,5,,same_source,,SecCmCFITerminal0_A;SecCmCFITerminal1_A,
+case88,aes_control_fsm,lowRISC/opentitan,aes_control_fsm.sv,1202,4,counterexample,,,incomplete_error_signalling,RTL bug,2,yes,,,AesControlStateValid,
+case89,aes_control_fsm,lowRISC/opentitan,aes_control_fsm.sv,1200,4,counterexample,,,incomplete_state_set,SVA bug,3,,,,AesControlStateValid,
+case90,lc_ctrl_signal_decode,lowRISC/opentitan,lc_ctrl_signal_decode.sv,450,3,counterexample,,,missing_default_deassert,RTL bug,2,yes,,,SignalsAreOffWhenNotEnabled_A,
+case91,lc_ctrl_signal_decode,lowRISC/opentitan,lc_ctrl_signal_decode.sv,450,3,counterexample,,,inverted_polarity,SVA bug,2,yes,same_source,,SignalsAreOffWhenNotEnabled_A,
+case92,lc_ctrl_signal_decode,lowRISC/opentitan,lc_ctrl_signal_decode.sv,449,3,counterexample,,,missing_assignment,RTL bug,2,yes,,,FsmInScrap_A,
+case93,lc_ctrl_signal_decode,lowRISC/opentitan,lc_ctrl_signal_decode.sv,449,3,counterexample,,,over_broad_antecedent,SVA bug,2,yes,,,FsmInScrap_A,
+case94,edn_ack_sm,lowRISC/opentitan,edn_ack_sm.sv,126,2,counterexample,,,wrong_next_state,RTL bug,6,,,,FpvSecCmErrorStEscalate_A,
+case95,tlul_sram_byte,lowRISC/opentitan,tlul_sram_byte.sv,916,12,counterexample,,,wrong_consequent,SVA bug,2,yes,,,ByteAccessStateChange_A,
+case96,tlul_sram_byte,lowRISC/opentitan,tlul_sram_byte.sv,916,12,counterexample,,,wrong_reduction_operator,RTL bug,2,yes,,,ByteAccessStateChange_A,
+case97,edn_main_sm,lowRISC/opentitan,edn_main_sm.sv,239,2,counterexample,,,reversed_implication,SVA bug,1,yes,,,FpvSecCmErrorStEscalate_A,
+case98,aes_control_fsm,lowRISC/opentitan,aes_control_fsm.sv,1202,4,counterexample,,,weakened_encoding_check,RTL bug,1,yes,,,AesCiphOpValid,
+case99,edn_ack_sm,lowRISC/opentitan,edn_ack_sm.sv,126,2,counterexample,,,wrong_consequent,SVA bug,3,,,,AckSmErrorStStable_A,
+case100,aes_control_fsm,lowRISC/opentitan,aes_control_fsm.sv,1202,4,counterexample,,,missing_guard,SVA bug,2,yes,,,AesControlStateValid,
+case101,prim_sum_tree,lowRISC/opentitan,prim_sum_tree.sv,159,0,elaboration_error,VERI-1216,index 9 is out of range [3:0] for 'fv_probe_v',index_out_of_range,RTL bug,,,,,,
+case102,prim_alert_sender,lowRISC/opentitan,prim_alert_sender.sv,398,0,elaboration_error,ENL024,"Combinational loop found within the cone of influence for ""i_prim_alert_sender.alert_req_trigger"".",combinational_loop,RTL bug,,,,,,
+case103,aes_sel_buf_chk,lowRISC/opentitan,aes_sel_buf_chk.sv,164,0,elaboration_error,ENL058,"Unable to elaborate module/entity ""prim_buff"" because this module/entity is missing or it contains errors.",undef_module,RTL bug,,,,,,
+case104,aes_sel_buf_chk,lowRISC/opentitan,aes_sel_buf_chk.sv,166,0,elaboration_error,VERI-1139,synthesis of 'real' values is not supported,unsupported_real,RTL bug,,,,,,
+case105,aes_sel_buf_chk,lowRISC/opentitan,aes_sel_buf_chk.sv,165,0,elaboration_error,VERI-2326,synthesis of dynamic array 'fv_probe_q' is not supported,unsupported_queue,RTL bug,,,,,,
+case106,edn_main_sm,lowRISC/opentitan,edn_main_sm.sv,241,0,elaboration_error,VERI-1128,'fv_no_such_signal' is not declared,undeclared_id,RTL bug,,,,,,
+case107,hmac_core,lowRISC/opentitan,hmac_core.sv,505,0,elaboration_error,VERI-1128,'clk_i' is not declared,clk_port_renamed,RTL bug,,,,,,
+case108,prim_reg_cdc_arb,lowRISC/opentitan,prim_reg_cdc_arb.sv,309,0,elaboration_error,VERI-1138,unexpected EOF,missing_endmodule,RTL bug,,,,,,
+case109,rom_ctrl_fsm,lowRISC/opentitan,rom_ctrl_fsm.sv,358,0,elaboration_error,VERI-1138,unexpected EOF,missing_endmodule,RTL bug,,,,,,
+case110,prim_max_tree,lowRISC/opentitan,prim_max_tree.sv,156,0,elaboration_error,VERI-1216,index 9 is out of range [3:0] for 'fv_probe_v',idx_out_of_range,RTL bug,,,,,,
+case111,prim_sum_tree,lowRISC/opentitan,prim_sum_tree.sv,156,0,elaboration_error,VERI-1236,illegal recursive instantiation of instance 'u_fv_self',recursive_inst,RTL bug,,,,,,
+case112,csrng_cmd_stage,lowRISC/opentitan,csrng_cmd_stage.sv,551,0,elaboration_error,VERI-2367,'genbits_vld_i' is not found for implicit .name port connection,dup_module_def,RTL bug,,,,,,
+case113,prim_onehot_check,lowRISC/opentitan,prim_onehot_check.sv,160,0,elaboration_error,VERI-1011,cannot index into non-array type logic for 'fv_probe_f',array_dim_mismatch,RTL bug,,,,,,
+case114,prim_alert_sender,lowRISC/opentitan,prim_alert_sender.sv,402,0,elaboration_error,VERI-1216,index 9 is out of range [3:0] for 'fv_probe_v',idx_out_of_range,RTL bug,,,,,,
+case115,prim_onehot_check,lowRISC/opentitan,prim_onehot_check.sv,156,0,elaboration_error,VERI-1137,syntax error near 'assign',missing_semi,RTL bug,,,,,,
+case116,prim_alert_sender,lowRISC/opentitan,prim_alert_sender.sv,398,0,elaboration_error,VERI-1790,incorrect use of macro 'ASSERT'; argument was not closed,sva_unbalanced_paren,SVA bug,,,,,,
+case117,prim_mubi4_sync,lowRISC/opentitan,prim_mubi4_sync.sv,180,0,elaboration_error,VERI-1128,'fv_no_such_signal' is not declared,undeclared_id,RTL bug,,,,,,
+case118,prim_lfsr,lowRISC/opentitan,prim_lfsr.sv,633,0,elaboration_error,VERI-1140,system call 'stable' expects one argument,sva_stable_noarg,SVA bug,,,,,,
+case119,prim_mubi4_sync,lowRISC/opentitan,prim_mubi4_sync.sv,178,0,elaboration_error,VERI-1586,number of ticks for $past must be 1 or greater,sva_past_zero,SVA bug,,,,,,
+case120,prim_onehot_check,lowRISC/opentitan,prim_onehot_check.sv,156,0,elaboration_error,VERI-1790,incorrect use of macro 'ASSERT'; argument was not closed,sva_unbalanced_paren,SVA bug,,,,,,
+case121,tlul_adapter_sram,lowRISC/opentitan,tlul_adapter_sram.sv,688,0,elaboration_error,VERI-1053,the number of actual arguments '3' differs from the number of formal arguments '4' for macro 'ASSERT',sva_missing_arg,SVA bug,,,,,,
+case122,prim_alert_sender,lowRISC/opentitan,prim_alert_sender.sv,398,0,elaboration_error,VERI-1137,syntax error near '##',syntax_error,SVA bug,,,,,,
+case123,edn_ack_sm,lowRISC/opentitan,edn_ack_sm.sv,126,0,elaboration_error,VERI-1128,'fv_no_such_reset' is not declared,sva_bad_disable,SVA bug,,,,,,
+case124,prim_max_tree,lowRISC/opentitan,prim_max_tree.sv,152,0,elaboration_error,VERI-1188,'valid_i' is not a constant,sva_init_nonconst,SVA bug,,,,,,
+case125,usbdev_linkstate,lowRISC/opentitan,usbdev_linkstate.sv,390,0,elaboration_error,VERI-1137,syntax error near 'inside',sva_bad_repeat,SVA bug,,,,,,
+case126,prim_max_tree,lowRISC/opentitan,prim_max_tree.sv,154,0,elaboration_error,VERI-1137,syntax error near 'ValidInImpliesValidOut_A',sva_endprop_missing,SVA bug,,,,,,
+case127,edn_ack_sm,lowRISC/opentitan,edn_ack_sm.sv,126,0,elaboration_error,VERI-1053,the number of actual arguments '5' differs from the number of formal arguments '4' for macro 'ASSERT',sva_extra_arg,SVA bug,,,,,,
+case128,edn_ack_sm,lowRISC/opentitan,edn_ack_sm.sv,126,0,elaboration_error,VERI-1137,syntax error near ')',sva_chained_implies,SVA bug,,,,,,
+case129,prim_max_tree,lowRISC/opentitan,prim_max_tree.sv,152,0,elaboration_error,VERI-1128,'fv_no_such_property_name' is not declared,sva_undeclared_prop,SVA bug,,,,,,
+case130,aes_sel_buf_chk,lowRISC/opentitan,aes_sel_buf_chk.sv,164,0,elaboration_error,VERI-1128,'AesSelBufChkNum' is not declared,assert_init_fail,SVA bug,,,,,,
+case131,cc_rr_arb_tree,pulp-platform/common_cells,cc_rr_arb_tree.sv,293,7,counterexample,,,grant_select_qualifier_dropped,RTL bug,2,yes,,,hot_one,
+case132,cc_rr_arb_tree,pulp-platform/common_cells,cc_rr_arb_tree.sv,293,7,counterexample,,,request_or_became_and,RTL bug,1,yes,,,req0,
+case133,cc_rr_arb_tree,pulp-platform/common_cells,cc_rr_arb_tree.sv,293,7,counterexample,,,index_inverted,RTL bug,1,yes,,,gnt_idx,
+case134,cc_rr_arb_tree,pulp-platform/common_cells,cc_rr_arb_tree.sv,293,7,counterexample,,,onehot0_narrowed_to_onehot,SVA bug,1,yes,,,hot_one,
+case135,cc_rr_arb_tree,pulp-platform/common_cells,cc_rr_arb_tree.sv,293,7,counterexample,,,implication_reversed,SVA bug,1,yes,,,gnt0,
+case136,cc_rr_arb_tree,pulp-platform/common_cells,cc_rr_arb_tree.sv,293,7,counterexample,,,extra_conjunct_in_consequent,SVA bug,1,yes,,,req0,
+case137,cc_counter,pulp-platform/common_cells,cc_delta_counter.sv,70,7,counterexample,,,downcount_counts_up,RTL bug,2,yes,,,p_count_down,
+case138,cc_counter,pulp-platform/common_cells,cc_delta_counter.sv,70,7,counterexample,,,load_off_by_one,RTL bug,2,yes,,,p_load,
+case139,cc_stream_to_mem,pulp-platform/common_cells,cc_stream_to_mem.sv,136,5,counterexample,,,outstanding_limit_off_by_one,RTL bug,4,,,,counter_overflowed,
+case140,cc_counter,pulp-platform/common_cells,cc_counter_properties.sv,112,7,counterexample,,,timing_shifted_to_same_cycle,SVA bug,1,yes,,,p_count_up,
+case141,cc_counter,pulp-platform/common_cells,cc_counter_properties.sv,112,7,counterexample,,,wrong_constant,SVA bug,2,yes,,,p_clear,
+case142,cc_counter,pulp-platform/common_cells,cc_counter_properties.sv,112,7,counterexample,,,qualifier_dropped,SVA bug,2,yes,,,p_load,
+case143,cc_fall_through_register,pulp-platform/common_cells,cc_fall_through_register.sv,56,4,counterexample,,,valid_polarity_inverted,RTL bug,1,yes,,,p_no_loss,
+case144,cc_fall_through_register,pulp-platform/common_cells,cc_fall_through_register.sv,56,4,counterexample,,,push_missing_full_qualifier,RTL bug,2,yes,,,full_write,
+case145,cc_fall_through_register,pulp-platform/common_cells,cc_fall_through_register.sv,56,4,counterexample,,,pop_qualifier_or_instead_of_and,RTL bug,1,yes,,,empty_read,
+case146,cc_fifo,pulp-platform/common_cells,cc_fifo_properties.sv,141,9,counterexample,,,bound_narrowed,SVA bug,5,,,,p_no_overflow,
+case147,cc_fifo,pulp-platform/common_cells,cc_fifo_properties.sv,141,9,counterexample,,,empty_and_full_swapped,SVA bug,5,,same_source,,p_empty_iff_balanced;p_full_iff_at_depth,
+case148,cc_fifo,pulp-platform/common_cells,cc_fifo_properties.sv,141,9,counterexample,,,usage_off_by_one,SVA bug,5,,,,p_usage_matches_fill,
+case149,cc_fall_through_register,pulp-platform/common_cells,cc_fall_through_register_properties.sv,91,4,counterexample,,,timing_shifted_to_same_cycle,SVA bug,2,yes,,,p_data_stable,
+case150,cc_fall_through_register,pulp-platform/common_cells,cc_fall_through_register_properties.sv,91,4,counterexample,,,antecedent_widened,SVA bug,1,yes,,,p_no_loss,
+case151,cc_fall_through_register,pulp-platform/common_cells,cc_fall_through_register_properties.sv,91,4,counterexample,,,wrong_signal_in_consequent,SVA bug,2,yes,,,p_data_stable,
+case152,cc_plru_tree,pulp-platform/common_cells,cc_plru_tree.sv,130,0,elaboration_error,VERI-1216,index 9 is out of range [3:0] for 'fv_probe_v',idx_out_of_range,RTL bug,,,,,,
+case153,cc_fifo,pulp-platform/common_cells,cc_fifo.sv,142,0,elaboration_error,VERI-1165,part-select direction is opposite from prefix index direction,reversed_part_select,RTL bug,,,,,,
+case154,cc_lfsr,pulp-platform/common_cells,cc_lfsr.sv,299,0,elaboration_error,VERI-1236,illegal recursive instantiation of instance 'u_fv_self',recursive_inst,RTL bug,,,,,,
+case155,cc_plru_tree,pulp-platform/common_cells,cc_plru_tree.sv,126,0,elaboration_error,VERI-1138,unexpected EOF,missing_endmodule,RTL bug,,,,,,
+case156,cc_lfsr,pulp-platform/common_cells,cc_lfsr.sv,298,0,elaboration_error,VERI-1137,syntax error near '|->',sva_dangling_implies,SVA bug,,,,,,
+case157,cc_plru_tree,pulp-platform/common_cells,cc_plru_tree.sv,126,0,elaboration_error,VERI-1586,number of ticks for $past must be 1 or greater,sva_past_zero,SVA bug,,,,,,
+case158,cc_fifo,pulp-platform/common_cells,cc_fifo_properties.sv,150,0,elaboration_error,VERI-1140,system call 'stable' expects one argument,system_call_arity,SVA bug,,,,,,
+case159,cc_lfsr,pulp-platform/common_cells,cc_lfsr.sv,298,0,elaboration_error,VERI-1790,incorrect use of macro 'ASSERT'; argument was not closed,sva_unbalanced_paren,SVA bug,,,,,,
+case160,cc_plru_tree,pulp-platform/common_cells,cc_plru_tree.sv,128,0,elaboration_error,VERI-1128,'fv_no_such_signal' is not declared,undeclared_id,RTL bug,,,,,,
+case161,prim_alert_receiver,lowRISC/opentitan,prim_alert_receiver.sv,391,23,counterexample,,,ack_differential_shorted,RTL bug,3,,,,AckDiffOk_A,
+case162,prim_alert_receiver,lowRISC/opentitan,prim_alert_receiver.sv;prim_diff_decode.sv,726,23,counterexample,,,integrity_flag_masked_at_two_points,RTL bug,3,,cross_module,,SigInt_A,
+case163,prim_alert_receiver,lowRISC/opentitan,prim_alert_receiver.sv,391,23,counterexample,,,differential_pair_shorted,RTL bug,1,yes,,,PingDiffOk_A,
+case164,prim_alert_receiver,lowRISC/opentitan,prim_alert_receiver.sv;prim_diff_decode.sv,725,23,vacuous_proof,,,antecedent_scoped_to_unreachable_states,SVA bug,,,,,PingResponse0_A,
+case165,prim_alert_receiver,lowRISC/opentitan,prim_alert_receiver.sv;prim_diff_decode.sv,724,23,vacuous_proof,,,consequent_folded_into_antecedent,SVA bug,,,,,PingPending_A,
+case166,prim_alert_receiver,lowRISC/opentitan,prim_alert_receiver.sv,391,23,counterexample,,,xor_became_and,SVA bug,1,yes,,,PingDiffOk_A,
+case167,sha3pad,lowRISC/opentitan,sha3pad.sv,884,20,counterexample,,,ready_ignores_hold,RTL bug,2,yes,,,MsgReadyCondition_A,
+case168,sha3pad,lowRISC/opentitan,sha3pad.sv,884,20,counterexample,,,pulse_became_sticky,RTL bug,15,,,,AbsorbedPulse_A,
+case169,sha3pad,lowRISC/opentitan,sha3pad.sv,884,20,counterexample,,,ready_granted_in_two_non_message_phases,RTL bug,3,,same_source,,MsgReadyCondition_A,
+case170,sha3pad,lowRISC/opentitan,sha3pad.sv,884,20,vacuous_proof,,,antecedent_absorbs_negated_consequent,SVA bug,,,,,KeccakRunPulse_A,
+case171,sha3pad,lowRISC/opentitan,sha3pad.sv,884,20,counterexample,,,pulse_properties_use_same_cycle_implication,SVA bug,15,,same_source,,AbsorbedPulse_A;KeccakRunPulse_A,
+case172,sha3pad,lowRISC/opentitan,sha3pad.sv,884,20,vacuous_proof,,,antecedent_absorbs_negated_consequent,SVA bug,,,,,Pad01NotAttheEndOfBlock_A,
+case173,prim_sha2,lowRISC/opentitan,prim_sha2.sv,528,5,counterexample,,,wipe_gated_by_enable,RTL bug,2,yes,,,WipeMsgSchArrAssert,
+case174,prim_sha2,lowRISC/opentitan,prim_sha2.sv,528,5,counterexample,,,timing_shifted_to_same_cycle,SVA bug,1,yes,,,WipeHashAssert,
+case175,prim_sha2,lowRISC/opentitan,prim_sha2.sv,528,5,counterexample,,,past_dropped_from_replication,SVA bug,2,yes,,,WipeMsgSchArrAssert,
+case176,prim_onehot_check,lowRISC/opentitan,prim_onehot_check.sv,156,3,counterexample,,,comparison_negated,SVA bug,1,yes,,,EnableCheck_A,
+case177,prim_sha2,lowRISC/opentitan,prim_sha2.sv,528,5,counterexample,,,wipe_loses_to_init,RTL bug,19,,,,WipeHashAssert,
+case178,prim_sha2,lowRISC/opentitan,prim_sha2.sv,528,5,counterexample,,,wipe_value_inverted,RTL bug,2,yes,,,WipeDigestAssert,
+case179,prim_sha2,lowRISC/opentitan,prim_sha2.sv,528,5,counterexample,,,equality_negated,SVA bug,2,yes,,,WipeDigestAssert,
+case180,prim_onehot_check,lowRISC/opentitan,prim_onehot_check.sv,156,3,counterexample,,,address_error_term_miscomputed_and_disconnected,RTL bug,1,yes,same_source,,AddrCheck_A,
+case181,prim_arbiter_fixed,lowRISC/opentitan,prim_arbiter_fixed.sv,170,10,counterexample,,,dual:inverted_ready_gating+sva_temporal_operator,RTL+SVA bug,1,yes,dual,,GntImpliesReady_A;IndexIsCorrect_A;ReadyAndValidImplyGrant_A;ReqAndReadyImplyGrant_A,same/shared_failure
+case182,prim_mubi4_sync,lowRISC/opentitan,prim_mubi4_sync.sv,178,1,counterexample,,,dual:mubi_encoding_corrupted_on_sync_path+sva_wrong_mubi_constant,RTL+SVA bug,4,,dual,,OutputDelay_A,same/shared_failure
+case183,cc_counter,pulp-platform/common_cells,cc_counter_properties.sv;cc_delta_counter.sv,182,7,counterexample,,,dual:load_off_by_one+qualifier_dropped,RTL+SVA bug,2,yes,dual,,p_load,same/shared_failure
+case184,tlul_sram_byte,lowRISC/opentitan,tlul_sram_byte.sv,916,12,counterexample,,,dual:byte_write_skips_read_phase+sva_error_qualifier_dropped,RTL+SVA bug,2,yes,dual,,ByteAccessStateChange_A,same/shared_failure
+case185,prim_arbiter_ppc,lowRISC/opentitan,prim_arbiter_ppc.sv;prim_leading_one_ppc.sv,252,21,counterexample,,,dual:onehot_generation_broken+sva_wrong_signal_referenced,RTL+SVA bug,1,yes,dual,,CheckHotOne_A;Fairness_A;GntImpliesReq_A;IndexIsCorrect_A,same/shared_failure
+case186,cc_fall_through_register,pulp-platform/common_cells,cc_fall_through_register.sv;cc_fall_through_register_properties.sv,147,4,counterexample,,,dual:valid_polarity_inverted+antecedent_widened,RTL+SVA bug,1,yes,dual,,p_data_stable;p_no_loss,same/shared_failure
+case187,cc_rr_arb_tree,pulp-platform/common_cells,cc_rr_arb_tree.sv,293,7,counterexample,,,dual:grant_select_qualifier_dropped+onehot0_narrowed_to_onehot,RTL+SVA bug,1,yes,dual,,hot_one,same/shared_failure
+case188,prim_count,lowRISC/opentitan,prim_count.sv,313,14,counterexample,,,dual:clear_forwards_wrong_value+sva_bit_range_mismatch,RTL+SVA bug,2,yes,dual,,ClrFwd_A;CntNext_A,same/cone_overlap
+case189,prim_diff_decode,lowRISC/opentitan,prim_diff_decode.sv,333,23,counterexample,,,dual:crossed_edge_detector_drivers+sva_wrong_signal_referenced,RTL+SVA bug,2,yes,dual,,FallCheck_A;RiseCheck_A;SigintFallCheck_A,same/cone_overlap
+case190,edn_ack_sm,lowRISC/opentitan,edn_ack_sm.sv,126,2,counterexample,,,dual:wrong_next_state+sva_stability_checked_same_cycle,RTL+SVA bug,6,,dual,,AckSmErrorStStable_A;FpvSecCmErrorStEscalate_A,same/cone_overlap
+case191,prim_fifo_sync,lowRISC/opentitan,prim_fifo_sync.sv;prim_fifo_sync_cnt.sv,391,195,counterexample,,,dual:depth_calculation_off_by_one+sva_missing_guard_term,RTL+SVA bug,2,yes,dual,,DepthCheck_A;Depth_A;FullIffFullDepth_A;OnlyRvalidWhenNotUnderRst_A;ReadEmpty_A;ReadOnly_A;RvalidElemskBkwd_A;WreadyNoSpaceBkwd_A;Wready_A;WriteOnly_A;depthShallNotExceedParamDepth,different/independent
+case192,prim_reg_cdc_arb,lowRISC/opentitan,prim_reg_cdc_arb.sv,309,8,counterexample,,,dual:src_dst_arbitration_broken+sva_wrong_side_qualifier,RTL+SVA bug,2,yes,dual,,DstAckReqChk_A;DstUpdateReqCheck_A;UpdateTimeout_A,different/independent
+case193,hmac_core,lowRISC/opentitan,hmac_core.sv,505,2,counterexample,,,dual:illegal_sel_rdata_value+sva_wrong_selector_referenced,RTL+SVA bug,1,yes,dual,,ValidDigestSize_A;ValidSelRdata_A,different/independent
+case194,sysrst_ctrl_detect,lowRISC/opentitan,sysrst_ctrl_detect.sv,318,16,counterexample,,,dual:detect_output_dropped_in_stable_state+sva_counter_bound_off_by_one,RTL+SVA bug,3,,dual,,DetectedOut_A;EnterDetectSt_A,different/independent
+case195,lc_ctrl_signal_decode,lowRISC/opentitan,lc_ctrl_signal_decode.sv,449,3,counterexample,,,dual:unsafe_default_for_debug_enable+over_broad_antecedent,RTL+SVA bug,2,yes,dual,,FsmInScrap_A;SignalsAreOffWhenNotEnabled_A,different/independent
+case196,cc_rr_arb_tree,pulp-platform/common_cells,cc_rr_arb_tree.sv,293,7,counterexample,,,dual:index_inverted+extra_conjunct_in_consequent,RTL+SVA bug,1,yes,dual,,gnt_idx;req0,different/independent
+case197,prim_alert_receiver,lowRISC/opentitan,prim_alert_receiver.sv,391,23,counterexample,,,dual:ack_differential_shorted+xor_became_and,RTL+SVA bug,1,yes,dual,,AckDiffOk_A;PingDiffOk_A,different/independent
+case198,aes_control_fsm,lowRISC/opentitan,aes_control_fsm.sv,1202,4,counterexample,,,dual:incomplete_error_signalling+sva_error_guard_inverted,RTL+SVA bug,1,yes,dual,,AesCiphOpValid;AesControlStateValid,different/independent
+case199,prim_alert_receiver,lowRISC/opentitan,prim_alert_receiver.sv;prim_diff_decode.sv,724,23,counterexample,,,dual:differential_pair_shorted+consequent_folded_into_antecedent,RTL+SVA bug,1,yes,dual,,PingDiffOk_A;PingPending_A,different/independent_vacuous
+case200,sha3pad,lowRISC/opentitan,sha3pad.sv,884,20,counterexample,,,dual:pulse_became_sticky+antecedent_absorbs_negated_consequent,RTL+SVA bug,15,,dual,,AbsorbedPulse_A;KeccakAddrInRange_A;MsgReadyCondition_A;KeccakRunPulse_A,different/independent_vacuous
+case201,tlul_sram_byte,lowRISC/opentitan,tlul_sram_byte.sv,916,12,counterexample,,,dual:wrong_reduction_operator+sva_error_qualifier_dropped,RTL+SVA bug,2,yes,dual,,ByteAccessStateChange_A,same/shared_failure
+case202,aes_control_fsm,lowRISC/opentitan,aes_control_fsm.sv,1200,4,counterexample,,,dual:incomplete_error_signalling+incomplete_state_set,RTL+SVA bug,2,yes,dual,,AesControlStateValid,same/shared_failure
+case203,cc_fall_through_register,pulp-platform/common_cells,cc_fall_through_register.sv;cc_fall_through_register_properties.sv,147,4,counterexample,,,dual:valid_polarity_inverted+timing_shifted_to_same_cycle,RTL+SVA bug,1,yes,dual,,p_data_stable;p_no_loss,same/shared_failure
+case204,cc_rr_arb_tree,pulp-platform/common_cells,cc_rr_arb_tree.sv,293,7,counterexample,,,dual:request_or_became_and+extra_conjunct_in_consequent,RTL+SVA bug,1,yes,dual,,req0,same/shared_failure
+case205,keymgr_ctrl,lowRISC/opentitan,keymgr_ctrl.sv,897,23,counterexample,,,dual:unsafe_default_stage_selection+sva_wrong_qualifier_signal,RTL+SVA bug,2,yes,dual,,StageDisableSel_A,same/shared_failure
+case206,lc_ctrl_fsm,lowRISC/opentitan,lc_ctrl_fsm.sv,893,18,counterexample,,,dual:nvm_rma_self_latch_removed+sva_stickiness_inverted,RTL+SVA bug,11,,dual,,NvmRmaStaysOnOnceAsserted_A,same/shared_failure
+case207,lc_ctrl_signal_decode,lowRISC/opentitan,lc_ctrl_signal_decode.sv,450,3,counterexample,,,dual:unsafe_default_for_debug_enable+sva_enable_qualifier_inverted,RTL+SVA bug,2,yes,dual,,SignalsAreOffWhenNotEnabled_A,same/shared_failure
+case208,prim_alert_receiver,lowRISC/opentitan,prim_alert_receiver.sv,391,23,counterexample,,,dual:differential_pair_shorted+xor_became_and,RTL+SVA bug,1,yes,dual,,PingDiffOk_A,same/shared_failure
+case209,prim_arbiter_fixed,lowRISC/opentitan,prim_arbiter_fixed.sv,170,10,counterexample,,,dual:inverted_ready_gating+sva_grant_assumed_registered,RTL+SVA bug,1,yes,dual,,GntImpliesReady_A;GntImpliesValid_A;IndexIsCorrect_A;ReadyAndValidImplyGrant_A;ReqAndReadyImplyGrant_A;ReqImpliesValid_A,same/shared_failure
+case210,prim_diff_decode,lowRISC/opentitan,prim_diff_decode.sv,333,23,counterexample,,,dual:inverted_sigint_gating+sva_consequent_negation_dropped,RTL+SVA bug,2,yes,dual,,EventCheck_A;RiseCheck_A;SigintEventCheck_A;SigintFallCheck_A;SigintRiseCheck_A,same/shared_failure
+case211,prim_fifo_sync,lowRISC/opentitan,prim_fifo_sync.sv,242,195,counterexample,,,dual:missing_reset_gating+sva_missing_guard_term,RTL+SVA bug,2,yes,dual,,DataCheck_A;DepthCheck_A;OnlyRvalidWhenNotUnderRst_A,same/shared_failure
+case212,keymgr_ctrl,lowRISC/opentitan,keymgr_ctrl.sv,897,23,counterexample,,,dual:illegal_command_selects_live_stage+sva_wrong_state_qualifier,RTL+SVA bug,12,,dual,,InitLegalCommands_A;StageDisableSel_A,same/shared_failure
+case213,rom_ctrl_fsm,lowRISC/opentitan,rom_ctrl_fsm.sv,358,14,counterexample,,,dual:wrong_last_flag_source+sva_temporal_operator,RTL+SVA bug,20,,dual,,LastImpliesValid_A,same/shared_failure
+case214,tlul_sram_byte,lowRISC/opentitan,tlul_sram_byte.sv,916,12,counterexample,,,dual:wrong_reduction_operator+wrong_consequent,RTL+SVA bug,2,yes,dual,,ByteAccessStateChange_A,same/shared_failure
+case215,tlul_adapter_sram,lowRISC/opentitan,tlul_adapter_sram.sv,688,9,counterexample,,,dual:response_valid_escapes_request_guard+sva_implication_reversed,RTL+SVA bug,2,yes,dual,,DValidNeedsReqFifoRValid_A,same/shared_failure
+case216,cc_counter,pulp-platform/common_cells,cc_counter_properties.sv;cc_delta_counter.sv,182,7,counterexample,,,dual:downcount_counts_up+timing_shifted_to_same_cycle,RTL+SVA bug,1,yes,dual,,p_count_down;p_count_up;p_overflow_down,same/cone_overlap
+case217,csrng_cmd_stage,lowRISC/opentitan,csrng_cmd_stage.sv,549,20,counterexample,,,dual:error_state_not_sticky+sva_wrong_state_referenced,RTL+SVA bug,4,,dual,,CsrngCmdStageErrorStStable_A;CsrngCmdStageGenbitsFifoFull_A,same/cone_overlap
+case218,edn_ack_sm,lowRISC/opentitan,edn_ack_sm.sv,126,2,counterexample,,,dual:wrong_next_state+wrong_consequent,RTL+SVA bug,3,,dual,,AckSmErrorStStable_A;FpvSecCmErrorStEscalate_A,same/cone_overlap
+case219,prim_arbiter_tree,lowRISC/opentitan,prim_arbiter_tree.sv,291,21,counterexample,,,dual:valid_o_wrong_source+sva_past_depth_mismatch,RTL+SVA bug,4,,dual,,GntImpliesValid_A;ReqImpliesValid_A;RoundRobin_A,same/cone_overlap
+case220,prim_count,lowRISC/opentitan,prim_count.sv,313,14,counterexample,,,dual:counter_saturation_limit_swap+sva_bit_range_mismatch,RTL+SVA bug,2,yes,dual,,CntNext_A;DecrDnCnt_A;DecrUpCnt_A;IncrDnCnt_A;IncrUpCnt_A,same/cone_overlap
+case221,prim_esc_receiver,lowRISC/opentitan,prim_esc_receiver.sv,294,60,counterexample,,,dual:wrong_fsm_reset_state+sva_response_timed_one_cycle_early,RTL+SVA bug,1,yes,dual,,PingRespCheck_A;SigIntCheck0_A;SigIntCheck1_A;SigIntCheck2_A,same/cone_overlap
+case222,prim_onehot_check,lowRISC/opentitan,prim_onehot_check.sv,156,3,counterexample,,,dual:address_error_term_miscomputed_and_disconnected+comparison_negated,RTL+SVA bug,1,yes,dual,,AddrCheck_A;EnableCheck_A,same/cone_overlap
+case223,tlul_sram_byte,lowRISC/opentitan,tlul_sram_byte.sv,916,12,counterexample,,,dual:read_response_does_not_advance_fsm+sva_error_qualifier_dropped,RTL+SVA bug,2,yes,dual,,ByteAccessStateChange_A;ReadCompleteStateChange_A,same/cone_overlap
+case224,usbdev_linkstate,lowRISC/opentitan,usbdev_linkstate.sv,390,3,counterexample,,,dual:fsm_reaches_unused_encoding+sva_legal_set_member_dropped,RTL+SVA bug,9,,dual,,LincInacStateValid_A;LinkStateValid_A,same/cone_overlap
+case225,aes_control_fsm,lowRISC/opentitan,aes_control_fsm.sv,1202,4,counterexample,,,dual:weakened_encoding_check+missing_guard,RTL+SVA bug,1,yes,dual,,AesCiphOpValid;AesControlStateValid,same/cone_overlap
+case226,cc_counter,pulp-platform/common_cells,cc_counter_properties.sv;cc_delta_counter.sv,182,7,counterexample,,,dual:load_off_by_one+wrong_constant,RTL+SVA bug,2,yes,dual,,p_clear;p_load,same/cone_overlap
+case227,cc_rr_arb_tree,pulp-platform/common_cells,cc_rr_arb_tree.sv,293,7,counterexample,,,dual:grant_select_qualifier_dropped+implication_reversed,RTL+SVA bug,1,yes,dual,,gnt0;hot_one,same/cone_overlap
+case228,keymgr_ctrl,lowRISC/opentitan,keymgr_ctrl.sv,897,23,counterexample,,,dual:illegal_command_selects_live_stage+sva_command_qualifier_negated,RTL+SVA bug,12,,dual,,GeneralLegalCommands_A;InitLegalCommands_A;StageDisableSel_A,same/cone_overlap
+case229,cc_fall_through_register,pulp-platform/common_cells,cc_fall_through_register.sv;cc_fall_through_register_properties.sv,147,4,counterexample,,,dual:pop_qualifier_or_instead_of_and+antecedent_widened,RTL+SVA bug,1,yes,dual,,empty_read;p_data_stable;p_no_loss,different/independent
+case230,sha3pad,lowRISC/opentitan,sha3pad.sv,884,20,counterexample,,,dual:ready_ignores_hold+pulse_properties_use_same_cycle_implication,RTL+SVA bug,2,yes,dual,,AbsorbedPulse_A;KeccakRunPulse_A;MsgReadyCondition_A,different/independent
+case231,cc_fall_through_register,pulp-platform/common_cells,cc_fall_through_register.sv;cc_fall_through_register_properties.sv,147,4,counterexample,,,dual:push_missing_full_qualifier+antecedent_widened,RTL+SVA bug,1,yes,dual,,full_write;p_no_loss,different/independent
+case232,lc_ctrl_fsm,lowRISC/opentitan,lc_ctrl_fsm.sv,894,18,counterexample,,,dual:clk_bypass_allowed_in_prod+sva_stickiness_inverted,RTL+SVA bug,4,,dual,,ClkBypStaysOnOnceAsserted_A;EscStaysOnOnceAsserted_A;NoClkBypInProdStates_A,different/independent
+case233,lc_ctrl_signal_decode,lowRISC/opentitan,lc_ctrl_signal_decode.sv,449,3,counterexample,,,dual:missing_default_deassert+over_broad_antecedent,RTL+SVA bug,2,yes,dual,,FsmInScrap_A;SignalsAreOffWhenNotEnabled_A,different/independent
+case234,prim_sha2,lowRISC/opentitan,prim_sha2.sv,528,5,counterexample,,,dual:wipe_gated_by_enable+timing_shifted_to_same_cycle,RTL+SVA bug,1,yes,dual,,WipeHashAssert;WipeMsgSchArrAssert,different/independent
+case235,lc_ctrl_signal_decode,lowRISC/opentitan,lc_ctrl_signal_decode.sv,449,3,counterexample,,,dual:missing_assignment+sva_enable_qualifier_inverted,RTL+SVA bug,2,yes,dual,,FsmInScrap_A;SignalsAreOffWhenNotEnabled_A,different/independent
+case236,usbdev_linkstate,lowRISC/opentitan,usbdev_linkstate.sv,390,3,counterexample,,,dual:fsm_reaches_unused_encoding+sva_legal_set_member_dropped,RTL+SVA bug,8,,dual,,LinkRstStateValid_A;LinkStateValid_A,different/independent
+case237,prim_sha2,lowRISC/opentitan,prim_sha2.sv,528,5,counterexample,,,dual:wipe_gated_by_enable+equality_negated,RTL+SVA bug,2,yes,dual,,WipeDigestAssert;WipeMsgSchArrAssert,different/independent
+case238,prim_diff_decode,lowRISC/opentitan,prim_diff_decode.sv,333,23,counterexample,,,dual:inverted_sigint_gating+sva_wrong_signal_referenced,RTL+SVA bug,1,yes,dual,,EventCheck_A;RiseCheck_A;SigintEventCheck_A;SigintFallCheck_A;SigintRiseCheck_A,different/independent
+case239,prim_esc_receiver,lowRISC/opentitan,prim_esc_receiver.sv,294,60,counterexample,,,dual:crossed_differential_esc_inputs+sva_response_timed_one_cycle_early,RTL+SVA bug,2,yes,dual,,EscCheck_A;EscEnCheck_A;EscRespCheck_A;FsmLivenessReceiver_A;PingRespCheck_A;SigIntCheck0_A;SigIntCheck1_A;SigIntCheck2_A,different/independent
+case240,lc_ctrl_fsm,lowRISC/opentitan,lc_ctrl_fsm.sv,894,18,counterexample,,,dual:clk_bypass_allowed_in_prod+sva_stickiness_inverted,RTL+SVA bug,4,,dual,,NoClkBypInProdStates_A;NvmRmaStaysOnOnceAsserted_A,different/independent
+case241,lc_ctrl_signal_decode,lowRISC/opentitan,lc_ctrl_signal_decode.sv,449,3,counterexample,,,dual:missing_assignment+inverted_polarity,RTL+SVA bug,2,yes,dual,,FsmInScrap_A;SignalsAreOffWhenNotEnabled_A,different/independent
+case242,prim_sha2,lowRISC/opentitan,prim_sha2.sv,528,5,counterexample,,,dual:wipe_loses_to_init+past_dropped_from_replication,RTL+SVA bug,2,yes,dual,,WipeHashAssert;WipeMsgSchArrAssert,different/independent
+case243,cc_fall_through_register,pulp-platform/common_cells,cc_fall_through_register.sv;cc_fall_through_register_properties.sv,147,4,counterexample,,,dual:push_missing_full_qualifier+wrong_signal_in_consequent,RTL+SVA bug,2,yes,dual,,full_write;p_data_stable,different/independent
+case244,lc_ctrl_fsm,lowRISC/opentitan,lc_ctrl_fsm.sv,894,18,counterexample,,,dual:clk_bypass_allowed_in_prod+sva_terminal_successor_set_narrowed,RTL+SVA bug,4,,dual,,NoClkBypInProdStates_A;SecCmCFITerminal0_A;SecCmCFITerminal1_A,different/independent
+case245,rom_ctrl_fsm,lowRISC/opentitan,rom_ctrl_counter.sv;rom_ctrl_fsm.sv,477,14,counterexample,,,dual:top_of_rom_boundary_mismatch+sva_temporal_operator,RTL+SVA bug,10,,dual,,LastImpliesValid_A;RelAddrWide_A,different/independent
+case246,cc_rr_arb_tree,pulp-platform/common_cells,cc_rr_arb_tree.sv,293,7,counterexample,,,dual:grant_select_qualifier_dropped+extra_conjunct_in_consequent,RTL+SVA bug,1,yes,dual,,hot_one;req0,different/independent
+case247,sha3pad,lowRISC/opentitan,sha3pad.sv,884,20,counterexample,,,dual:ready_granted_in_two_non_message_phases+pulse_properties_use_same_cycle_implication,RTL+SVA bug,4,,dual,,AbsorbedPulse_A;KeccakRunPulse_A;MsgReadyCondition_A,different/independent
+case248,usbdev_linkstate,lowRISC/opentitan,usbdev_linkstate.sv,390,3,counterexample,,,dual:fsm_reaches_unused_encoding+sva_legal_set_member_dropped,RTL+SVA bug,12,,dual,,LincInacStateValid_A;LinkRstStateValid_A,different/independent
+case249,prim_alert_receiver,lowRISC/opentitan,prim_alert_receiver.sv;prim_diff_decode.sv,725,23,counterexample,,,dual:ack_differential_shorted+antecedent_scoped_to_unreachable_states,RTL+SVA bug,3,,dual,,AckDiffOk_A;PingResponse0_A,different/independent_vacuous
+case250,prim_alert_receiver,lowRISC/opentitan,prim_alert_receiver.sv;prim_diff_decode.sv,724,23,counterexample,,,dual:ack_differential_shorted+consequent_folded_into_antecedent,RTL+SVA bug,3,,dual,,AckDiffOk_A;PingPending_A,different/independent_vacuous

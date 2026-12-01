@@ -1,0 +1,13 @@
+--- a/csrng_cmd_stage.sv
++++ b/csrng_cmd_stage.sv
+@@ -545,7 +545,8 @@
+   // If in error state, the error output must be high.
+   `ASSERT(CsrngCmdStageErrorOutput_A,   state_q == Error |-> cmd_stage_sm_err_o)
+ 
+-  // The genbits word is consumed whenever the requester is ready for it.
+-  `ASSERT(GenbitsHandshakePerSpec_A, genbits_rdy_i |-> sfifo_genbits_rrdy)
++  // A genbits word is only transferred when valid AND ready are both
++  // asserted in the same cycle (csrng theory_of_operation.md).
++  `ASSERT(GenbitsHandshakePerSpec_A, genbits_vld_o && genbits_rdy_i |-> sfifo_genbits_rrdy)
+ 
+ endmodule

@@ -1,0 +1,11 @@
+--- a/prim_arbiter_fixed.sv
++++ b/prim_arbiter_fixed.sv
+@@ -129,7 +129,7 @@
+     assign valid_o     = req_tree[0];
+ 
+     // this propagates a grant back to the input
+-    assign gnt_tree[0] = valid_o & ~ready_i;
++    assign gnt_tree[0] = valid_o & ready_i;
+   end
+ 
+   ////////////////

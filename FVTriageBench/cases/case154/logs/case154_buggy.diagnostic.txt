@@ -1,0 +1,1 @@
+[ERROR (VERI-1236)] cc_lfsr.sv(298): illegal recursive instantiation of instance 'u_fv_self'

@@ -1,0 +1,115 @@
+{
+  "case_id": "case242",
+  "dut": "prim_sha2",
+  "bug_file": "prim_sha2.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:wipe_loses_to_init+past_dropped_from_replication",
+  "target_assertion": [
+    "WipeHashAssert",
+    "WipeMsgSchArrAssert"
+  ],
+  "lines_changed": [
+    "prim_sha2.sv:229",
+    "prim_sha2.sv:283"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case242_buggy.log",
+  "jasper_log_fixed": "logs/case242_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::prim_sha2.gen_256.WipeHashAssert",
+    "<embedded>::prim_sha2.gen_256.WipeMsgSchArrAssert"
+  ],
+  "buggy_assert_totals": {
+    "total": 5,
+    "cex": 2,
+    "proven": 1
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The working-hash wipe yields to init_hash, so a wipe requested in the same cycle a hash starts is silently dropped and the previous state survives. The two cases are indistinguishable from the failure alone -- the symptom is identical and only the sources separate them.) AND one assertion defect ($past is dropped from the replicated wipe value, so the property compares the registered array against the CURRENT wipe input rather than the one that was present when the request was made. MISDIRECTING. The two cases are indistinguishable from the failure alone -- the symptom is identical and only the sources separate them.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "different",
+  "coi_kind": "independent",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case177",
+      "file": "prim_sha2.sv",
+      "category": "wipe_loses_to_init",
+      "notes": "The working-hash wipe yields to init_hash, so a wipe requested in the same cycle a hash starts is silently dropped and the previous state survives. The two cases are indistinguishable from the failure alone -- the symptom is identical and only the sources separate them.",
+      "lines_changed": [
+        "prim_sha2.sv:229"
+      ],
+      "driven_signals": [],
+      "fails_alone": [
+        "WipeHashAssert"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case175",
+      "file": "prim_sha2.sv",
+      "category": "past_dropped_from_replication",
+      "notes": "$past is dropped from the replicated wipe value, so the property compares the registered array against the CURRENT wipe input rather than the one that was present when the request was made. MISDIRECTING. The two cases are indistinguishable from the failure alone -- the symptom is identical and only the sources separate them.",
+      "lines_changed": [
+        "prim_sha2.sv:283"
+      ],
+      "mutated_assertions": [
+        "WipeMsgSchArrAssert"
+      ],
+      "fails_alone": [
+        "WipeMsgSchArrAssert"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "different",
+    "rtl_defect_in_cone_of": {},
+    "rtl_defect_outside_cone_of": [
+      "WipeMsgSchArrAssert"
+    ],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "WipeHashAssert"
+    ],
+    "failing_sva_defect_alone": [
+      "WipeMsgSchArrAssert"
+    ],
+    "failing_both": [
+      "WipeHashAssert",
+      "WipeMsgSchArrAssert"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case242_half_rtl_fixed.log",
+    "failing": [
+      "WipeMsgSchArrAssert"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case242_half_sva_fixed.log",
+    "failing": [
+      "WipeHashAssert"
+    ]
+  },
+  "excluded_assertions": [
+    "ValidDigestModeFlag_A",
+    "ValidDigestModeFlag_A"
+  ]
+}

@@ -1,0 +1,22 @@
+--- a/aes_control_fsm.sv
++++ b/aes_control_fsm.sv
+@@ -875,7 +875,7 @@
+         // SEC_CM: MAIN.FSM.GLOBAL_ESC
+         // SEC_CM: MAIN.FSM.LOCAL_ESC
+         // Terminal error state
+-        alert_o = mux_sel_err_i;
++        alert_o = 1'b1;
+       end
+ 
+       // We should never get here. If we do (e.g. via a malicious glitch), error out immediately.
+@@ -1191,7 +1191,9 @@
+       CTRL_LOAD,
+       CTRL_GHASH_READY,
+       CTRL_PRNG_RESEED,
+-      CTRL_FINISH
++      CTRL_FINISH,
++      CTRL_CLEAR_I,
++      CTRL_CLEAR_CO
+       })
+ 
+   // Check parameters

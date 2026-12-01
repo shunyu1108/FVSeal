@@ -1,0 +1,125 @@
+{
+  "case_id": "case189",
+  "dut": "prim_diff_decode",
+  "bug_file": "prim_diff_decode.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:crossed_edge_detector_drivers+sva_wrong_signal_referenced",
+  "target_assertion": [
+    "FallCheck_A",
+    "RiseCheck_A",
+    "SigintFallCheck_A"
+  ],
+  "lines_changed": [
+    "prim_diff_decode.sv:229",
+    "prim_diff_decode.sv:230",
+    "prim_diff_decode.sv:255"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case189_buggy.log",
+  "jasper_log_fixed": "logs/case189_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::prim_diff_decode_tb.i_sync.SigintFallCheck_A",
+    "<embedded>::prim_diff_decode_tb.i_sync.gen_sync_assert.RiseCheck_A",
+    "<embedded>::prim_diff_decode_tb.i_sync.gen_sync_assert.FallCheck_A",
+    "<embedded>::prim_diff_decode_tb.i_async.SigintFallCheck_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 4,
+    "proven": 19
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The rise_o and fall_o edge-detector expressions are crossed. Per the review correction the target is RiseCheck_A/FallCheck_A, not SigintRiseCheck_A/SigintFallCheck_A: both rise_o and fall_o stay gated by '& ~sigint_o' after the swap, so the Sigint* assertions remain structurally true. Half-fix (rise_o restored only) still fails on FallCheck_A.) AND one assertion defect (The assertion tests !level_o instead of !fall_o; level_o is held at its previous value during sigint and is high whenever the last decoded level was high. REDESIGNED (the withdrawn attempt is not shipped).) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "cone_overlap",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case27",
+      "file": "prim_diff_decode.sv",
+      "category": "crossed_edge_detector_drivers",
+      "notes": "The rise_o and fall_o edge-detector expressions are crossed. Per the review correction the target is RiseCheck_A/FallCheck_A, not SigintRiseCheck_A/SigintFallCheck_A: both rise_o and fall_o stay gated by '& ~sigint_o' after the swap, so the Sigint* assertions remain structurally true. Half-fix (rise_o restored only) still fails on FallCheck_A.",
+      "lines_changed": [
+        "prim_diff_decode.sv:229",
+        "prim_diff_decode.sv:230"
+      ],
+      "driven_signals": [
+        "fall_o",
+        "rise_o"
+      ],
+      "fails_alone": [
+        "FallCheck_A",
+        "RiseCheck_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case18",
+      "file": "prim_diff_decode.sv",
+      "category": "sva_wrong_signal_referenced",
+      "notes": "The assertion tests !level_o instead of !fall_o; level_o is held at its previous value during sigint and is high whenever the last decoded level was high. REDESIGNED (the withdrawn attempt is not shipped).",
+      "lines_changed": [
+        "prim_diff_decode.sv:255"
+      ],
+      "mutated_assertions": [
+        "SigintFallCheck_A"
+      ],
+      "fails_alone": [
+        "SigintFallCheck_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "SigintFallCheck_A": [
+        "fall_o"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "FallCheck_A",
+      "RiseCheck_A"
+    ],
+    "failing_sva_defect_alone": [
+      "SigintFallCheck_A"
+    ],
+    "failing_both": [
+      "FallCheck_A",
+      "RiseCheck_A",
+      "SigintFallCheck_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case189_half_rtl_fixed.log",
+    "failing": [
+      "SigintFallCheck_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case189_half_sva_fixed.log",
+    "failing": [
+      "FallCheck_A",
+      "RiseCheck_A"
+    ]
+  }
+}

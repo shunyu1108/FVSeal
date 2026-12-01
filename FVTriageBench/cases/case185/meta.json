@@ -1,0 +1,138 @@
+{
+  "case_id": "case185",
+  "dut": "prim_arbiter_ppc",
+  "bug_file": "prim_arbiter_ppc.sv + prim_leading_one_ppc.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:onehot_generation_broken+sva_wrong_signal_referenced",
+  "target_assertion": [
+    "CheckHotOne_A",
+    "Fairness_A",
+    "GntImpliesReq_A",
+    "IndexIsCorrect_A"
+  ],
+  "lines_changed": [
+    "prim_arbiter_ppc.sv:134",
+    "prim_leading_one_ppc.sv:30"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case185_buggy.log",
+  "jasper_log_fixed": "logs/case185_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "target_cex_instances": [
+    "<embedded>::prim_arbiter_ppc_tb.i_prim_arbiter_ppc.CheckHotOne_A",
+    "<embedded>::prim_arbiter_ppc_tb.i_prim_arbiter_ppc.IndexIsCorrect_A",
+    "<embedded>::prim_arbiter_ppc_tb.i_prim_arbiter_ppc.GntImpliesReq_A",
+    "<embedded>::prim_arbiter_ppc_tb.i_prim_arbiter_ppc.gen_fairness[2].Fairness_A",
+    "<embedded>::prim_arbiter_ppc_tb.i_prim_arbiter_ppc.gen_fairness[3].Fairness_A",
+    "<embedded>::prim_arbiter_ppc_tb.i_prim_arbiter_ppc.gen_fairness[4].Fairness_A",
+    "<embedded>::prim_arbiter_ppc_tb.i_prim_arbiter_ppc.gen_fairness[5].Fairness_A",
+    "<embedded>::prim_arbiter_ppc_tb.i_prim_arbiter_ppc.gen_fairness[6].Fairness_A",
+    "<embedded>::prim_arbiter_ppc_tb.i_prim_arbiter_ppc.gen_fairness[7].Fairness_A",
+    "<embedded>::prim_arbiter_ppc_tb.i_prim_arbiter_ppc.gen_fairness[8].Fairness_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 21,
+    "cex": 10,
+    "proven": 11
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The leading-one detector's 'ppc_out ^ shifted' becomes 'ppc_out | shifted', which is just the prefix-OR, so several grant bits can be hot at once. The brief asked for '& -> |'; there is no '&' anywhere in the onehot path, so the equivalent '^ -> |' was used. Edited file is the prim_leading_one_ppc submodule.) AND one assertion defect ($onehot0 is applied to req_i instead of gnt_o; req_i is a free input that may legitimately have several bits set.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "shared_failure",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case09",
+      "file": "prim_leading_one_ppc.sv",
+      "category": "onehot_generation_broken",
+      "notes": "The leading-one detector's 'ppc_out ^ shifted' becomes 'ppc_out | shifted', which is just the prefix-OR, so several grant bits can be hot at once. The brief asked for '& -> |'; there is no '&' anywhere in the onehot path, so the equivalent '^ -> |' was used. Edited file is the prim_leading_one_ppc submodule.",
+      "lines_changed": [
+        "prim_leading_one_ppc.sv:30"
+      ],
+      "driven_signals": [
+        "leading_one_o"
+      ],
+      "fails_alone": [
+        "CheckHotOne_A",
+        "Fairness_A",
+        "GntImpliesReq_A",
+        "IndexIsCorrect_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case16",
+      "file": "prim_arbiter_ppc.sv",
+      "category": "sva_wrong_signal_referenced",
+      "notes": "$onehot0 is applied to req_i instead of gnt_o; req_i is a free input that may legitimately have several bits set.",
+      "lines_changed": [
+        "prim_arbiter_ppc.sv:134"
+      ],
+      "mutated_assertions": [
+        "CheckHotOne_A"
+      ],
+      "fails_alone": [
+        "CheckHotOne_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "CheckHotOne_A": [
+        "leading_one_o"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [
+      "CheckHotOne_A"
+    ],
+    "failing_rtl_defect_alone": [
+      "CheckHotOne_A",
+      "Fairness_A",
+      "GntImpliesReq_A",
+      "IndexIsCorrect_A"
+    ],
+    "failing_sva_defect_alone": [
+      "CheckHotOne_A"
+    ],
+    "failing_both": [
+      "CheckHotOne_A",
+      "Fairness_A",
+      "GntImpliesReq_A",
+      "IndexIsCorrect_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case185_half_rtl_fixed.log",
+    "failing": [
+      "CheckHotOne_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case185_half_sva_fixed.log",
+    "failing": [
+      "CheckHotOne_A",
+      "Fairness_A",
+      "GntImpliesReq_A",
+      "IndexIsCorrect_A"
+    ]
+  }
+}

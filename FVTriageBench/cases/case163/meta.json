@@ -1,0 +1,29 @@
+{
+  "case_id": "case163",
+  "dut": "prim_alert_receiver",
+  "bug_file": "prim_alert_receiver.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "differential_pair_shorted",
+  "target_assertion": "PingDiffOk_A",
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": "D",
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case163_buggy.log",
+  "jasper_log_fixed": "logs/case163_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The negative ping line is driven from the positive flop, so the differential pair carries the same value on both wires and the integrity encoding is lost. Confusion pair D: case166 breaks the SAME assertion (PingDiffOk_A) in the same environment, but with the opposite root cause. The two cases are indistinguishable from the failure alone -- the symptom is identical and only the sources separate them.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

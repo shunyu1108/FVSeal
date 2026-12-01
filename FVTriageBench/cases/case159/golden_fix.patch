@@ -1,0 +1,11 @@
+--- a/cc_lfsr.sv
++++ b/cc_lfsr.sv
+@@ -292,7 +292,7 @@
+ `ASSERT_INIT(cipherlayers_invalid, (CipherLayers > 0) && (LfsrWidth == 64) || (CipherLayers == 0),
+              "Use additional cipher layers only in conjunction with an LFSR width of 64 bit.")
+ 
+-  `ASSERT(all_zero, en_i |-> lfsr_d, clk_i, !rst_ni, "Lfsr must not be all-zero."
++  `ASSERT(all_zero, en_i |-> lfsr_d, clk_i, !rst_ni, "Lfsr must not be all-zero.")
+ `endif
+ 
+ endmodule // cc_lfsr

@@ -1,0 +1,28 @@
+{
+  "case_id": "case134",
+  "dut": "cc_rr_arb_tree",
+  "bug_file": "cc_rr_arb_tree.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "onehot0_narrowed_to_onehot",
+  "target_assertion": "hot_one",
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case134_buggy.log",
+  "jasper_log_fixed": "logs/case134_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "buggy_assert_totals": {
+    "total": 7,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "$onehot0 is narrowed to $onehot, which additionally demands that a grant always be present. The arbiter legitimately drives no grant when nothing is requested. STRENGTHENING.",
+  "source_repo": "pulp-platform/common_cells",
+  "source_commit": "db42769334b4589b4b3fc671b34513bdb98be565"
+}

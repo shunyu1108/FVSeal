@@ -1,0 +1,38 @@
+{
+  "id": "cva6_bh2",
+  "core": "cva6",
+  "design": "CVA6",
+  "number": 2,
+  "top": "cva6",
+  "file": "core/branch_unit.sv",
+  "unit": "branch unit",
+  "instructions": "JALR",
+  "title": "JALR target loses the carry out of bit 0",
+  "description": "The JALR target is computed as {base[VLEN-1:1] + imm[VLEN-1:1], 1'b0} instead of clearing bit 0 of the full sum base + imm.",
+  "trigger": "JALR with rs1[0] = 1 and imm[0] = 1: the computed target is 2 bytes short, which always inverts bit 1 of the target. With compressed instructions off (this configuration) the branch unit raises the instruction-address-misaligned exception from target bit 1, so the exception is inverted too: a JALR whose correct target is 4-byte aligned traps instead of jumping, and a JALR whose correct target has bit 1 set jumps to the target - 2 instead of trapping.",
+  "example": "rs1 = 0x80000001, imm = 3: the target is 0x80000002 and the JALR raises an instruction-address-misaligned exception; it must jump to 0x80000004. rs1 = 0x80000001, imm = 1: the JALR jumps to 0x80000000; the correct target 0x80000002 is misaligned and must raise the exception.",
+  "buggy_lines": [
+    75,
+    76
+  ],
+  "buggy_code": [
+    "    if (fu_data_i.operation == ariane_pkg::JALR)",
+    "      target_address = {jump_base[CVA6Cfg.VLEN-1:1] + fu_data_i.imm[CVA6Cfg.VLEN-1:1], 1'b0};"
+  ],
+  "fixed_lines": [
+    75
+  ],
+  "fixed_code": [
+    "    if (fu_data_i.operation == ariane_pkg::JALR) target_address[0] = 1'b0;"
+  ],
+  "fix_removes_lines": [],
+  "files": [
+    {
+      "path": "core/branch_unit.sv",
+      "sha256_baseline": "84a352b8ff8446028fc29e0bd8cdd31f5b1dc32522c065d86326b18063bf59e5",
+      "sha256_buggy": "6cbde425a9971ce47d344ffc639a8a6c0fd4fe66006efd67551e302668fff519",
+      "role": "bug"
+    }
+  ],
+  "inert_changes": {}
+}

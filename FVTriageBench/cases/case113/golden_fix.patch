@@ -1,0 +1,13 @@
+--- a/prim_onehot_check.sv
++++ b/prim_onehot_check.sv
+@@ -148,10 +148,6 @@
+   // That macro is also designed to drive our local unused_assert_connected variable to true. We add
+   // an assertion locally that checks (just after the start of time) that it is indeed true. This
+   // gives us confidence that the user has bound up the alert correctly.
+-  logic [3:0] fv_probe_f;
+-  logic       fv_probe_x;
+-  assign fv_probe_f = '0;
+-  assign fv_probe_x = fv_probe_f[0][1];
+ `ifdef INC_ASSERT
+   logic unused_assert_connected;
+   `ASSERT_INIT_NET(AssertConnected_A, unused_assert_connected === 1'b1 || !EnableAlertTriggerSVA)

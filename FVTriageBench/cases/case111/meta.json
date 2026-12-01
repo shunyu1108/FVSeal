@@ -1,0 +1,37 @@
+{
+  "case_id": "case111",
+  "dut": "prim_sum_tree",
+  "bug_file": "prim_sum_tree.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "recursive_inst",
+  "failure_mode": "elaboration_error",
+  "error_code": "VERI-1236",
+  "error_summary": "illegal recursive instantiation of instance 'u_fv_self'",
+  "target_assertion": null,
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": null,
+  "shallow": false,
+  "cex_trace_length_jasper": null,
+  "buggy_assert_totals": {
+    "total": 0,
+    "cex": 0
+  },
+  "buggy_collateral_failures": [],
+  "buggy_status_dump": false,
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "fixed_assert_totals": {
+    "total": 3,
+    "proven": 3
+  },
+  "jasper_log_buggy": "logs/case111_buggy.log",
+  "jasper_log_fixed": "logs/case111_fixed.log",
+  "notes": "The module instantiates itself, which cannot be elaborated.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

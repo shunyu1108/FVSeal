@@ -1,0 +1,12 @@
+--- a/aes_sel_buf_chk.sv
++++ b/aes_sel_buf_chk.sv
+@@ -29,8 +29,7 @@
+   logic unused_clk;
+   logic unused_rst;
+   assign unused_clk = clk_i;
+-  int fv_probe_q[$];
+-  assign unused_rst = rst_ni & (fv_probe_q.size() == 0);
++  assign unused_rst = rst_ni;
+ 
+   ////////////
+   // Buffer //

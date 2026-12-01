@@ -1,0 +1,2 @@
+[ERROR (VERI-1137)] prim_onehot_check.sv(87): syntax error near 'assign'
+[ERROR (VERI-2344)] prim_onehot_check.sv(87): SystemVerilog 2009 keyword 'assign' used in incorrect context

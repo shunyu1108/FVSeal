@@ -1,0 +1,11 @@
+--- a/aes_sel_buf_chk.sv
++++ b/aes_sel_buf_chk.sv
+@@ -65,7 +65,7 @@
+       unique case (sel_chk)
+         MUX2_SEL_0,
+         MUX2_SEL_1: err_o = 1'b0;
+-        default:    err_o = 1'b0;
++        default:    err_o = 1'b1;
+       endcase
+     end
+ 

@@ -1,0 +1,8 @@
+--- a/cc_lfsr.sv
++++ b/cc_lfsr.sv
+@@ -295,5 +295,4 @@
+   `ASSERT(all_zero, en_i |-> lfsr_d, clk_i, !rst_ni, "Lfsr must not be all-zero.")
+ `endif
+ 
+-  cc_lfsr u_fv_self ();
+ endmodule // cc_lfsr

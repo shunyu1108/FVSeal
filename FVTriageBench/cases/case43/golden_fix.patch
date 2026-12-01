@@ -1,0 +1,11 @@
+--- a/prim_sum_tree.sv
++++ b/prim_sum_tree.sv
+@@ -148,7 +148,7 @@
+   // pragma coverage on
+ 
+   `ASSERT(ValidInImpliesValidOut_A, |valid_i === sum_valid_o)
+-  `ASSERT(SumComputation_A, sum_valid_o |-> sum_value_o == sum_tree[1])
++  `ASSERT(SumComputation_A, sum_valid_o |-> sum_value_o == sum_value_exp)
+   `ASSERT(SumComputationInvalid_A, !sum_valid_o |-> sum_value_o == '0)
+ `endif
+ 

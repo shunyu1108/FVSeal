@@ -1,0 +1,6 @@
+assert|<embedded>::prim_onehot_check.Onehot0Check_A|proven|0|N
+assert|<embedded>::prim_onehot_check.gen_enable_check.gen_strict.EnableCheck_A|cex|2|N
+assert|<embedded>::prim_onehot_check.gen_addr_check_strict.AddrCheck_A|cex|2|N
+cover|<embedded>::prim_onehot_check.Onehot0Check_A:precondition1|covered|2|N
+cover|<embedded>::prim_onehot_check.gen_enable_check.gen_strict.EnableCheck_A:precondition1|covered|2|N
+cover|<embedded>::prim_onehot_check.gen_addr_check_strict.AddrCheck_A:precondition1|covered|2|N

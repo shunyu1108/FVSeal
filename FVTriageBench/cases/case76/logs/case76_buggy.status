@@ -1,0 +1,2 @@
+assert|<embedded>::aes_sel_buf_chk.gen_mux2_sel_chk.AesMux2SelValid|cex|2|N
+cover|<embedded>::aes_sel_buf_chk.gen_mux2_sel_chk.AesMux2SelValid:precondition1|covered|2|N

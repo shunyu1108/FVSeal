@@ -1,0 +1,20 @@
+--- a/cc_rr_arb_tree.sv
++++ b/cc_rr_arb_tree.sv
+@@ -232,7 +232,7 @@
+ 
+             assign index_nodes[Idx0] = idx_t'(sel);
+             assign data_nodes[Idx0]  = (sel) ? data_i[l*2+1] : data_i[l*2];
+-            assign gnt_o[l*2]        = gnt_nodes[Idx0] & (AxiVldRdy | req_d[l*2]);
++            assign gnt_o[l*2]        = gnt_nodes[Idx0] & (AxiVldRdy | req_d[l*2])   & ~sel;
+             assign gnt_o[l*2+1]      = gnt_nodes[Idx0] & (AxiVldRdy | req_d[l*2+1]) & sel;
+           end
+           // if only the first index is still in the vector...
+@@ -284,7 +284,7 @@
+     `ASSERT(gnt_idx, req_o |->  gnt_i |-> gnt_o[idx_o], clk_i, !rst_ni || clr_i,
+             "Idx_o / gnt_o do not match.")
+ 
+-    `ASSERT(req0, |req_i |-> req_o && gnt_i, clk_i, !rst_ni || clr_i, "Req in implies req out.")
++    `ASSERT(req0, |req_i |-> req_o, clk_i, !rst_ni || clr_i, "Req in implies req out.")
+ 
+     `ASSERT(req1, req_o |-> |req_i, clk_i, !rst_ni || clr_i, "Req out implies req in.")
+     `endif

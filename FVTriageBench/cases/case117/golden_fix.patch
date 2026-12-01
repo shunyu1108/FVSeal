@@ -1,0 +1,11 @@
+--- a/prim_mubi4_sync.sv
++++ b/prim_mubi4_sync.sv
+@@ -168,8 +168,6 @@
+     assign mubi_o[j] = mubi4_t'(mubi_out);
+   end
+ 
+-  logic fv_probe_u;
+-  assign fv_probe_u = fv_no_such_signal;
+   ////////////////
+   // Assertions //
+   ////////////////

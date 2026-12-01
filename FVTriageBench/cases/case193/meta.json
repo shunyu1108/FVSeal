@@ -1,0 +1,113 @@
+{
+  "case_id": "case193",
+  "dut": "hmac_core",
+  "bug_file": "hmac_core.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:illegal_sel_rdata_value+sva_wrong_selector_referenced",
+  "target_assertion": [
+    "ValidDigestSize_A",
+    "ValidSelRdata_A"
+  ],
+  "lines_changed": [
+    "hmac_core.sv:433",
+    "hmac_core.sv:502"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case193_buggy.log",
+  "jasper_log_fixed": "logs/case193_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "target_cex_instances": [
+    "<embedded>::hmac_core.ValidSelRdata_A",
+    "<embedded>::hmac_core.ValidDigestSize_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 2,
+    "cex": 2,
+    "proven": 0
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (StOPad drives sel_rdata to the unused 2'b11 encoding instead of SelOPad, i.e. the RTL emits a value outside the legal set. The brief said 'drop one member from the legal set'; the legal set is a 3-member enum in the RTL, so producing the fourth encoding is the equivalent DUT-side edit.) AND one assertion defect (The antecedent tests sel_msglen == SelIPadMsg instead of SelOPadMsg. hmac_core.sv:220 states exactly why that is wrong: 'SHA2_None is a permissible value in the SelIPadMsg case. It can not occur for the SelOPadMsg message length.' REDESIGNED (the withdrawn attempt is not shipped).) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "different",
+  "coi_kind": "independent",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case22",
+      "file": "hmac_core.sv",
+      "category": "illegal_sel_rdata_value",
+      "notes": "StOPad drives sel_rdata to the unused 2'b11 encoding instead of SelOPad, i.e. the RTL emits a value outside the legal set. The brief said 'drop one member from the legal set'; the legal set is a 3-member enum in the RTL, so producing the fourth encoding is the equivalent DUT-side edit.",
+      "lines_changed": [
+        "hmac_core.sv:433"
+      ],
+      "driven_signals": [
+        "sel_rdata"
+      ],
+      "fails_alone": [
+        "ValidSelRdata_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case24",
+      "file": "hmac_core.sv",
+      "category": "sva_wrong_selector_referenced",
+      "notes": "The antecedent tests sel_msglen == SelIPadMsg instead of SelOPadMsg. hmac_core.sv:220 states exactly why that is wrong: 'SHA2_None is a permissible value in the SelIPadMsg case. It can not occur for the SelOPadMsg message length.' REDESIGNED (the withdrawn attempt is not shipped).",
+      "lines_changed": [
+        "hmac_core.sv:502"
+      ],
+      "mutated_assertions": [
+        "ValidDigestSize_A"
+      ],
+      "fails_alone": [
+        "ValidDigestSize_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "different",
+    "rtl_defect_in_cone_of": {},
+    "rtl_defect_outside_cone_of": [
+      "ValidDigestSize_A"
+    ],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "ValidSelRdata_A"
+    ],
+    "failing_sva_defect_alone": [
+      "ValidDigestSize_A"
+    ],
+    "failing_both": [
+      "ValidDigestSize_A",
+      "ValidSelRdata_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case193_half_rtl_fixed.log",
+    "failing": [
+      "ValidDigestSize_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case193_half_sva_fixed.log",
+    "failing": [
+      "ValidSelRdata_A"
+    ]
+  }
+}

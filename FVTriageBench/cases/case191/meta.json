@@ -1,0 +1,216 @@
+{
+  "case_id": "case191",
+  "dut": "prim_fifo_sync",
+  "bug_file": "prim_fifo_sync.sv + prim_fifo_sync_cnt.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:depth_calculation_off_by_one+sva_missing_guard_term",
+  "target_assertion": [
+    "DepthCheck_A",
+    "Depth_A",
+    "FullIffFullDepth_A",
+    "OnlyRvalidWhenNotUnderRst_A",
+    "ReadEmpty_A",
+    "ReadOnly_A",
+    "RvalidElemskBkwd_A",
+    "WreadyNoSpaceBkwd_A",
+    "Wready_A",
+    "WriteOnly_A",
+    "depthShallNotExceedParamDepth"
+  ],
+  "lines_changed": [
+    "prim_fifo_sync.sv:212",
+    "prim_fifo_sync_cnt.sv:70"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case191_buggy.log",
+  "jasper_log_fixed": "logs/case191_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::prim_fifo_sync_tb.i_nopass7.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass7.i_nopass7_assert_fpv.gen_data_check.DepthCheck_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass7.i_nopass7_assert_fpv.FullIffFullDepth_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass7.i_nopass7_assert_fpv.ReadEmpty_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass7.i_nopass7_assert_fpv.gen_depth_gt0.Wready_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass7.i_nopass7_assert_fpv.gen_depth_gt0.WriteOnly_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass7.i_nopass7_assert_fpv.gen_nopass_bkwd.RvalidElemskBkwd_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass7.i_nopass7_assert_fpv.WreadyNoSpaceBkwd_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass8.gen_normal_fifo.depthShallNotExceedParamDepth",
+    "<embedded>::prim_fifo_sync_tb.i_nopass8.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass8.i_nopass8_assert_fpv.gen_data_check.DepthCheck_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass8.i_nopass8_assert_fpv.FullIffFullDepth_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass8.i_nopass8_assert_fpv.Depth_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass8.i_nopass8_assert_fpv.gen_depth_gt0.WriteOnly_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass8.i_nopass8_assert_fpv.gen_depth_gt0.ReadOnly_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass8.i_nopass8_assert_fpv.WreadyNoSpaceBkwd_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass15.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass15.i_nopass15_assert_fpv.FullIffFullDepth_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass15.i_nopass15_assert_fpv.ReadEmpty_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass15.i_nopass15_assert_fpv.gen_depth_gt0.Wready_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass15.i_nopass15_assert_fpv.gen_depth_gt0.WriteOnly_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass15.i_nopass15_assert_fpv.gen_nopass_bkwd.RvalidElemskBkwd_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass15.i_nopass15_assert_fpv.WreadyNoSpaceBkwd_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass16.gen_normal_fifo.depthShallNotExceedParamDepth",
+    "<embedded>::prim_fifo_sync_tb.i_nopass16.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass16.i_nopass16_assert_fpv.FullIffFullDepth_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass16.i_nopass16_assert_fpv.Depth_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass16.i_nopass16_assert_fpv.gen_depth_gt0.WriteOnly_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass16.i_nopass16_assert_fpv.gen_depth_gt0.ReadOnly_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass16.i_nopass16_assert_fpv.WreadyNoSpaceBkwd_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass7.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass7.i_pass7_assert_fpv.gen_data_check.DepthCheck_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass7.i_pass7_assert_fpv.FullIffFullDepth_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass7.i_pass7_assert_fpv.ReadEmpty_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass7.i_pass7_assert_fpv.gen_depth_gt0.Wready_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass7.i_pass7_assert_fpv.gen_depth_gt0.WriteOnly_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass7.i_pass7_assert_fpv.gen_pass_bkwd.RvalidElemskBkwd_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass7.i_pass7_assert_fpv.WreadyNoSpaceBkwd_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass8.gen_normal_fifo.depthShallNotExceedParamDepth",
+    "<embedded>::prim_fifo_sync_tb.i_pass8.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass8.i_pass8_assert_fpv.gen_data_check.DepthCheck_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass8.i_pass8_assert_fpv.FullIffFullDepth_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass8.i_pass8_assert_fpv.Depth_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass8.i_pass8_assert_fpv.gen_depth_gt0.WriteOnly_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass8.i_pass8_assert_fpv.gen_depth_gt0.ReadOnly_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass8.i_pass8_assert_fpv.WreadyNoSpaceBkwd_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass15.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass15.i_pass15_assert_fpv.FullIffFullDepth_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass15.i_pass15_assert_fpv.ReadEmpty_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass15.i_pass15_assert_fpv.gen_depth_gt0.Wready_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass15.i_pass15_assert_fpv.gen_depth_gt0.WriteOnly_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass15.i_pass15_assert_fpv.gen_pass_bkwd.RvalidElemskBkwd_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass15.i_pass15_assert_fpv.WreadyNoSpaceBkwd_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass16.gen_normal_fifo.depthShallNotExceedParamDepth",
+    "<embedded>::prim_fifo_sync_tb.i_pass16.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass16.i_pass16_assert_fpv.FullIffFullDepth_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass16.i_pass16_assert_fpv.Depth_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass16.i_pass16_assert_fpv.gen_depth_gt0.WriteOnly_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass16.i_pass16_assert_fpv.gen_depth_gt0.ReadOnly_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass16.i_pass16_assert_fpv.WreadyNoSpaceBkwd_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 195,
+    "cex": 60,
+    "proven": 135
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (Off-by-one in the depth output: when full, depth_o reports Depth+1. The depth arithmetic lives in the prim_fifo_sync_cnt submodule that prim_fifo_sync instantiates; prim_fifo_sync.sv itself only wires depth_o through. Large blast radius: depth_o feeds most of the FPV VIP checks.) AND one assertion defect (The '~under_rst' reset guard was deleted, leaving the assertion demanding that rvalid_o is permanently high. REDESIGNED (the withdrawn attempt is not shipped).) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "different",
+  "coi_kind": "independent",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case03",
+      "file": "prim_fifo_sync_cnt.sv",
+      "category": "depth_calculation_off_by_one",
+      "notes": "Off-by-one in the depth output: when full, depth_o reports Depth+1. The depth arithmetic lives in the prim_fifo_sync_cnt submodule that prim_fifo_sync instantiates; prim_fifo_sync.sv itself only wires depth_o through. Large blast radius: depth_o feeds most of the FPV VIP checks.",
+      "lines_changed": [
+        "prim_fifo_sync_cnt.sv:70"
+      ],
+      "driven_signals": [
+        "depth_o"
+      ],
+      "fails_alone": [
+        "DepthCheck_A",
+        "Depth_A",
+        "FullIffFullDepth_A",
+        "ReadEmpty_A",
+        "ReadOnly_A",
+        "RvalidElemskBkwd_A",
+        "WreadyNoSpaceBkwd_A",
+        "Wready_A",
+        "WriteOnly_A",
+        "depthShallNotExceedParamDepth"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case06",
+      "file": "prim_fifo_sync.sv",
+      "category": "sva_missing_guard_term",
+      "notes": "The '~under_rst' reset guard was deleted, leaving the assertion demanding that rvalid_o is permanently high. REDESIGNED (the withdrawn attempt is not shipped).",
+      "lines_changed": [
+        "prim_fifo_sync.sv:212"
+      ],
+      "mutated_assertions": [
+        "OnlyRvalidWhenNotUnderRst_A"
+      ],
+      "fails_alone": [
+        "OnlyRvalidWhenNotUnderRst_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "different",
+    "rtl_defect_in_cone_of": {},
+    "rtl_defect_outside_cone_of": [
+      "OnlyRvalidWhenNotUnderRst_A"
+    ],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "DepthCheck_A",
+      "Depth_A",
+      "FullIffFullDepth_A",
+      "ReadEmpty_A",
+      "ReadOnly_A",
+      "RvalidElemskBkwd_A",
+      "WreadyNoSpaceBkwd_A",
+      "Wready_A",
+      "WriteOnly_A",
+      "depthShallNotExceedParamDepth"
+    ],
+    "failing_sva_defect_alone": [
+      "OnlyRvalidWhenNotUnderRst_A"
+    ],
+    "failing_both": [
+      "DepthCheck_A",
+      "Depth_A",
+      "FullIffFullDepth_A",
+      "OnlyRvalidWhenNotUnderRst_A",
+      "ReadEmpty_A",
+      "ReadOnly_A",
+      "RvalidElemskBkwd_A",
+      "WreadyNoSpaceBkwd_A",
+      "Wready_A",
+      "WriteOnly_A",
+      "depthShallNotExceedParamDepth"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case191_half_rtl_fixed.log",
+    "failing": [
+      "OnlyRvalidWhenNotUnderRst_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case191_half_sva_fixed.log",
+    "failing": [
+      "DepthCheck_A",
+      "Depth_A",
+      "FullIffFullDepth_A",
+      "ReadEmpty_A",
+      "ReadOnly_A",
+      "RvalidElemskBkwd_A",
+      "WreadyNoSpaceBkwd_A",
+      "Wready_A",
+      "WriteOnly_A",
+      "depthShallNotExceedParamDepth"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+--- a/csrng_cmd_stage.sv
++++ b/csrng_cmd_stage.sv
+@@ -546,6 +546,3 @@
+   `ASSERT(CsrngCmdStageErrorOutput_A,   state_q == Error |-> cmd_stage_sm_err_o)
+ 
+ endmodule
+-
+-module csrng_cmd_stage;
+-endmodule

@@ -1,0 +1,44 @@
+{
+  "id": "rv12_bh2",
+  "core": "rv12",
+  "design": "RV12",
+  "number": 2,
+  "top": "riscv_top_ahb3lite",
+  "file": "rtl/verilog/core/ex/riscv_bu.sv",
+  "unit": "branch unit (execute stage)",
+  "instructions": "BGE",
+  "title": "BGE ignores bit 0 of both operands",
+  "description": "The signed greater-or-equal comparison of BGE is made on bits [XLEN-1:1] only.",
+  "trigger": "rs1 < rs2 and the two differ in bit 0 alone (rs1[XLEN-1:1] = rs2[XLEN-1:1], rs1[0] = 0, rs2[0] = 1): the branch is taken, must not be. With a branch offset of 4 the next pc is the same, so nothing is architecturally visible (the branch unit still reports the branch as taken to the branch predictor and flushes the pipeline where the fixed design does not, or the other way round). With any other offset that is a multiple of 4 the core continues at pc + offset instead of pc + 4; with an offset whose bit 1 is set (compressed instructions are off) the wrongly taken branch raises an instruction-address-misaligned exception instead of falling through.",
+  "example": "rs1 = 4, rs2 = 5: BGE is taken, must fall through.",
+  "buggy_lines": [
+    253
+  ],
+  "buggy_code": [
+    "                          btaken        = $signed(opA_i[XLEN-1:1]) >= $signed(opB_i[XLEN-1:1]);"
+  ],
+  "fixed_lines": [
+    253
+  ],
+  "fixed_code": [
+    "                          btaken        = $signed(opA_i) >= $signed(opB_i);"
+  ],
+  "fix_removes_lines": [],
+  "files": [
+    {
+      "path": "rtl/verilog/core/ex/riscv_alu.sv",
+      "sha256_baseline": "ec1ef5c9143a8c535f34ee923d04b8d8d3a5aa1cdd4e7096fc0ad2f62ca2812b",
+      "sha256_buggy": "9d960da2c153f31a57a6d6b6e0a436f2f48041cae92841a375ac5bbe0d8bfec8",
+      "role": "inert"
+    },
+    {
+      "path": "rtl/verilog/core/ex/riscv_bu.sv",
+      "sha256_baseline": "864b0b4496c5d994a860c20ee9e17488aa4dcde957a10e8d0cb189b3ab32c802",
+      "sha256_buggy": "057c0feb0c81b12d774591958f31d2944fcd63452a249d761f7df6afd1628a2e",
+      "role": "bug"
+    }
+  ],
+  "inert_changes": {
+    "rtl/verilog/core/ex/riscv_alu.sv": "the two lines that rv12_bh1 adds (`logic [XLEN-1:0] slt_diff;` and `assign slt_diff = opA_i - opB_i;`), a wire nothing reads"
+  }
+}

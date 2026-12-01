@@ -1,0 +1,123 @@
+{
+  "case_id": "case244",
+  "dut": "lc_ctrl_fsm",
+  "bug_file": "lc_ctrl_fsm.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:clk_bypass_allowed_in_prod+sva_terminal_successor_set_narrowed",
+  "target_assertion": [
+    "NoClkBypInProdStates_A",
+    "SecCmCFITerminal0_A",
+    "SecCmCFITerminal1_A"
+  ],
+  "lines_changed": [
+    "lc_ctrl_fsm.sv:355",
+    "lc_ctrl_fsm.sv:356",
+    "lc_ctrl_fsm.sv:874",
+    "lc_ctrl_fsm.sv:879"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 4,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case244_buggy.log",
+  "jasper_log_fixed": "logs/case244_fixed.log",
+  "cex_trace_length_jasper": 8,
+  "target_cex_instances": [
+    "<embedded>::lc_ctrl_fsm.NoClkBypInProdStates_A",
+    "<embedded>::lc_ctrl_fsm.SecCmCFITerminal0_A",
+    "<embedded>::lc_ctrl_fsm.SecCmCFITerminal1_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 18,
+    "cex": 3,
+    "proven": 15
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (LcStDev is added to the set of life-cycle states that may steer the clock mux to the external clock, so a production-class state can request the clock bypass. The property exists precisely to keep the external clock out of Prod, ProdEnd and Dev.) AND one assertion defect (One misunderstanding - that a terminal state may not transition at all - applied to both terminal checks, dropping InvalidSt and EscalateSt from each successor set. BOTH fail. A terminal state may still escalate or be faulted into Invalid; only voluntary progress is forbidden. Third same_source case, continuing to balance the multi-assertion signal across DUT and SVA.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "different",
+  "coi_kind": "independent",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case74",
+      "file": "lc_ctrl_fsm.sv",
+      "category": "clk_bypass_allowed_in_prod",
+      "notes": "LcStDev is added to the set of life-cycle states that may steer the clock mux to the external clock, so a production-class state can request the clock bypass. The property exists precisely to keep the external clock out of Prod, ProdEnd and Dev.",
+      "lines_changed": [
+        "lc_ctrl_fsm.sv:355",
+        "lc_ctrl_fsm.sv:356"
+      ],
+      "driven_signals": [],
+      "fails_alone": [
+        "NoClkBypInProdStates_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case87",
+      "file": "lc_ctrl_fsm.sv",
+      "category": "sva_terminal_successor_set_narrowed",
+      "notes": "One misunderstanding - that a terminal state may not transition at all - applied to both terminal checks, dropping InvalidSt and EscalateSt from each successor set. BOTH fail. A terminal state may still escalate or be faulted into Invalid; only voluntary progress is forbidden. Third same_source case, continuing to balance the multi-assertion signal across DUT and SVA.",
+      "lines_changed": [
+        "lc_ctrl_fsm.sv:874",
+        "lc_ctrl_fsm.sv:879"
+      ],
+      "mutated_assertions": [
+        "SecCmCFITerminal0_A",
+        "SecCmCFITerminal1_A"
+      ],
+      "fails_alone": [
+        "SecCmCFITerminal0_A",
+        "SecCmCFITerminal1_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "different",
+    "rtl_defect_in_cone_of": {},
+    "rtl_defect_outside_cone_of": [
+      "SecCmCFITerminal0_A",
+      "SecCmCFITerminal1_A"
+    ],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "NoClkBypInProdStates_A"
+    ],
+    "failing_sva_defect_alone": [
+      "SecCmCFITerminal0_A",
+      "SecCmCFITerminal1_A"
+    ],
+    "failing_both": [
+      "NoClkBypInProdStates_A",
+      "SecCmCFITerminal0_A",
+      "SecCmCFITerminal1_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case244_half_rtl_fixed.log",
+    "failing": [
+      "SecCmCFITerminal0_A",
+      "SecCmCFITerminal1_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case244_half_sva_fixed.log",
+    "failing": [
+      "NoClkBypInProdStates_A"
+    ]
+  }
+}

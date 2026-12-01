@@ -1,0 +1,19 @@
+--- a/lc_ctrl_signal_decode.sv
++++ b/lc_ctrl_signal_decode.sv
+@@ -235,6 +235,7 @@
+         // At this point, all life cycle controller broadcast signals are valid and based on the
+         // OTP LC state.
+         lc_init_done    = On;
++        lc_escalate_en  = On;
+         lc_hw_debug_clr = On;
+       end
+       default: begin
+@@ -378,7 +379,7 @@
+                                       RndCnstLcKeymgrDivProduction}))
+ 
+   `ASSERT(SignalsAreOffWhenNotEnabled_A,
+-      lc_state_valid_i
++      !lc_state_valid_i
+       |=>
+       lc_tx_test_false_strict(lc_raw_test_rma_o) &&
+       lc_tx_test_false_strict(lc_dft_en_o) &&

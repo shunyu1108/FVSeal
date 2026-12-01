@@ -1,0 +1,11 @@
+--- a/cc_fall_through_register_properties.sv
++++ b/cc_fall_through_register_properties.sv
+@@ -51,7 +51,7 @@
+     // assert valid/ready handshake at output
+     p_data_stable: assert property (@(posedge clk_i)
+         disable iff (!rst_ni)
+-        (valid_o && !ready_i |=> ready_i && $stable(data_o))); // data stability
++        (valid_o && !ready_i |=> valid_o && $stable(data_o))); // data stability
+ 
+     // test combinatorial forwarding
+     p_no_loss: assert property (@(posedge clk_i)

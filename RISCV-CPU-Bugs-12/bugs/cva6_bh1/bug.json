@@ -1,0 +1,36 @@
+{
+  "id": "cva6_bh1",
+  "core": "cva6",
+  "design": "CVA6",
+  "number": 1,
+  "top": "cva6",
+  "file": "core/alu.sv",
+  "unit": "ALU, shifter",
+  "instructions": "SRAW, SRAIW",
+  "title": "32-bit arithmetic shift takes its sign from bit 63",
+  "description": "The word shifter's sign bit is rs1[63] instead of rs1[31].",
+  "trigger": "SRAW/SRAIW with a non-zero shift amount when rs1[31] differs from rs1[63] (possible only when rs1 is not a sign-extended 32-bit value): the upper 32 + shamt bits of the result are copies of rs1[63] instead of rs1[31].",
+  "example": "SRAIW 0x0000000080000000 by 4: the result is 0x0000000008000000, must be 0xfffffffff8000000.",
+  "buggy_lines": [
+    173
+  ],
+  "buggy_code": [
+    "  assign shift_op_a_32        = {shift_arithmetic & shift_op_a[CVA6Cfg.XLEN-1], shift_op_a32};"
+  ],
+  "fixed_lines": [
+    173
+  ],
+  "fixed_code": [
+    "  assign shift_op_a_32        = {shift_arithmetic & shift_op_a[31], shift_op_a32};"
+  ],
+  "fix_removes_lines": [],
+  "files": [
+    {
+      "path": "core/alu.sv",
+      "sha256_baseline": "8a49f3202b0a051ec1e6740454ff1bfe37e7b7366305f22eccd6e2d386d7a257",
+      "sha256_buggy": "dc1808ae779db25ea46056a1459b5011b28c5adb2a612a62f010086bea917d27",
+      "role": "bug"
+    }
+  ],
+  "inert_changes": {}
+}

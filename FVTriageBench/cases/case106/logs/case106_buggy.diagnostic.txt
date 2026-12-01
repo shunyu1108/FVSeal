@@ -1,0 +1,1 @@
+[ERROR (VERI-1128)] edn_main_sm.sv(240): 'fv_no_such_signal' is not declared

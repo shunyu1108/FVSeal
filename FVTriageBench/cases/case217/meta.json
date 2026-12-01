@@ -1,0 +1,115 @@
+{
+  "case_id": "case217",
+  "dut": "csrng_cmd_stage",
+  "bug_file": "csrng_cmd_stage.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:error_state_not_sticky+sva_wrong_state_referenced",
+  "target_assertion": [
+    "CsrngCmdStageErrorStStable_A",
+    "CsrngCmdStageGenbitsFifoFull_A"
+  ],
+  "lines_changed": [
+    "csrng_cmd_stage.sv:281",
+    "csrng_cmd_stage.sv:510"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 4,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case217_buggy.log",
+  "jasper_log_fixed": "logs/case217_fixed.log",
+  "cex_trace_length_jasper": 8,
+  "target_cex_instances": [
+    "<embedded>::csrng_cmd_stage.CsrngCmdStageGenbitsFifoFull_A",
+    "<embedded>::csrng_cmd_stage.CsrngCmdStageErrorStStable_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 20,
+    "cex": 2,
+    "proven": 18
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (A state_d = Idle assignment is added to the Error branch, so the FSM leaves the terminal error state on the next cycle instead of hanging there. Requires the PrimCountFpv environment switch to be reachable at all - see env/csrng_cmd_stage/env_notes.md.) AND one assertion defect (The antecedent state is CmdAck instead of GenSOP. The FSM waits in CmdAck for cmd_ack_i with a genbits beat already in the depth-1 FIFO, so demanding wrdy there is wrong. REDESIGNED TWICE (the two withdrawn attempts are not shipped).) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "cone_overlap",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case21",
+      "file": "csrng_cmd_stage.sv",
+      "category": "error_state_not_sticky",
+      "notes": "A state_d = Idle assignment is added to the Error branch, so the FSM leaves the terminal error state on the next cycle instead of hanging there. Requires the PrimCountFpv environment switch to be reachable at all - see env/csrng_cmd_stage/env_notes.md.",
+      "lines_changed": [
+        "csrng_cmd_stage.sv:281"
+      ],
+      "driven_signals": [
+        "state_d"
+      ],
+      "fails_alone": [
+        "CsrngCmdStageErrorStStable_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case23",
+      "file": "csrng_cmd_stage.sv",
+      "category": "sva_wrong_state_referenced",
+      "notes": "The antecedent state is CmdAck instead of GenSOP. The FSM waits in CmdAck for cmd_ack_i with a genbits beat already in the depth-1 FIFO, so demanding wrdy there is wrong. REDESIGNED TWICE (the two withdrawn attempts are not shipped).",
+      "lines_changed": [
+        "csrng_cmd_stage.sv:510"
+      ],
+      "mutated_assertions": [
+        "CsrngCmdStageGenbitsFifoFull_A"
+      ],
+      "fails_alone": [
+        "CsrngCmdStageGenbitsFifoFull_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "CsrngCmdStageGenbitsFifoFull_A": [
+        "state_d"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "CsrngCmdStageErrorStStable_A"
+    ],
+    "failing_sva_defect_alone": [
+      "CsrngCmdStageGenbitsFifoFull_A"
+    ],
+    "failing_both": [
+      "CsrngCmdStageErrorStStable_A",
+      "CsrngCmdStageGenbitsFifoFull_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case217_half_rtl_fixed.log",
+    "failing": [
+      "CsrngCmdStageGenbitsFifoFull_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case217_half_sva_fixed.log",
+    "failing": [
+      "CsrngCmdStageErrorStStable_A"
+    ]
+  }
+}

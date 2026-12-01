@@ -1,0 +1,8 @@
+--- a/prim_reg_cdc_arb.sv
++++ b/prim_reg_cdc_arb.sv
+@@ -306,4 +306,4 @@
+ 
+ 
+ 
+-
++endmodule

@@ -1,0 +1,2 @@
+[ERROR (VERI-1138)] prim_reg_cdc_arb_env_assume.sv(36): unexpected EOF
+[ERROR (VERI-9023)] prim_reg_cdc_arb_env_assume.sv(36): previous error is within an unterminated design unit

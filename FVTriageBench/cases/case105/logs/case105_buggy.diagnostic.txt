@@ -1,0 +1,1 @@
+[ERROR (VERI-2326)] aes_sel_buf_chk.sv(32): synthesis of dynamic array 'fv_probe_q' is not supported

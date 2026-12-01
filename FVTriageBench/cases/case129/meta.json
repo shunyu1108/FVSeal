@@ -1,0 +1,37 @@
+{
+  "case_id": "case129",
+  "dut": "prim_max_tree",
+  "bug_file": "prim_max_tree.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_undeclared_prop",
+  "failure_mode": "elaboration_error",
+  "error_code": "VERI-1128",
+  "error_summary": "'fv_no_such_property_name' is not declared",
+  "target_assertion": null,
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": null,
+  "shallow": false,
+  "cex_trace_length_jasper": null,
+  "buggy_assert_totals": {
+    "total": 0,
+    "cex": 0
+  },
+  "buggy_collateral_failures": [],
+  "buggy_status_dump": false,
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "fixed_assert_totals": {
+    "total": 5,
+    "proven": 5
+  },
+  "jasper_log_buggy": "logs/case129_buggy.log",
+  "jasper_log_fixed": "logs/case129_fixed.log",
+  "notes": "The property body is a bare name that was never declared.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

@@ -1,0 +1,11 @@
+--- a/core/biriscv_multiplier.v
++++ b/core/biriscv_multiplier.v
+@@ -89,7 +89,7 @@
+ always @ *
+ begin
+     if ((opcode_opcode_i & `INST_MULHSU_MASK) == `INST_MULHSU)
+-        operand_b_r = {1'b0, opcode_rb_operand_i[31:0]};
++        operand_b_r = {opcode_rb_operand_i[31], opcode_rb_operand_i[31:0]};
+     else if ((opcode_opcode_i & `INST_MULH_MASK) == `INST_MULH)
+         operand_b_r = {opcode_rb_operand_i[31], opcode_rb_operand_i[31:0]};
+     else // MULHU || MUL

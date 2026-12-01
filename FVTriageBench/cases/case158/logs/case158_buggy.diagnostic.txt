@@ -1,0 +1,1 @@
+[ERROR (VERI-1140)] cc_fifo_properties.sv(121): system call 'stable' expects one argument

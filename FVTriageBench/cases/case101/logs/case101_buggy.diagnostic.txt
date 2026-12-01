@@ -1,0 +1,1 @@
+[ERROR (VERI-1216)] prim_sum_tree.sv(119): index 9 is out of range [3:0] for 'fv_probe_v'

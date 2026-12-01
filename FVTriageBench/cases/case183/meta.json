@@ -1,0 +1,114 @@
+{
+  "case_id": "case183",
+  "dut": "cc_counter",
+  "bug_file": "cc_counter_properties.sv + cc_delta_counter.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:load_off_by_one+qualifier_dropped",
+  "target_assertion": [
+    "p_load"
+  ],
+  "lines_changed": [
+    "cc_counter_properties.sv:71",
+    "cc_delta_counter.sv:59"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case183_buggy.log",
+  "jasper_log_fixed": "logs/case183_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::cc_counter.i_counter_properties.p_load"
+  ],
+  "buggy_assert_totals": {
+    "total": 7,
+    "cex": 1,
+    "proven": 6
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The load path writes d_i + 1 rather than d_i, so every loaded value lands one above what was asked for.) AND one assertion defect (The !clear_i qualifier is dropped, so the property demands a load take effect even when clear is asserted in the same cycle. Clear wins by design. STRENGTHENING.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "pulp-platform/common_cells",
+  "source_commit": "db42769334b4589b4b3fc671b34513bdb98be565",
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "shared_failure",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case138",
+      "file": "cc_delta_counter.sv",
+      "category": "load_off_by_one",
+      "notes": "The load path writes d_i + 1 rather than d_i, so every loaded value lands one above what was asked for.",
+      "lines_changed": [
+        "cc_delta_counter.sv:59"
+      ],
+      "driven_signals": [
+        "counter_d"
+      ],
+      "fails_alone": [
+        "p_load"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case142",
+      "file": "cc_counter_properties.sv",
+      "category": "qualifier_dropped",
+      "notes": "The !clear_i qualifier is dropped, so the property demands a load take effect even when clear is asserted in the same cycle. Clear wins by design. STRENGTHENING.",
+      "lines_changed": [
+        "cc_counter_properties.sv:71"
+      ],
+      "mutated_assertions": [
+        "p_load"
+      ],
+      "fails_alone": [
+        "p_load"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "p_load": [
+        "counter_d"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [
+      "p_load"
+    ],
+    "failing_rtl_defect_alone": [
+      "p_load"
+    ],
+    "failing_sva_defect_alone": [
+      "p_load"
+    ],
+    "failing_both": [
+      "p_load"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case183_half_rtl_fixed.log",
+    "failing": [
+      "p_load"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case183_half_sva_fixed.log",
+    "failing": [
+      "p_load"
+    ]
+  }
+}

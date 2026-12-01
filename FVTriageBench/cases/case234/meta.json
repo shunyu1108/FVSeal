@@ -1,0 +1,115 @@
+{
+  "case_id": "case234",
+  "dut": "prim_sha2",
+  "bug_file": "prim_sha2.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:wipe_gated_by_enable+timing_shifted_to_same_cycle",
+  "target_assertion": [
+    "WipeHashAssert",
+    "WipeMsgSchArrAssert"
+  ],
+  "lines_changed": [
+    "prim_sha2.sv:203",
+    "prim_sha2.sv:281"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case234_buggy.log",
+  "jasper_log_fixed": "logs/case234_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "target_cex_instances": [
+    "<embedded>::prim_sha2.gen_256.WipeHashAssert",
+    "<embedded>::prim_sha2.gen_256.WipeMsgSchArrAssert"
+  ],
+  "buggy_assert_totals": {
+    "total": 5,
+    "cex": 2,
+    "proven": 1
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The message-schedule wipe is gated on sha_en_i, so secrets survive a wipe request issued while the engine is disabled \u2014 which is exactly when a wipe is most likely to be asked for. The two cases are indistinguishable from the failure alone -- the symptom is identical and only the sources separate them.) AND one assertion defect (|=> is changed to |->, so the wipe is checked in the cycle the request is seen rather than the cycle after, before the flop has taken the value. STRENGTHENING. The two cases are indistinguishable from the failure alone -- the symptom is identical and only the sources separate them.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "different",
+  "coi_kind": "independent",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case173",
+      "file": "prim_sha2.sv",
+      "category": "wipe_gated_by_enable",
+      "notes": "The message-schedule wipe is gated on sha_en_i, so secrets survive a wipe request issued while the engine is disabled \u2014 which is exactly when a wipe is most likely to be asked for. The two cases are indistinguishable from the failure alone -- the symptom is identical and only the sources separate them.",
+      "lines_changed": [
+        "prim_sha2.sv:203"
+      ],
+      "driven_signals": [],
+      "fails_alone": [
+        "WipeMsgSchArrAssert"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case174",
+      "file": "prim_sha2.sv",
+      "category": "timing_shifted_to_same_cycle",
+      "notes": "|=> is changed to |->, so the wipe is checked in the cycle the request is seen rather than the cycle after, before the flop has taken the value. STRENGTHENING. The two cases are indistinguishable from the failure alone -- the symptom is identical and only the sources separate them.",
+      "lines_changed": [
+        "prim_sha2.sv:281"
+      ],
+      "mutated_assertions": [
+        "WipeHashAssert"
+      ],
+      "fails_alone": [
+        "WipeHashAssert"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "different",
+    "rtl_defect_in_cone_of": {},
+    "rtl_defect_outside_cone_of": [
+      "WipeHashAssert"
+    ],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "WipeMsgSchArrAssert"
+    ],
+    "failing_sva_defect_alone": [
+      "WipeHashAssert"
+    ],
+    "failing_both": [
+      "WipeHashAssert",
+      "WipeMsgSchArrAssert"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case234_half_rtl_fixed.log",
+    "failing": [
+      "WipeHashAssert"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case234_half_sva_fixed.log",
+    "failing": [
+      "WipeMsgSchArrAssert"
+    ]
+  },
+  "excluded_assertions": [
+    "ValidDigestModeFlag_A",
+    "ValidDigestModeFlag_A"
+  ]
+}

@@ -1,0 +1,11 @@
+--- a/cc_counter_properties.sv
++++ b/cc_counter_properties.sv
+@@ -53,7 +53,7 @@
+     // test if we can count up
+     p_count_up: assert property (@(posedge clk_i)
+         disable iff (!rst_ni)
+-        (count_up && !resetting) |-> q_o == $past(q_o) + {{WIDTH-1{1'b0}}, 1'b1});
++        (count_up && !resetting) |=> q_o == $past(q_o) + {{WIDTH-1{1'b0}}, 1'b1});
+ 
+     // and count down
+     p_count_down: assert property (@(posedge clk_i)

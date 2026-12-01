@@ -1,0 +1,13 @@
+--- a/prim_alert_sender.sv
++++ b/prim_alert_sender.sv
+@@ -297,10 +297,6 @@
+ 
+ // however, since we use sequence constructs below, we need to wrap the entire block again.
+ // typically, the ASSERT macros already contain this INC_ASSERT macro.
+-  logic [3:0] fv_probe_v;
+-  logic       fv_probe_b;
+-  assign fv_probe_v = '0;
+-  assign fv_probe_b = fv_probe_v[9];
+ `ifdef INC_ASSERT
+   // check whether all outputs have a good known state after reset
+   `ASSERT_KNOWN(AlertPKnownO_A, alert_tx_o)

@@ -1,0 +1,37 @@
+{
+  "case_id": "case116",
+  "dut": "prim_alert_sender",
+  "bug_file": "prim_alert_sender.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_unbalanced_paren",
+  "failure_mode": "elaboration_error",
+  "error_code": "VERI-1790",
+  "error_summary": "incorrect use of macro 'ASSERT'; argument was not closed",
+  "target_assertion": null,
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": null,
+  "shallow": false,
+  "cex_trace_length_jasper": null,
+  "buggy_assert_totals": {
+    "total": 0,
+    "cex": 0
+  },
+  "buggy_collateral_failures": [],
+  "buggy_status_dump": false,
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "fixed_assert_totals": {
+    "total": 64,
+    "proven": 64
+  },
+  "jasper_log_buggy": "logs/case116_buggy.log",
+  "jasper_log_fixed": "logs/case116_fixed.log",
+  "notes": "The `ASSERT macro call is left unclosed, so the macro swallows the rest of the file.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

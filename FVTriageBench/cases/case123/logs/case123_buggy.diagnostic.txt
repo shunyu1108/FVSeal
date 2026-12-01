@@ -1,0 +1,1 @@
+[ERROR (VERI-1128)] edn_ack_sm.sv(120): 'fv_no_such_reset' is not declared

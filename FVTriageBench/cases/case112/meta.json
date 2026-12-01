@@ -1,0 +1,37 @@
+{
+  "case_id": "case112",
+  "dut": "csrng_cmd_stage",
+  "bug_file": "csrng_cmd_stage.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "dup_module_def",
+  "failure_mode": "elaboration_error",
+  "error_code": "VERI-2367",
+  "error_summary": "'genbits_vld_i' is not found for implicit .name port connection",
+  "target_assertion": null,
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": null,
+  "shallow": false,
+  "cex_trace_length_jasper": null,
+  "buggy_assert_totals": {
+    "total": 0,
+    "cex": 0
+  },
+  "buggy_collateral_failures": [],
+  "buggy_status_dump": false,
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "fixed_assert_totals": {
+    "total": 20,
+    "proven": 20
+  },
+  "jasper_log_buggy": "logs/case112_buggy.log",
+  "jasper_log_fixed": "logs/case112_fixed.log",
+  "notes": "A second module of the same name is defined in the same file, and the empty one shadows the real port list.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

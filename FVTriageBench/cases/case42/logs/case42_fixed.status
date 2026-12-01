@@ -1,0 +1,10 @@
+assert|<embedded>::prim_max_tree.ValidInImpliesValidOut_A|proven|0|N
+assert|<embedded>::prim_max_tree.MaxComputation_A|proven|0|Ht
+assert|<embedded>::prim_max_tree.MaxComputationInvalid_A|proven|0|N
+assert|<embedded>::prim_max_tree.MaxIndexComputation_A|proven|0|Ht
+assert|<embedded>::prim_max_tree.MaxIndexComputationInvalid_A|proven|0|Oh
+cover|<embedded>::prim_max_tree.ValidInImpliesValidOut_A:precondition1|covered|2|N
+cover|<embedded>::prim_max_tree.MaxComputation_A:precondition1|covered|2|N
+cover|<embedded>::prim_max_tree.MaxComputationInvalid_A:precondition1|covered|2|N
+cover|<embedded>::prim_max_tree.MaxIndexComputation_A:precondition1|covered|2|N
+cover|<embedded>::prim_max_tree.MaxIndexComputationInvalid_A:precondition1|covered|2|N

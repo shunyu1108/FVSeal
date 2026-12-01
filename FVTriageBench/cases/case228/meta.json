@@ -1,0 +1,125 @@
+{
+  "case_id": "case228",
+  "dut": "keymgr_ctrl",
+  "bug_file": "keymgr_ctrl.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:illegal_command_selects_live_stage+sva_command_qualifier_negated",
+  "target_assertion": [
+    "GeneralLegalCommands_A",
+    "InitLegalCommands_A",
+    "StageDisableSel_A"
+  ],
+  "lines_changed": [
+    "keymgr_ctrl.sv:552",
+    "keymgr_ctrl.sv:876"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 12,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case228_buggy.log",
+  "jasper_log_fixed": "logs/case228_fixed.log",
+  "cex_trace_length_jasper": 24,
+  "target_cex_instances": [
+    "<embedded>::keymgr_ctrl.StageDisableSel_A",
+    "<embedded>::keymgr_ctrl.InitLegalCommands_A",
+    "<embedded>::keymgr_ctrl.GeneralLegalCommands_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 3,
+    "proven": 18
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (Both arms of the stage-select ternary now yield Creator, so a non-advance command in StCtrlInit selects a live key stage instead of Disable. StageDisableSel_A fails as genuine collateral from the same root cause. DataEnDis_A and DataEn_A cannot hold standalone and are excluded from the environment (see excluded_assertions).) AND one assertion defect (The op qualifier is negated to !(op_i inside {OpDisable}), so the assertion demands Disable be selected for every command EXCEPT disable - the opposite rule. MISDIRECTING.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "cone_overlap",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case67",
+      "file": "keymgr_ctrl.sv",
+      "category": "illegal_command_selects_live_stage",
+      "notes": "Both arms of the stage-select ternary now yield Creator, so a non-advance command in StCtrlInit selects a live key stage instead of Disable. StageDisableSel_A fails as genuine collateral from the same root cause. DataEnDis_A and DataEn_A cannot hold standalone and are excluded from the environment (see excluded_assertions).",
+      "lines_changed": [
+        "keymgr_ctrl.sv:552"
+      ],
+      "driven_signals": [
+        "stage_sel_o"
+      ],
+      "fails_alone": [
+        "InitLegalCommands_A",
+        "StageDisableSel_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case85",
+      "file": "keymgr_ctrl.sv",
+      "category": "sva_command_qualifier_negated",
+      "notes": "The op qualifier is negated to !(op_i inside {OpDisable}), so the assertion demands Disable be selected for every command EXCEPT disable - the opposite rule. MISDIRECTING.",
+      "lines_changed": [
+        "keymgr_ctrl.sv:876"
+      ],
+      "mutated_assertions": [
+        "GeneralLegalCommands_A"
+      ],
+      "fails_alone": [
+        "GeneralLegalCommands_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "GeneralLegalCommands_A": [
+        "stage_sel_o"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "InitLegalCommands_A",
+      "StageDisableSel_A"
+    ],
+    "failing_sva_defect_alone": [
+      "GeneralLegalCommands_A"
+    ],
+    "failing_both": [
+      "GeneralLegalCommands_A",
+      "InitLegalCommands_A",
+      "StageDisableSel_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case228_half_rtl_fixed.log",
+    "failing": [
+      "GeneralLegalCommands_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case228_half_sva_fixed.log",
+    "failing": [
+      "InitLegalCommands_A",
+      "StageDisableSel_A"
+    ]
+  },
+  "excluded_assertions": [
+    "DataEnDis_A",
+    "DataEn_A"
+  ]
+}

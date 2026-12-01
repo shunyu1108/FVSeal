@@ -1,0 +1,29 @@
+{
+  "case_id": "case97",
+  "dut": "edn_main_sm",
+  "bug_file": "edn_main_sm.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "reversed_implication",
+  "target_assertion": "FpvSecCmErrorStEscalate_A",
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case97_buggy.log",
+  "jasper_log_fixed": "logs/case97_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "buggy_assert_totals": {
+    "total": 2,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The implication is reversed from 'state_q == Error |-> local_escalate_i' to 'local_escalate_i |-> state_q == Error'. The original says the error state is only ever entered under escalation; the mutant demands the FSM be in Error the very cycle escalation arrives, before it can transition. MISDIRECTING.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

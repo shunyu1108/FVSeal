@@ -1,0 +1,31 @@
+{
+  "case_id": "case76",
+  "dut": "aes_sel_buf_chk",
+  "bug_file": "aes_sel_buf_chk.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "selector_checker_accepts_illegal_value",
+  "target_assertion": "AesMux2SelValid",
+  "lines_changed": [
+    "aes_sel_buf_chk.sv:68"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case76_buggy.log",
+  "jasper_log_fixed": "logs/case76_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "buggy_assert_totals": {
+    "total": 1,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The default arm of the selector checker drives err_o low instead of high, so an illegal mux selector is silently accepted - the safety checker stops checking. Only the Num==2 branch elaborates under default parameters; the other three AesMux*SelValid assertions live in generate branches for Num 3/4/6.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

@@ -1,0 +1,135 @@
+{
+  "case_id": "case211",
+  "dut": "prim_fifo_sync",
+  "bug_file": "prim_fifo_sync.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:missing_reset_gating+sva_missing_guard_term",
+  "target_assertion": [
+    "DataCheck_A",
+    "DepthCheck_A",
+    "OnlyRvalidWhenNotUnderRst_A"
+  ],
+  "lines_changed": [
+    "prim_fifo_sync.sv:198",
+    "prim_fifo_sync.sv:212"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case211_buggy.log",
+  "jasper_log_fixed": "logs/case211_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::prim_fifo_sync_tb.i_nopass7.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass8.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass15.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass16.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass7.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass7.i_pass7_assert_fpv.gen_data_check.DataCheck_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass7.i_pass7_assert_fpv.gen_data_check.DepthCheck_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass8.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass8.i_pass8_assert_fpv.gen_data_check.DataCheck_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass8.i_pass8_assert_fpv.gen_data_check.DepthCheck_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass15.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass16.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 195,
+    "cex": 12,
+    "proven": 183
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The '& ~under_rst' gating was removed from rvalid_o in the pass-through branch, so the FIFO can assert rvalid_o during the under-reset cycle.) AND one assertion defect (The '~under_rst' reset guard was deleted, leaving the assertion demanding that rvalid_o is permanently high. REDESIGNED (the withdrawn attempt is not shipped).) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "shared_failure",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case07",
+      "file": "prim_fifo_sync.sv",
+      "category": "missing_reset_gating",
+      "notes": "The '& ~under_rst' gating was removed from rvalid_o in the pass-through branch, so the FIFO can assert rvalid_o during the under-reset cycle.",
+      "lines_changed": [
+        "prim_fifo_sync.sv:198"
+      ],
+      "driven_signals": [
+        "rvalid_o"
+      ],
+      "fails_alone": [
+        "DataCheck_A",
+        "DepthCheck_A",
+        "OnlyRvalidWhenNotUnderRst_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case06",
+      "file": "prim_fifo_sync.sv",
+      "category": "sva_missing_guard_term",
+      "notes": "The '~under_rst' reset guard was deleted, leaving the assertion demanding that rvalid_o is permanently high. REDESIGNED (the withdrawn attempt is not shipped).",
+      "lines_changed": [
+        "prim_fifo_sync.sv:212"
+      ],
+      "mutated_assertions": [
+        "OnlyRvalidWhenNotUnderRst_A"
+      ],
+      "fails_alone": [
+        "OnlyRvalidWhenNotUnderRst_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "OnlyRvalidWhenNotUnderRst_A": [
+        "rvalid_o"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [
+      "OnlyRvalidWhenNotUnderRst_A"
+    ],
+    "failing_rtl_defect_alone": [
+      "DataCheck_A",
+      "DepthCheck_A",
+      "OnlyRvalidWhenNotUnderRst_A"
+    ],
+    "failing_sva_defect_alone": [
+      "OnlyRvalidWhenNotUnderRst_A"
+    ],
+    "failing_both": [
+      "DataCheck_A",
+      "DepthCheck_A",
+      "OnlyRvalidWhenNotUnderRst_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case211_half_rtl_fixed.log",
+    "failing": [
+      "OnlyRvalidWhenNotUnderRst_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case211_half_sva_fixed.log",
+    "failing": [
+      "DataCheck_A",
+      "DepthCheck_A",
+      "OnlyRvalidWhenNotUnderRst_A"
+    ]
+  }
+}

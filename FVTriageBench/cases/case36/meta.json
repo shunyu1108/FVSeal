@@ -1,0 +1,35 @@
+{
+  "case_id": "case36",
+  "dut": "csrng_cmd_stage",
+  "bug_file": "csrng_cmd_stage.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_contradicts_spec_genbits_handshake",
+  "target_assertion": "GenbitsHandshakePerSpec_A",
+  "lines_changed": [
+    "csrng_cmd_stage.sv:548"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": true,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case36_buggy.log",
+  "jasper_log_fixed": "logs/case36_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "buggy_assert_totals": {
+    "total": 21,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The wrong assertion drops the valid qualifier and claims a genbits word is consumed whenever the requester is ready. An RTL-only reader would accept it because in every trace where the FIFO actually holds data the valid term is redundant, so the '&& genbits_vld_o' looks like belt-and-braces rather than the load-bearing half of the handshake. REDESIGNED TWICE (the two withdrawn attempts are not shipped).",
+  "spec_evidence": {
+    "doc": "hw/ip/csrng/doc/theory_of_operation.md:315-316",
+    "quote": "Likewise a requester must only consider data on the `genbits_bus` signal to be valid when the `genbits_valid` signal is asserted, and should assert `genbits_ready` whenever it is ready to accept the data on `genbits_bus`. The `genbits_bus` data is considered successfully transmitted whenever `genbits_valid` and `genbits_ready` are asserted in the same clock cycle."
+  },
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

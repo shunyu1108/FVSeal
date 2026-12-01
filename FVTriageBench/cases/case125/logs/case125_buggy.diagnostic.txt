@@ -1,0 +1,3 @@
+[ERROR (VERI-1137)] usbdev_linkstate.sv(227): syntax error near 'inside'
+[ERROR (VERI-2344)] usbdev_linkstate.sv(227): SystemVerilog 2009 keyword 'inside' used in incorrect context
+[ERROR (VERI-1116)] usbdev_linkstate.sv(227): 'LinkPowered' is already declared

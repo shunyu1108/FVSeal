@@ -1,0 +1,36 @@
+{
+  "id": "c910_bh3",
+  "core": "c910",
+  "design": "XuanTie C910 (OpenC910)",
+  "number": 3,
+  "top": "ct_top",
+  "file": "gen_rtl/iu/rtl/ct_iu_mult.v",
+  "unit": "multiplier, result selection",
+  "instructions": "MULW (also the vendor instructions MULAW, MULSW, MULAH, MULSH)",
+  "title": "Upper 32 bits of the MULW result copy product bit 30 instead of bit 31",
+  "description": "The upper 32 bits of the MULW result are 32 copies of bit 30 of the 32-bit product instead of bit 31; bits [31:0] are right. The XuanTie vendor multiply-accumulate instructions MULAW, MULSW, MULAH and MULSH use the same result selection.",
+  "trigger": "MULW whose 32-bit product has bits 31 and 30 different; for MULAW, MULSW, MULAH and MULSH, when bits 31 and 30 of the 32-bit multiply-accumulate result differ.",
+  "example": "MULW 0x40000000, 2: the result is 0x0000000080000000, must be 0xffffffff80000000.",
+  "buggy_lines": [
+    656
+  ],
+  "buggy_code": [
+    "    2'b10  : mult_rbus_ex4_data[63:0] = {{32{mult_ex4_result[30]}},"
+  ],
+  "fixed_lines": [
+    656
+  ],
+  "fixed_code": [
+    "    2'b10  : mult_rbus_ex4_data[63:0] = {{32{mult_ex4_result[31]}},"
+  ],
+  "fix_removes_lines": [],
+  "files": [
+    {
+      "path": "gen_rtl/iu/rtl/ct_iu_mult.v",
+      "sha256_baseline": "4c7dd62c5cb049c1bf0caa02287d8ae6dc5fafdaa48879c420212f67b87931a2",
+      "sha256_buggy": "5d8301aab6a470989a0a3b5c59dbff602cb8f37333712fb1aeec351ff1067a84",
+      "role": "bug"
+    }
+  ],
+  "inert_changes": {}
+}

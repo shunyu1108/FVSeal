@@ -1,0 +1,1 @@
+[ERROR (VERI-1165)] cc_fifo.sv(141): part-select direction is opposite from prefix index direction

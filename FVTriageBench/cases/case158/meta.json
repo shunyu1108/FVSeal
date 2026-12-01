@@ -1,0 +1,36 @@
+{
+  "case_id": "case158",
+  "dut": "cc_fifo",
+  "bug_file": "cc_fifo_properties.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "system_call_arity",
+  "failure_mode": "elaboration_error",
+  "error_code": "VERI-1140",
+  "error_summary": "system call 'stable' expects one argument",
+  "target_assertion": null,
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": null,
+  "shallow": false,
+  "cex_trace_length_jasper": null,
+  "buggy_assert_totals": {
+    "total": 0,
+    "cex": 0
+  },
+  "buggy_collateral_failures": [],
+  "buggy_status_dump": false,
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "fixed_assert_totals": {
+    "total": 9,
+    "proven": 9
+  },
+  "jasper_log_buggy": "logs/case158_buggy.log",
+  "jasper_log_fixed": "logs/case158_fixed.log",
+  "notes": "$stable is called with no argument.",
+  "source_repo": "pulp-platform/common_cells",
+  "source_commit": "db42769334b4589b4b3fc671b34513bdb98be565"
+}

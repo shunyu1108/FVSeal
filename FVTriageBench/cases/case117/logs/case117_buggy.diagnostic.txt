@@ -1,0 +1,1 @@
+[ERROR (VERI-1128)] prim_mubi4_sync.sv(172): 'fv_no_such_signal' is not declared

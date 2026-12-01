@@ -1,0 +1,20 @@
+--- a/prim_alert_sender.sv
++++ b/prim_alert_sender.sv
+@@ -345,7 +345,7 @@
+ 
+   `ifndef FPV_ALERT_NO_SIGINT_ERR
+     // check propagation of sigint issues to output within one cycle
+-    `ASSERT(SigIntPing_A, PingSigInt_S |->
++    `ASSERT(SigIntPing_A, PingSigInt_S |=>
+         alert_tx_o.alert_p == alert_tx_o.alert_n)
+     `ASSERT(SigIntAck_A,  AckSigInt_S |=>
+         alert_tx_o.alert_p == alert_tx_o.alert_n)
+@@ -360,7 +360,7 @@
+     // handshakes can take indefinite time if blocked due to sigint on outgoing
+     // lines (which is not visible here). thus, we only check whether the handshake
+     // is correctly initiated and defer the full handshake checking to the testbench.
+-    `ASSERT(PingHs_A, ##1 $changed(alert_rx_i.ping_p) && state_q == Idle |->
++    `ASSERT(PingHs_A, ##1 $changed(alert_rx_i.ping_p) && state_q == Idle |=>
+         $rose(alert_tx_o.alert_p), clk_i, !rst_ni || (alert_tx_o.alert_p == alert_tx_o.alert_n))
+   end
+ 

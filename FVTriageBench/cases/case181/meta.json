@@ -1,0 +1,132 @@
+{
+  "case_id": "case181",
+  "dut": "prim_arbiter_fixed",
+  "bug_file": "prim_arbiter_fixed.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:inverted_ready_gating+sva_temporal_operator",
+  "target_assertion": [
+    "GntImpliesReady_A",
+    "IndexIsCorrect_A",
+    "ReadyAndValidImplyGrant_A",
+    "ReqAndReadyImplyGrant_A"
+  ],
+  "lines_changed": [
+    "prim_arbiter_fixed.sv:132",
+    "prim_arbiter_fixed.sv:151"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case181_buggy.log",
+  "jasper_log_fixed": "logs/case181_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "target_cex_instances": [
+    "<embedded>::prim_arbiter_fixed_tb.i_prim_arbiter_fixed.GntImpliesReady_A",
+    "<embedded>::prim_arbiter_fixed_tb.i_prim_arbiter_fixed.ReqAndReadyImplyGrant_A",
+    "<embedded>::prim_arbiter_fixed_tb.i_prim_arbiter_fixed.ReadyAndValidImplyGrant_A",
+    "<embedded>::prim_arbiter_fixed_tb.i_prim_arbiter_fixed.IndexIsCorrect_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 10,
+    "cex": 4,
+    "proven": 6
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (Grant is gated on ~ready_i instead of ready_i, so the arbiter grants exactly when the sink is not ready.) AND one assertion defect (|-> changed to |=>, so the assertion demands ready_i one cycle after the grant instead of in the same cycle. ready_i is a free input, so the delayed obligation is unsatisfiable.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "shared_failure",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case08",
+      "file": "prim_arbiter_fixed.sv",
+      "category": "inverted_ready_gating",
+      "notes": "Grant is gated on ~ready_i instead of ready_i, so the arbiter grants exactly when the sink is not ready.",
+      "lines_changed": [
+        "prim_arbiter_fixed.sv:132"
+      ],
+      "driven_signals": [
+        "gnt_tree"
+      ],
+      "fails_alone": [
+        "GntImpliesReady_A",
+        "IndexIsCorrect_A",
+        "ReadyAndValidImplyGrant_A",
+        "ReqAndReadyImplyGrant_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case04",
+      "file": "prim_arbiter_fixed.sv",
+      "category": "sva_temporal_operator",
+      "notes": "|-> changed to |=>, so the assertion demands ready_i one cycle after the grant instead of in the same cycle. ready_i is a free input, so the delayed obligation is unsatisfiable.",
+      "lines_changed": [
+        "prim_arbiter_fixed.sv:151"
+      ],
+      "mutated_assertions": [
+        "GntImpliesReady_A"
+      ],
+      "fails_alone": [
+        "GntImpliesReady_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "GntImpliesReady_A": [
+        "gnt_tree"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [
+      "GntImpliesReady_A"
+    ],
+    "failing_rtl_defect_alone": [
+      "GntImpliesReady_A",
+      "IndexIsCorrect_A",
+      "ReadyAndValidImplyGrant_A",
+      "ReqAndReadyImplyGrant_A"
+    ],
+    "failing_sva_defect_alone": [
+      "GntImpliesReady_A"
+    ],
+    "failing_both": [
+      "GntImpliesReady_A",
+      "IndexIsCorrect_A",
+      "ReadyAndValidImplyGrant_A",
+      "ReqAndReadyImplyGrant_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case181_half_rtl_fixed.log",
+    "failing": [
+      "GntImpliesReady_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case181_half_sva_fixed.log",
+    "failing": [
+      "GntImpliesReady_A",
+      "IndexIsCorrect_A",
+      "ReadyAndValidImplyGrant_A",
+      "ReqAndReadyImplyGrant_A"
+    ]
+  }
+}

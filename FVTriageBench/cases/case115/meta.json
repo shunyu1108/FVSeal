@@ -1,0 +1,37 @@
+{
+  "case_id": "case115",
+  "dut": "prim_onehot_check",
+  "bug_file": "prim_onehot_check.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "missing_semi",
+  "failure_mode": "elaboration_error",
+  "error_code": "VERI-1137",
+  "error_summary": "syntax error near 'assign'",
+  "target_assertion": null,
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": null,
+  "shallow": false,
+  "cex_trace_length_jasper": null,
+  "buggy_assert_totals": {
+    "total": 0,
+    "cex": 0
+  },
+  "buggy_collateral_failures": [],
+  "buggy_status_dump": false,
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "fixed_assert_totals": {
+    "total": 3,
+    "proven": 3
+  },
+  "jasper_log_buggy": "logs/case115_buggy.log",
+  "jasper_log_fixed": "logs/case115_fixed.log",
+  "notes": "A continuous assignment is missing its terminating semicolon.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

@@ -1,0 +1,11 @@
+--- a/cc_counter_properties.sv
++++ b/cc_counter_properties.sv
+@@ -68,7 +68,7 @@
+     // does loading work, considering that clearing has priority
+     p_load: assert property (@(posedge clk_i)
+         disable iff (!rst_ni)
+-        (load_i) |=> q_o == $past(d_i));
++        (load_i && !clear_i) |=> q_o == $past(d_i));
+ 
+     // do we set overflow flags correctly
+     // if we count up and overflow do we set it?

@@ -1,0 +1,2 @@
+[ERROR (VERI-1138)] rom_ctrl_fsm.sv(358): unexpected EOF
+[ERROR (VERI-9023)] rom_ctrl_fsm.sv(358): previous error is within an unterminated design unit

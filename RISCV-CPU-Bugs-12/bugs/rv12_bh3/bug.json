@@ -1,0 +1,44 @@
+{
+  "id": "rv12_bh3",
+  "core": "rv12",
+  "design": "RV12",
+  "number": 3,
+  "top": "riscv_top_ahb3lite",
+  "file": "rtl/verilog/core/ex/riscv_lsu.sv",
+  "unit": "load/store unit (execute stage)",
+  "instructions": "SB",
+  "title": "SB places the byte with address bit 0 ignored",
+  "description": "The store data of SB (in the XLEN = 32 generate branch of riscv_lsu.sv) is shifted by 8 * {adr[1], 1'b0} instead of 8 * adr[1:0].",
+  "trigger": "SB to an odd address (bit 0 of rs1 + imm is 1) with rs2[7:0] not zero. On the write-data bus the byte sits one lane too low (in the lane of the even address below) and the lane of the addressed byte carries 0x00. Address, size and byte enables are unchanged, so the addressed byte is written with 0x00 instead of rs2[7:0]; the byte at the even address below is not written.",
+  "example": "SB with rs2[7:0] = 0xab to an address with adr[1:0] = 01: the write data is 0x000000ab, must be 0x0000ab00; the addressed byte is written with 0x00, must be 0xab. With adr[1:0] = 11 the write data is 0x00ab0000, must be 0xab000000.",
+  "buggy_lines": [
+    288
+  ],
+  "buggy_code": [
+    "        SB     : d = opB_i[ 7:0] << (8* {adr[1],1'b0});"
+  ],
+  "fixed_lines": [
+    288
+  ],
+  "fixed_code": [
+    "        SB     : d = opB_i[ 7:0] << (8* adr[1:0]);"
+  ],
+  "fix_removes_lines": [],
+  "files": [
+    {
+      "path": "rtl/verilog/core/ex/riscv_alu.sv",
+      "sha256_baseline": "ec1ef5c9143a8c535f34ee923d04b8d8d3a5aa1cdd4e7096fc0ad2f62ca2812b",
+      "sha256_buggy": "9d960da2c153f31a57a6d6b6e0a436f2f48041cae92841a375ac5bbe0d8bfec8",
+      "role": "inert"
+    },
+    {
+      "path": "rtl/verilog/core/ex/riscv_lsu.sv",
+      "sha256_baseline": "d93b51c8f20818ffab5160770fb3bf9a211171dc45a4d4348ec6f39f4684b0c4",
+      "sha256_buggy": "1898984fc0a850c07dc5db43c0f391cea2f0a3b0e20645eef2056049fe7527fe",
+      "role": "bug"
+    }
+  ],
+  "inert_changes": {
+    "rtl/verilog/core/ex/riscv_alu.sv": "the two lines that rv12_bh1 adds (`logic [XLEN-1:0] slt_diff;` and `assign slt_diff = opA_i - opB_i;`), a wire nothing reads"
+  }
+}

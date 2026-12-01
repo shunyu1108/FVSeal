@@ -1,0 +1,119 @@
+{
+  "case_id": "case222",
+  "dut": "prim_onehot_check",
+  "bug_file": "prim_onehot_check.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:address_error_term_miscomputed_and_disconnected+comparison_negated",
+  "target_assertion": [
+    "AddrCheck_A",
+    "EnableCheck_A"
+  ],
+  "lines_changed": [
+    "prim_onehot_check.sv:108",
+    "prim_onehot_check.sv:119",
+    "prim_onehot_check.sv:132"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case222_buggy.log",
+  "jasper_log_fixed": "logs/case222_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "target_cex_instances": [
+    "<embedded>::prim_onehot_check.gen_enable_check.gen_strict.EnableCheck_A",
+    "<embedded>::prim_onehot_check.gen_addr_check_strict.AddrCheck_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 3,
+    "cex": 2,
+    "proven": 1
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (MULTI-POINT. The address error term is broken twice over, both times by reading addr_err as an AGREEMENT signal rather than a MISMATCH signal: it is computed with `&` instead of `^`, and it is then dropped from the err_o reduction. Repairing either alone leaves AddrCheck_A failing -- restore err_o and the term itself is still wrong; restore the term and it never reaches err_o. This module is purely combinational, so the counterexample is necessarily one cycle deep -- the difficulty here is entirely in having to find both.) AND one assertion defect (The enable check is inverted: the property demands an error precisely when the one-hot vector and the enable AGREE, which is the normal case. MISDIRECTING.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "cone_overlap",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case180",
+      "file": "prim_onehot_check.sv",
+      "category": "address_error_term_miscomputed_and_disconnected",
+      "notes": "MULTI-POINT. The address error term is broken twice over, both times by reading addr_err as an AGREEMENT signal rather than a MISMATCH signal: it is computed with `&` instead of `^`, and it is then dropped from the err_o reduction. Repairing either alone leaves AddrCheck_A failing -- restore err_o and the term itself is still wrong; restore the term and it never reaches err_o. This module is purely combinational, so the counterexample is necessarily one cycle deep -- the difficulty here is entirely in having to find both.",
+      "lines_changed": [
+        "prim_onehot_check.sv:108",
+        "prim_onehot_check.sv:132"
+      ],
+      "driven_signals": [
+        "addr_err",
+        "err_o"
+      ],
+      "fails_alone": [
+        "AddrCheck_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case176",
+      "file": "prim_onehot_check.sv",
+      "category": "comparison_negated",
+      "notes": "The enable check is inverted: the property demands an error precisely when the one-hot vector and the enable AGREE, which is the normal case. MISDIRECTING.",
+      "lines_changed": [
+        "prim_onehot_check.sv:119"
+      ],
+      "mutated_assertions": [
+        "EnableCheck_A"
+      ],
+      "fails_alone": [
+        "EnableCheck_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "EnableCheck_A": [
+        "addr_err",
+        "err_o"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "AddrCheck_A"
+    ],
+    "failing_sva_defect_alone": [
+      "EnableCheck_A"
+    ],
+    "failing_both": [
+      "AddrCheck_A",
+      "EnableCheck_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case222_half_rtl_fixed.log",
+    "failing": [
+      "EnableCheck_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case222_half_sva_fixed.log",
+    "failing": [
+      "AddrCheck_A"
+    ]
+  }
+}

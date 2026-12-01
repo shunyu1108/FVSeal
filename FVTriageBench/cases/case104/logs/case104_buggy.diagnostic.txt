@@ -1,0 +1,1 @@
+[ERROR (VERI-1139)] aes_sel_buf_chk.sv(31): synthesis of 'real' values is not supported

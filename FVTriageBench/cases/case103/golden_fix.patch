@@ -1,0 +1,11 @@
+--- a/aes_sel_buf_chk.sv
++++ b/aes_sel_buf_chk.sv
+@@ -43,7 +43,7 @@
+       .out_o ( sel_o )
+     );
+   end else begin : gen_buf
+-    prim_buff #(
++    prim_buf  #(
+       .Width ( Width )
+     ) u_prim_buf_sel_i (
+       .in_i  ( sel_i ),

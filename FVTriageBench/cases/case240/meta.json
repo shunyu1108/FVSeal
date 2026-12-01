@@ -1,0 +1,113 @@
+{
+  "case_id": "case240",
+  "dut": "lc_ctrl_fsm",
+  "bug_file": "lc_ctrl_fsm.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:clk_bypass_allowed_in_prod+sva_stickiness_inverted",
+  "target_assertion": [
+    "NoClkBypInProdStates_A",
+    "NvmRmaStaysOnOnceAsserted_A"
+  ],
+  "lines_changed": [
+    "lc_ctrl_fsm.sv:355",
+    "lc_ctrl_fsm.sv:356",
+    "lc_ctrl_fsm.sv:864"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 4,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case240_buggy.log",
+  "jasper_log_fixed": "logs/case240_fixed.log",
+  "cex_trace_length_jasper": 8,
+  "target_cex_instances": [
+    "<embedded>::lc_ctrl_fsm.NvmRmaStaysOnOnceAsserted_A",
+    "<embedded>::lc_ctrl_fsm.NoClkBypInProdStates_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 18,
+    "cex": 2,
+    "proven": 16
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (LcStDev is added to the set of life-cycle states that may steer the clock mux to the external clock, so a production-class state can request the clock bypass. The property exists precisely to keep the external clock out of Prod, ProdEnd and Dev.) AND one assertion defect (The consequent is negated, so the assertion demands the RMA request DROP on the next cycle instead of holding. RELOCATED from aes_ghash, where inverting Onehot0Check_A was masked because its antecedent !$onehot0(oh_i) is UNREACHABLE - the selector there is driven by a one-hot register.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "different",
+  "coi_kind": "independent",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case74",
+      "file": "lc_ctrl_fsm.sv",
+      "category": "clk_bypass_allowed_in_prod",
+      "notes": "LcStDev is added to the set of life-cycle states that may steer the clock mux to the external clock, so a production-class state can request the clock bypass. The property exists precisely to keep the external clock out of Prod, ProdEnd and Dev.",
+      "lines_changed": [
+        "lc_ctrl_fsm.sv:355",
+        "lc_ctrl_fsm.sv:356"
+      ],
+      "driven_signals": [],
+      "fails_alone": [
+        "NoClkBypInProdStates_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case81",
+      "file": "lc_ctrl_fsm.sv",
+      "category": "sva_stickiness_inverted",
+      "notes": "The consequent is negated, so the assertion demands the RMA request DROP on the next cycle instead of holding. RELOCATED from aes_ghash, where inverting Onehot0Check_A was masked because its antecedent !$onehot0(oh_i) is UNREACHABLE - the selector there is driven by a one-hot register.",
+      "lines_changed": [
+        "lc_ctrl_fsm.sv:864"
+      ],
+      "mutated_assertions": [
+        "NvmRmaStaysOnOnceAsserted_A"
+      ],
+      "fails_alone": [
+        "NvmRmaStaysOnOnceAsserted_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "different",
+    "rtl_defect_in_cone_of": {},
+    "rtl_defect_outside_cone_of": [
+      "NvmRmaStaysOnOnceAsserted_A"
+    ],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "NoClkBypInProdStates_A"
+    ],
+    "failing_sva_defect_alone": [
+      "NvmRmaStaysOnOnceAsserted_A"
+    ],
+    "failing_both": [
+      "NoClkBypInProdStates_A",
+      "NvmRmaStaysOnOnceAsserted_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case240_half_rtl_fixed.log",
+    "failing": [
+      "NvmRmaStaysOnOnceAsserted_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case240_half_sva_fixed.log",
+    "failing": [
+      "NoClkBypInProdStates_A"
+    ]
+  }
+}

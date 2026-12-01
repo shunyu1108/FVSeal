@@ -1,0 +1,20 @@
+--- a/sysrst_ctrl_detect.sv
++++ b/sysrst_ctrl_detect.sv
+@@ -208,7 +208,7 @@
+           state_d = IdleSt;
+         // Otherwise keep the event detected output signal high.
+         end else begin
+-          event_detected_o = 1'b0;
++          event_detected_o = 1'b1;
+         end
+       end
+       ////////////////////////////////////////////
+@@ -254,7 +254,7 @@
+       state_q == DebounceSt)
+ 
+   `ASSERT(EnterDetectSt_A,
+-      state_q == DebounceSt && cnt_q >= cfg_debounce_timer_i - 1 && trigger_active && cfg_enable_i
++      state_q == DebounceSt && cnt_q >= cfg_debounce_timer_i && trigger_active && cfg_enable_i
+       |=>
+       state_q == DetectSt)
+ 

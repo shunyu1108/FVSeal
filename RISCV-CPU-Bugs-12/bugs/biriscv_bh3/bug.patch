@@ -1,0 +1,13 @@
+--- a/core/biriscv_divider.v
++++ b/core/biriscv_divider.v
+@@ -113,9 +113,7 @@
+     if (last_a_q    == opcode_ra_operand_i && 
+         last_b_q    == opcode_rb_operand_i &&
+         last_div_q  == inst_div_w &&
+-        last_divu_q == inst_divu_w &&
+-        last_rem_q  == inst_rem_w &&
+-        last_remu_q == inst_remu_w)
++        last_divu_q == inst_divu_w)
+     begin
+         div_busy_q     <= 1'b1;
+     end

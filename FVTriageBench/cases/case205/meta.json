@@ -1,0 +1,118 @@
+{
+  "case_id": "case205",
+  "dut": "keymgr_ctrl",
+  "bug_file": "keymgr_ctrl.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:unsafe_default_stage_selection+sva_wrong_qualifier_signal",
+  "target_assertion": [
+    "StageDisableSel_A"
+  ],
+  "lines_changed": [
+    "keymgr_ctrl.sv:469",
+    "keymgr_ctrl.sv:867"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case205_buggy.log",
+  "jasper_log_fixed": "logs/case205_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::keymgr_ctrl.StageDisableSel_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 1,
+    "proven": 20
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The default value of stage_sel_o is Creator instead of Disable, so any path that does not explicitly drive it leaks a live key stage rather than the safe one. DataEnDis_A and DataEn_A cannot hold standalone and are excluded from the environment (see excluded_assertions); acceptance is that every remaining assertion proves.) AND one assertion defect (The !en_i qualifier is replaced with the WRONG signal, !op_start_i, so the assertion checks a different situation entirely - it demands Disable whenever no operation is starting, which is not what the module guarantees.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "shared_failure",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case65",
+      "file": "keymgr_ctrl.sv",
+      "category": "unsafe_default_stage_selection",
+      "notes": "The default value of stage_sel_o is Creator instead of Disable, so any path that does not explicitly drive it leaks a live key stage rather than the safe one. DataEnDis_A and DataEn_A cannot hold standalone and are excluded from the environment (see excluded_assertions); acceptance is that every remaining assertion proves.",
+      "lines_changed": [
+        "keymgr_ctrl.sv:469"
+      ],
+      "driven_signals": [
+        "stage_sel_o"
+      ],
+      "fails_alone": [
+        "StageDisableSel_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case66",
+      "file": "keymgr_ctrl.sv",
+      "category": "sva_wrong_qualifier_signal",
+      "notes": "The !en_i qualifier is replaced with the WRONG signal, !op_start_i, so the assertion checks a different situation entirely - it demands Disable whenever no operation is starting, which is not what the module guarantees.",
+      "lines_changed": [
+        "keymgr_ctrl.sv:867"
+      ],
+      "mutated_assertions": [
+        "StageDisableSel_A"
+      ],
+      "fails_alone": [
+        "StageDisableSel_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "StageDisableSel_A": [
+        "stage_sel_o"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [
+      "StageDisableSel_A"
+    ],
+    "failing_rtl_defect_alone": [
+      "StageDisableSel_A"
+    ],
+    "failing_sva_defect_alone": [
+      "StageDisableSel_A"
+    ],
+    "failing_both": [
+      "StageDisableSel_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case205_half_rtl_fixed.log",
+    "failing": [
+      "StageDisableSel_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case205_half_sva_fixed.log",
+    "failing": [
+      "StageDisableSel_A"
+    ]
+  },
+  "excluded_assertions": [
+    "DataEnDis_A",
+    "DataEn_A"
+  ]
+}

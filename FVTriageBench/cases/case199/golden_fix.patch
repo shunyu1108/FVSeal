@@ -1,0 +1,20 @@
+--- a/prim_alert_receiver.sv
++++ b/prim_alert_receiver.sv
+@@ -151,7 +151,7 @@
+   assign alert_rx_o.ack_n = ack_nq;
+ 
+   assign alert_rx_o.ping_p = ping_tog_pq;
+-  assign alert_rx_o.ping_n = ping_tog_pq;
++  assign alert_rx_o.ping_n = ping_tog_nq;
+ 
+   // this FSM receives the four phase handshakes from the alert receiver
+   // note that the latency of the alert_p/n input diff pair is at least one
+@@ -299,7 +299,7 @@
+   // ping response implies it has been requested
+   `ASSERT(PingResponse0_A, ping_ok_o |-> ping_pending_q)
+   // correctly latch ping request
+-  `ASSERT(PingPending_A, ##1 $rose(ping_req_i) && ping_pending_q |=> ping_pending_q)
++  `ASSERT(PingPending_A, ##1 $rose(ping_req_i) |=> ping_pending_q)
+ 
+   if (AsyncOn) begin : gen_async_assert
+     // signal integrity check propagation

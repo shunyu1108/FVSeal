@@ -1,0 +1,2 @@
+assert|<embedded>::cc_plru_tree.output_onehot|proven|0|PRE
+cover|<embedded>::cc_plru_tree.output_onehot:precondition1|covered|2|N

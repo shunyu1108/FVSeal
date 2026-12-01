@@ -1,0 +1,36 @@
+{
+  "id": "c910_bh2",
+  "core": "c910",
+  "design": "XuanTie C910 (OpenC910)",
+  "number": 2,
+  "top": "ct_top",
+  "file": "gen_rtl/lsu/rtl/ct_lsu_st_ag.v",
+  "unit": "load/store unit, store address generation",
+  "instructions": "SB, SH, SW, SD (also FSH, FSW, FSD)",
+  "title": "Upper 32 bits of the store offset copy bit 10 instead of bit 11",
+  "description": "Bits [63:32] of the sign-extended 12-bit store offset are copies of offset bit 10 instead of bit 11; bits [31:12] are right. The floating-point stores use the same address path.",
+  "trigger": "a store with an immediate offset whose 12-bit offset has bits 11 and 10 different (1024..2047 or -2048..-1025): the offset, and with it the virtual address, is off by 2^32 -- the store goes to (or faults at) the address 2^32 below (offsets 1024..2047) or 2^32 above (offsets -2048..-1025) the right one; address bits [31:0] are right. A misaligned store that is split at a 16-byte boundary computes its second part from a correctly extended offset, so only its first part moves.",
+  "example": "offset = 0x400 (1024): the offset is extended to 0xffffffff00000400, must be 0x400.",
+  "buggy_lines": [
+    740
+  ],
+  "buggy_code": [
+    "    st_ag_offset[63:32]  <=  {32{idu_lsu_rf_pipe4_offset[10]}};"
+  ],
+  "fixed_lines": [
+    740
+  ],
+  "fixed_code": [
+    "    st_ag_offset[63:32]  <=  {32{idu_lsu_rf_pipe4_offset[11]}};"
+  ],
+  "fix_removes_lines": [],
+  "files": [
+    {
+      "path": "gen_rtl/lsu/rtl/ct_lsu_st_ag.v",
+      "sha256_baseline": "271579714f485f9192e0431084b31c5b9819cbe0fd7c270cb9712866285e3661",
+      "sha256_buggy": "97f778ac6c955544b426a5c26d96b0e6dca0252fcd0df52905fd5f702c43de8c",
+      "role": "bug"
+    }
+  ],
+  "inert_changes": {}
+}

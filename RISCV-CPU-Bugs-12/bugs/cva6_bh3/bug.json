@@ -1,0 +1,36 @@
+{
+  "id": "cva6_bh3",
+  "core": "cva6",
+  "design": "CVA6",
+  "number": 3,
+  "top": "cva6",
+  "file": "core/alu.sv",
+  "unit": "ALU, branch comparison",
+  "instructions": "BEQ, BNE",
+  "title": "Equality flag looks at the low 32 bits only",
+  "description": "The zero flag of the adder, which decides BEQ/BNE, is taken over adder_result[31:0] instead of the whole result.",
+  "trigger": "BEQ/BNE with rs1 and rs2 equal in bits [31:0] and different above.",
+  "example": "rs1 = 0x0000000100000000, rs2 = 0: BEQ is taken, must not be.",
+  "buggy_lines": [
+    119
+  ],
+  "buggy_code": [
+    "  assign adder_z_flag       = ~|adder_result[31:0];"
+  ],
+  "fixed_lines": [
+    119
+  ],
+  "fixed_code": [
+    "  assign adder_z_flag       = ~|adder_result;"
+  ],
+  "fix_removes_lines": [],
+  "files": [
+    {
+      "path": "core/alu.sv",
+      "sha256_baseline": "8a49f3202b0a051ec1e6740454ff1bfe37e7b7366305f22eccd6e2d386d7a257",
+      "sha256_buggy": "e203a165ef041f1bb8c7941c0e6a74f11cb2fb64d92fab1e53aa2ced210816a7",
+      "role": "bug"
+    }
+  ],
+  "inert_changes": {}
+}

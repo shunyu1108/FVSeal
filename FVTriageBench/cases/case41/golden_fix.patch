@@ -1,0 +1,11 @@
+--- a/prim_max_tree.sv
++++ b/prim_max_tree.sv
+@@ -83,7 +83,7 @@
+         // In case only one of the parents is valid, forward that one
+         // In case both parents are valid, forward the one with higher value
+         assign sel = (~vld_tree[C0] & vld_tree[C1]) |
+-                     (vld_tree[C0] & vld_tree[C1] & logic'(max_tree[C1] < max_tree[C0]));
++                     (vld_tree[C0] & vld_tree[C1] & logic'(max_tree[C1] > max_tree[C0]));
+         // Forwarding muxes
+         // Note: these ternaries have triggered a synthesis bug in Vivado versions older
+         // than 2020.2. If the problem resurfaces again, have a look at issue #1408.

@@ -1,0 +1,121 @@
+{
+  "case_id": "case219",
+  "dut": "prim_arbiter_tree",
+  "bug_file": "prim_arbiter_tree.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:valid_o_wrong_source+sva_past_depth_mismatch",
+  "target_assertion": [
+    "GntImpliesValid_A",
+    "ReqImpliesValid_A",
+    "RoundRobin_A"
+  ],
+  "lines_changed": [
+    "prim_arbiter_tree.sv:183",
+    "prim_arbiter_tree.sv:213"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 4,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case219_buggy.log",
+  "jasper_log_fixed": "logs/case219_fixed.log",
+  "cex_trace_length_jasper": 8,
+  "target_cex_instances": [
+    "<embedded>::prim_arbiter_tree_tb.i_prim_arbiter_tree.RoundRobin_A",
+    "<embedded>::prim_arbiter_tree_tb.i_prim_arbiter_tree.GntImpliesValid_A",
+    "<embedded>::prim_arbiter_tree_tb.i_prim_arbiter_tree.ReqImpliesValid_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 21,
+    "cex": 3,
+    "proven": 18
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (valid_o is driven from the masked request tree (prio_tree[0]) instead of the full request tree (req_tree[0]), so requests that are outside the current priority mask no longer raise valid_o. The brief asked to 'drop one AND term from valid_o'; valid_o is a pure OR reduction with no AND term, so the equivalent single-identifier swap was used.) AND one assertion defect (The consequent compares against $past(idx_o, 2) while the antecedent still reaches one cycle back, so the two halves refer to different grants. REDESIGNED (the withdrawn attempt is not shipped).) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "cone_overlap",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case11",
+      "file": "prim_arbiter_tree.sv",
+      "category": "valid_o_wrong_source",
+      "notes": "valid_o is driven from the masked request tree (prio_tree[0]) instead of the full request tree (req_tree[0]), so requests that are outside the current priority mask no longer raise valid_o. The brief asked to 'drop one AND term from valid_o'; valid_o is a pure OR reduction with no AND term, so the equivalent single-identifier swap was used.",
+      "lines_changed": [
+        "prim_arbiter_tree.sv:183"
+      ],
+      "driven_signals": [
+        "valid_o"
+      ],
+      "fails_alone": [
+        "GntImpliesValid_A",
+        "ReqImpliesValid_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case15",
+      "file": "prim_arbiter_tree.sv",
+      "category": "sva_past_depth_mismatch",
+      "notes": "The consequent compares against $past(idx_o, 2) while the antecedent still reaches one cycle back, so the two halves refer to different grants. REDESIGNED (the withdrawn attempt is not shipped).",
+      "lines_changed": [
+        "prim_arbiter_tree.sv:213"
+      ],
+      "mutated_assertions": [
+        "RoundRobin_A"
+      ],
+      "fails_alone": [
+        "RoundRobin_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "RoundRobin_A": [
+        "valid_o"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "GntImpliesValid_A",
+      "ReqImpliesValid_A"
+    ],
+    "failing_sva_defect_alone": [
+      "RoundRobin_A"
+    ],
+    "failing_both": [
+      "GntImpliesValid_A",
+      "ReqImpliesValid_A",
+      "RoundRobin_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case219_half_rtl_fixed.log",
+    "failing": [
+      "RoundRobin_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case219_half_sva_fixed.log",
+    "failing": [
+      "GntImpliesValid_A",
+      "ReqImpliesValid_A"
+    ]
+  }
+}

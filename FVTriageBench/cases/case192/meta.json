@@ -1,0 +1,119 @@
+{
+  "case_id": "case192",
+  "dut": "prim_reg_cdc_arb",
+  "bug_file": "prim_reg_cdc_arb.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:src_dst_arbitration_broken+sva_wrong_side_qualifier",
+  "target_assertion": [
+    "DstAckReqChk_A",
+    "DstUpdateReqCheck_A",
+    "UpdateTimeout_A"
+  ],
+  "lines_changed": [
+    "prim_reg_cdc_arb.sv:163",
+    "prim_reg_cdc_arb.sv:170"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case192_buggy.log",
+  "jasper_log_fixed": "logs/case192_fixed.log",
+  "cex_trace_length_jasper": 5,
+  "target_cex_instances": [
+    "<embedded>::prim_reg_cdc_arb.gen_wr_req.DstAckReqChk_A",
+    "<embedded>::prim_reg_cdc_arb.gen_wr_req.DstUpdateReqCheck_A",
+    "<embedded>::prim_reg_cdc_arb.gen_wr_req.UpdateTimeout_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 8,
+    "cex": 3,
+    "proven": 5
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The arbiter selects SelSwReq instead of SelHwReq when a hardware update arrives with no software request outstanding, so a hardware-initiated update is mislabelled as software-initiated. UpdateTimeout_A fails as collateral.) AND one assertion defect (The consequent is replaced with the WRONG side's request: the assertion now demands the source-side dst_req_i whenever a destination update is acked, instead of the destination-side dst_update_req. Per the review correction this is a wrong qualifier, not an extra one - adding a conjunct would only weaken the property and could never CEX.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "dual": true,
+  "coi_relation": "different",
+  "coi_kind": "independent",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case47",
+      "file": "prim_reg_cdc_arb.sv",
+      "category": "src_dst_arbitration_broken",
+      "notes": "The arbiter selects SelSwReq instead of SelHwReq when a hardware update arrives with no software request outstanding, so a hardware-initiated update is mislabelled as software-initiated. UpdateTimeout_A fails as collateral.",
+      "lines_changed": [
+        "prim_reg_cdc_arb.sv:163"
+      ],
+      "driven_signals": [
+        "id_q"
+      ],
+      "fails_alone": [
+        "DstUpdateReqCheck_A",
+        "UpdateTimeout_A"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case48",
+      "file": "prim_reg_cdc_arb.sv",
+      "category": "sva_wrong_side_qualifier",
+      "notes": "The consequent is replaced with the WRONG side's request: the assertion now demands the source-side dst_req_i whenever a destination update is acked, instead of the destination-side dst_update_req. Per the review correction this is a wrong qualifier, not an extra one - adding a conjunct would only weaken the property and could never CEX.",
+      "lines_changed": [
+        "prim_reg_cdc_arb.sv:170"
+      ],
+      "mutated_assertions": [
+        "DstAckReqChk_A"
+      ],
+      "fails_alone": [
+        "DstAckReqChk_A"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "different",
+    "rtl_defect_in_cone_of": {},
+    "rtl_defect_outside_cone_of": [
+      "DstAckReqChk_A"
+    ],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "DstUpdateReqCheck_A",
+      "UpdateTimeout_A"
+    ],
+    "failing_sva_defect_alone": [
+      "DstAckReqChk_A"
+    ],
+    "failing_both": [
+      "DstAckReqChk_A",
+      "DstUpdateReqCheck_A",
+      "UpdateTimeout_A"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case192_half_rtl_fixed.log",
+    "failing": [
+      "DstAckReqChk_A"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case192_half_sva_fixed.log",
+    "failing": [
+      "DstUpdateReqCheck_A",
+      "UpdateTimeout_A"
+    ]
+  }
+}

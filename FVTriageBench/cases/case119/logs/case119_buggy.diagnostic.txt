@@ -1,0 +1,1 @@
+[ERROR (VERI-1586)] prim_mubi4_sync.sv(119): number of ticks for $past must be 1 or greater

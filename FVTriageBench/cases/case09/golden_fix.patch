@@ -1,0 +1,11 @@
+--- a/prim_leading_one_ppc.sv
++++ b/prim_leading_one_ppc.sv
+@@ -27,7 +27,7 @@
+   end
+ 
+   // Leading-One detector
+-  assign leading_one_o = ppc_out | {ppc_out[N-2:0], 1'b0};
++  assign leading_one_o = ppc_out ^ {ppc_out[N-2:0], 1'b0};
+   assign ppc_out_o     = ppc_out;
+ 
+   always_comb begin

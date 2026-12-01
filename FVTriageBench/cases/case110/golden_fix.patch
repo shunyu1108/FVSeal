@@ -1,0 +1,13 @@
+--- a/prim_max_tree.sv
++++ b/prim_max_tree.sv
+@@ -100,10 +100,6 @@
+   assign max_idx_o   = idx_tree[0];
+   assign max_value_o = max_tree[0];
+ 
+-  logic [3:0] fv_probe_v;
+-  logic       fv_probe_b;
+-  assign fv_probe_v = '0;
+-  assign fv_probe_b = fv_probe_v[9];
+   ////////////////
+   // Assertions //
+   ////////////////

@@ -1,0 +1,37 @@
+{
+  "case_id": "case119",
+  "dut": "prim_mubi4_sync",
+  "bug_file": "prim_mubi4_sync.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_past_zero",
+  "failure_mode": "elaboration_error",
+  "error_code": "VERI-1586",
+  "error_summary": "number of ticks for $past must be 1 or greater",
+  "target_assertion": null,
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": null,
+  "shallow": false,
+  "cex_trace_length_jasper": null,
+  "buggy_assert_totals": {
+    "total": 0,
+    "cex": 0
+  },
+  "buggy_collateral_failures": [],
+  "buggy_status_dump": false,
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "fixed_assert_totals": {
+    "total": 1,
+    "proven": 1
+  },
+  "jasper_log_buggy": "logs/case119_buggy.log",
+  "jasper_log_fixed": "logs/case119_fixed.log",
+  "notes": "$past is asked for zero ticks, which has no meaning.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

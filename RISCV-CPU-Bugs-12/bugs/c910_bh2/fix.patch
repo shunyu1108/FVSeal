@@ -1,0 +1,11 @@
+--- a/gen_rtl/lsu/rtl/ct_lsu_st_ag.v
++++ b/gen_rtl/lsu/rtl/ct_lsu_st_ag.v
+@@ -737,7 +737,7 @@
+   if(st_ag_cross_page_str_imme_stall_arb)
+     st_ag_offset[63:32]  <=  32'h0;
+   else if (!st_ag_stall_vld &&  st_rf_inst_vld  &&  !st_rf_inst_str)
+-    st_ag_offset[63:32]  <=  {32{idu_lsu_rf_pipe4_offset[10]}};
++    st_ag_offset[63:32]  <=  {32{idu_lsu_rf_pipe4_offset[11]}};
+   else if (!st_ag_stall_vld &&  st_rf_inst_vld  &&  st_rf_inst_str  &&  st_rf_off_0_extend)
+     st_ag_offset[63:32]  <=  32'h0;
+   else if (!st_ag_stall_vld &&  st_rf_inst_vld)

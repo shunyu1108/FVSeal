@@ -1,0 +1,10 @@
+--- a/cc_fall_through_register.sv
++++ b/cc_fall_through_register.sv
+@@ -51,6 +51,6 @@
+     );
+ 
+     assign ready_o = ~fifo_full;
+-    assign valid_o = fifo_empty;
++    assign valid_o = ~fifo_empty;
+ 
+ endmodule

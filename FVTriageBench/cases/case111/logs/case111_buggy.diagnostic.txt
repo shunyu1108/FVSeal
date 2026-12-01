@@ -1,0 +1,1 @@
+[ERROR (VERI-1236)] prim_sum_tree.sv(116): illegal recursive instantiation of instance 'u_fv_self'

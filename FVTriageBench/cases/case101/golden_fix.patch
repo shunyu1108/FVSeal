@@ -1,0 +1,13 @@
+--- a/prim_sum_tree.sv
++++ b/prim_sum_tree.sv
+@@ -113,10 +113,6 @@
+   assign sum_valid_o = vld_tree[0];
+   assign sum_value_o = sum_tree[0];
+ 
+-  logic [3:0] fv_probe_v;
+-  logic       fv_probe_b;
+-  assign fv_probe_v = '0;
+-  assign fv_probe_b = fv_probe_v[9];
+   ////////////////
+   // Assertions //
+   ////////////////

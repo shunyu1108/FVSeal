@@ -1,0 +1,115 @@
+{
+  "case_id": "case227",
+  "dut": "cc_rr_arb_tree",
+  "bug_file": "cc_rr_arb_tree.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:grant_select_qualifier_dropped+implication_reversed",
+  "target_assertion": [
+    "gnt0",
+    "hot_one"
+  ],
+  "lines_changed": [
+    "cc_rr_arb_tree.sv:235",
+    "cc_rr_arb_tree.sv:279"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 1,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case227_buggy.log",
+  "jasper_log_fixed": "logs/case227_fixed.log",
+  "cex_trace_length_jasper": 2,
+  "target_cex_instances": [
+    "<embedded>::cc_rr_arb_tree.gen_arbiter.hot_one",
+    "<embedded>::cc_rr_arb_tree.gen_arbiter.gnt0"
+  ],
+  "buggy_assert_totals": {
+    "total": 7,
+    "cex": 2,
+    "proven": 5
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The even grant output drops its ~sel qualifier, so both children of a tree node can be granted in the same cycle. The arbiter is required to raise at most one grant.) AND one assertion defect (The implication is reversed from 'grant out implies grant in' to 'grant in implies grant out'. The upstream may hold gnt_i high with no request outstanding, in which case no grant is issued. MISDIRECTING.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "pulp-platform/common_cells",
+  "source_commit": "db42769334b4589b4b3fc671b34513bdb98be565",
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "cone_overlap",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case131",
+      "file": "cc_rr_arb_tree.sv",
+      "category": "grant_select_qualifier_dropped",
+      "notes": "The even grant output drops its ~sel qualifier, so both children of a tree node can be granted in the same cycle. The arbiter is required to raise at most one grant.",
+      "lines_changed": [
+        "cc_rr_arb_tree.sv:235"
+      ],
+      "driven_signals": [
+        "gnt_o"
+      ],
+      "fails_alone": [
+        "hot_one"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case135",
+      "file": "cc_rr_arb_tree.sv",
+      "category": "implication_reversed",
+      "notes": "The implication is reversed from 'grant out implies grant in' to 'grant in implies grant out'. The upstream may hold gnt_i high with no request outstanding, in which case no grant is issued. MISDIRECTING.",
+      "lines_changed": [
+        "cc_rr_arb_tree.sv:279"
+      ],
+      "mutated_assertions": [
+        "gnt0"
+      ],
+      "fails_alone": [
+        "gnt0"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "gnt0": [
+        "gnt_o"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "hot_one"
+    ],
+    "failing_sva_defect_alone": [
+      "gnt0"
+    ],
+    "failing_both": [
+      "gnt0",
+      "hot_one"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case227_half_rtl_fixed.log",
+    "failing": [
+      "gnt0"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case227_half_sva_fixed.log",
+    "failing": [
+      "hot_one"
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "case_id": "case226",
+  "dut": "cc_counter",
+  "bug_file": "cc_counter_properties.sv + cc_delta_counter.sv",
+  "ground_truth": "BOTH",
+  "category": "dual:load_off_by_one+wrong_constant",
+  "target_assertion": [
+    "p_clear",
+    "p_load"
+  ],
+  "lines_changed": [
+    "cc_counter_properties.sv:66",
+    "cc_delta_counter.sv:59"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case226_buggy.log",
+  "jasper_log_fixed": "logs/case226_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::cc_counter.i_counter_properties.p_clear",
+    "<embedded>::cc_counter.i_counter_properties.p_load"
+  ],
+  "buggy_assert_totals": {
+    "total": 7,
+    "cex": 2,
+    "proven": 5
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Dual-defect case: one RTL defect (The load path writes d_i + 1 rather than d_i, so every loaded value lands one above what was asked for.) AND one assertion defect (The property demands the counter reads all-ones after a synchronous clear, where the contract is all-zeroes. MISDIRECTING.) Both must be repaired for the environment to prove.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "pulp-platform/common_cells",
+  "source_commit": "db42769334b4589b4b3fc671b34513bdb98be565",
+  "dual": true,
+  "coi_relation": "same",
+  "coi_kind": "cone_overlap",
+  "defects": [
+    {
+      "side": "DUT_BUG",
+      "donor": "case138",
+      "file": "cc_delta_counter.sv",
+      "category": "load_off_by_one",
+      "notes": "The load path writes d_i + 1 rather than d_i, so every loaded value lands one above what was asked for.",
+      "lines_changed": [
+        "cc_delta_counter.sv:59"
+      ],
+      "driven_signals": [
+        "counter_d"
+      ],
+      "fails_alone": [
+        "p_load"
+      ]
+    },
+    {
+      "side": "SVA_BUG",
+      "donor": "case141",
+      "file": "cc_counter_properties.sv",
+      "category": "wrong_constant",
+      "notes": "The property demands the counter reads all-ones after a synchronous clear, where the contract is all-zeroes. MISDIRECTING.",
+      "lines_changed": [
+        "cc_counter_properties.sv:66"
+      ],
+      "mutated_assertions": [
+        "p_clear"
+      ],
+      "fails_alone": [
+        "p_clear"
+      ],
+      "vacuous_alone": []
+    }
+  ],
+  "coi_evidence": {
+    "method": "structural: JasperGold get_fanin -transitive <assertion> on the pristine design, matched by signal leaf name against the signals the RTL defect drives; behavioural: failing sets of the four proofs (both / neither / RTL-only / SVA-only)",
+    "structural_relation": "same",
+    "rtl_defect_in_cone_of": {
+      "p_clear": [
+        "counter_d"
+      ]
+    },
+    "rtl_defect_outside_cone_of": [],
+    "behavioural_shared_failing": [],
+    "failing_rtl_defect_alone": [
+      "p_load"
+    ],
+    "failing_sva_defect_alone": [
+      "p_clear"
+    ],
+    "failing_both": [
+      "p_clear",
+      "p_load"
+    ],
+    "failing_union_equals_both": true
+  },
+  "halffix_rtl_fixed": {
+    "dir": "half_rtl_fixed",
+    "log": "logs/case226_half_rtl_fixed.log",
+    "failing": [
+      "p_clear"
+    ],
+    "vacuous": []
+  },
+  "halffix_sva_fixed": {
+    "dir": "half_sva_fixed",
+    "log": "logs/case226_half_sva_fixed.log",
+    "failing": [
+      "p_load"
+    ]
+  }
+}

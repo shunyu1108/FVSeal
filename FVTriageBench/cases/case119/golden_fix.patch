@@ -1,0 +1,11 @@
+--- a/prim_mubi4_sync.sv
++++ b/prim_mubi4_sync.sv
+@@ -116,7 +116,7 @@
+       always_ff @(posedge clk_i) begin
+         mubi_in_sva_q <= mubi_i;
+       end
+-      `ASSERT(OutputIfUnstable_A, $past(1'b1, 0) && sig_unstable |-> mubi_o == {NumCopies{reset_value}})
++      `ASSERT(OutputIfUnstable_A, sig_unstable |-> mubi_o == {NumCopies{reset_value}})
+       `ASSERT(OutputDelay_A,
+               rst_ni |-> ##[3:4] sig_unstable || mubi_o == {NumCopies{$past(mubi_in_sva_q, 2)}})
+ `endif

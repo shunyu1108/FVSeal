@@ -1,0 +1,11 @@
+--- a/core/alu.sv
++++ b/core/alu.sv
+@@ -170,7 +170,7 @@
+   assign shift_op_a32         = shift_left ? operand_a_rev32 : fu_data_i.operand_a[31:0];
+ 
+   assign shift_op_a_64        = {shift_arithmetic & shift_op_a[CVA6Cfg.XLEN-1], shift_op_a};
+-  assign shift_op_a_32        = {shift_arithmetic & shift_op_a[31], shift_op_a32};
++  assign shift_op_a_32        = {shift_arithmetic & shift_op_a[CVA6Cfg.XLEN-1], shift_op_a32};
+ 
+   assign shift_right_result   = $unsigned($signed(shift_op_a_64) >>> shift_amt[5:0]);
+ 

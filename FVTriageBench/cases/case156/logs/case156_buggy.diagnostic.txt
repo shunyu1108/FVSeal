@@ -1,0 +1,1 @@
+[ERROR (VERI-1137)] cc_lfsr.sv(295): syntax error near '|->'

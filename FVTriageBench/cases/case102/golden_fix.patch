@@ -1,0 +1,11 @@
+--- a/prim_alert_sender.sv
++++ b/prim_alert_sender.sv
+@@ -164,7 +164,7 @@
+     .out_o(alert_req)
+   );
+ 
+-  assign alert_req_trigger = alert_req | alert_set_q | alert_req_trigger;
++  assign alert_req_trigger = alert_req | alert_set_q;
+   if (IsFatal) begin : gen_fatal
+     assign alert_set_d = alert_req_trigger;
+   end else begin : gen_recov

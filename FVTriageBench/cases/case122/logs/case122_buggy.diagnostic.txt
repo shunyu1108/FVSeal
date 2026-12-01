@@ -1,0 +1,2 @@
+[ERROR (VERI-1137)] prim_alert_sender.sv(315): syntax error near '##'
+[ERROR (VERI-1137)] prim_alert_sender.sv(316): syntax error near 'alert_p'
