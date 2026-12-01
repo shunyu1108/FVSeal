@@ -1,0 +1,3 @@
+# Keep the CPU bug package byte-exact on every platform (its MANIFEST.sha256
+# and tools/selfcheck.py hash the files), so Git never converts line endings.
+RISCV-CPU-Bugs-12/** -text
