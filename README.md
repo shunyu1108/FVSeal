@@ -1,7 +1,7 @@
-# FVSeal
+# fvtriagebench_250case
 
-Benchmarks released with the paper *FVSeal: A Specification- and Evidence-Driven Agentic Loop for Assertion
-Generation, Defect Triage, and Repair*.
+Two formal-verification debugging benchmarks: FVTriageBench with 250 cases, and 12 RTL bugs planted in RISC-V
+cores.
 
 | folder | contents |
 |---|---|

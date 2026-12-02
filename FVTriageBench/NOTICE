@@ -94,5 +94,5 @@ tool's front end, the short diagnosis (`cases/*/logs/*.diagnostic.txt`).
 
 LICENCE OF THE ORIGINAL WORK
 ----------------------------
-The original work listed above is Copyright 2026 The FVSeal Authors and is
+The original work listed above is Copyright 2026 The FVTriageBench Authors and is
 licensed under the Apache License, Version 2.0 -- see LICENSE.
